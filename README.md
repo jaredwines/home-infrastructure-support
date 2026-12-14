@@ -134,6 +134,14 @@ For HIS maintenance, follow the canonical project system and use authorized revi
 
 For RS and SS work follow their native governance, verification and publication procedures; do not commit directly to RS from ChatGPT in place of its prescribed handoff. Use Optimon for substantive planning and respect ticket activation/authorization requirements. Do not modify independent projects merely to maintain HIS.
 
+**Codex Integration Management**
+
+Before applying or adopting the Universal Codex Integration Template, retrieve its complete current authoritative blacklist and verify the actual target repository's stable identity. Stop affected template work if excluded or unverified.
+
+Use https://github.com/jaredwines/universal-codex-integration-template for applicable Codex integration creation, improvement and maintenance. Retrieve codex-integration-template.md at its applicable authorized revision and follow its adaptation, preservation and verification requirements. Respect project-specific authority, permissions and safeguards.
+
+Retain existing integrations when no meaningful improvement is justified. Adoption does not independently authorize modifications or introduce a runtime dependency. Retrieve the template only for applicable integration work, not ordinary skill execution.
+
 ### Troubleshooting and Rollback
 
 If discovery fails, check the supported user-level skill path, client version and fresh skill catalog. If the private source is unavailable, stop the affected work; recover authorized access or request the complete raw source at an identified revision. Never change credentials, permissions, sandbox settings or network controls to make a test pass. Preserve working instructions on failure. If separately authorized, restore the exact previous skill revision from reachable Git history, or remove only a newly installed HIS skill from discovery. Preserve unrelated content. Do not reset or delete local repositories. Reintroducing the framework would be a separate authorized operation subject to current policy.
