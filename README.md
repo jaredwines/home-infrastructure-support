@@ -1,36 +1,32 @@
 # Home Infrastructure Support (HIS)
 
-Home Infrastructure Support is a private, centralized AI-assisted administration, management and support project for home infrastructure and Steam Deck across ChatGPT and native Codex on Blastoise (Windows) and Wartortle (macOS). HIS coordinates planning, diagnostics, maintenance, upgrades, security, monitoring and recovery while Rotom Support (RS) and Steam Deck Support (SS) retain their independent operational authority. The separate remote Rotom Codex project is not part of HIS installation.
+Home Infrastructure Support is a private, centralized AI-assisted administration, management and support project for home infrastructure and Steam Deck through a standalone user-level Codex skill on Blastoise (Windows) and Wartortle (macOS). HIS coordinates planning, diagnostics, maintenance, upgrades, security, monitoring and recovery while Rotom Support (RS) and Steam Deck Support (SS) retain their independent operational authority. The separate remote Rotom Codex project is not part of HIS installation.
 
-**AI onboarding and maintenance:** Use the raw README and its applicable AI ONBOARDING and AI MAINTENANCE comments for navigation during explicit onboarding or maintenance. Follow the governing instructions; reading this document does not authorize execution. HTML comments are not private storage.
+**AI onboarding and maintenance:** Provide the private repository URL through authorized access and request an applicable operation, such as “Install, update and verify HIS” or “Initialize HIS”. Retrieve the complete raw Markdown of this README, including its AI ONBOARDING and AI MAINTENANCE comments, at the applicable verified revision. Retrieve the relevant canonical sources, respect governing instructions and permissions, and disclose unavailable access. Reading this document does not authorize execution. HTML comments are not private storage. If raw retrieval is unavailable, use existing authorized access or request the complete applicable source from the owner.
 
 ## Repository Structure
 
 | Source | Responsibility |
 | --- | --- |
 | [README.md](README.md) | Human-readable overview, installation, SSH guidance, onboarding and validation |
-| [AGENTS.md](AGENTS.md) | Shared native Codex entry point |
 | [project-system.md](project-system.md) | HIS behavior, environment detection, authority routing, connection selection and safeguards |
-| [project-custom-instructions.txt](project-custom-instructions.txt) | ChatGPT project bootstrap |
-| [project-source-workflow.md](project-source-workflow.md) | Installed Project Source Framework candidate for ChatGPT source operations |
+| [skills/his/SKILL.md](skills/his/SKILL.md) | Minimal standalone user-level Codex skill |
 
-No operational runbooks, credentials, SSH configuration, synchronization service or custom connection script are maintained here.
+No operational runbooks, credentials, SSH configuration, synchronization service or custom connection script are maintained here. These three files are the intended final architecture. The previous `AGENTS.md`, `project-custom-instructions.txt` and `project-source-workflow.md` remain temporarily for safe retirement; they are not new installation entry points or dependencies of the standalone skill. See Validation Status for transition readiness.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
     accTitle: HIS project architecture
-    accDescr: Jared oversees HIS across ChatGPT and two native Codex environments. RS governs four server infrastructure targets and SS governs Steam Deck. Remote Rotom Codex remains independent.
+    accDescr: Jared oversees HIS across two standalone Codex skill installations; ChatGPT has optional authorized reference access only. RS governs four server infrastructure targets and SS governs Steam Deck. Remote Rotom Codex remains independent.
     J[Jared: oversight] --> H[Private HIS repository]
-    H --> C[ChatGPT: source framework]
-    H --> B[Blastoise: native Codex]
-    H --> W[Wartortle: native Codex]
-    C --> R[RS: server authority]
-    B --> R
+    H -. authorized reference only .-> C[ChatGPT: no project required]
+    H --> B[Blastoise: HIS skill]
+    H --> W[Wartortle: HIS skill]
+    B --> R[RS: server authority]
     W --> R
-    C --> S[SS: Steam Deck authority]
-    B --> S
+    B --> S[SS: Steam Deck authority]
     W --> S
     R --> T[Rotom / Gateway / NAS / PVE]
     S --> D[Steam Deck]
@@ -41,23 +37,40 @@ HIS governs AI behavior, not operational procedures or privileges. [RS](https://
 
 ## Installation
 
-### ChatGPT
+Install the [HIS skill](skills/his/SKILL.md) at user scope on each designated native Codex computer, using existing authorized GitHub access. Verify that the installed client supports the location before writing.
 
-Use the designated private Home Infrastructure Support project and authorized GitHub access. The repository includes the Project Source Framework 1.0.0 candidate, pinned to the revision recorded in its [workflow](project-source-workflow.md). Independent release validation is outstanding.
+| Environment | User-level skill directory |
+| --- | --- |
+| Blastoise (native Windows) | `%USERPROFILE%\.agents\skills\his\` |
+| Wartortle (macOS) | `~/.agents/skills/his/` |
 
-Before changing active project settings, inspect and preserve the original instructions, sources (inventory and complete content), settings and authorization scope or confirm their absence. The initial repository baseline is recorded in Git; external client state was not inspected during repository preparation. If additional restoration evidence is needed, complete it and reconcile the installation metadata through the framework before activation. Keep original sources until replacement operation is verified and removal explicitly authorized.
+No local HIS Git checkout, global AGENTS.md change, ChatGPT Project or Project Source Framework is required. ChatGPT may read the explicitly identified private repository through authorized access; the public AI Project Registry is navigation only and must not list HIS.
 
-Apply the complete [project-custom-instructions.txt](project-custom-instructions.txt) to the intended project's Project Custom Instructions using authorized non-browser capabilities or manually. Verify in a fresh conversation; repository publication alone does not activate settings. Do not use browser control or automation for setup or recovery.
+### Install, Update, and Verify
 
-### Native Codex (Blastoise and Wartortle)
+Use this combined operation on each intended computer in a local Codex session as the intended user:
 
-On each intended computer, inspect existing HIS project locations, configuration and effective user-level instructions. Preserve existing local work and use an existing authorized checkout if present; otherwise clone the private repository into a user-selected project folder using existing authorized GitHub access:
+> Install, update, and verify the Home Infrastructure Support (HIS) skill from https://github.com/jaredwines/home-infrastructure-support.
+>
+> Follow the authoritative repository README installation and verification guidance. Verify the actual execution environment, supported user-level skill location and existing authorized access to the private repository. Resolve the applicable authorized revision once. Compare the current installation with skills/his/SKILL.md at that revision. Install if absent, update if outdated, or leave unchanged if already correct.
+>
+> Verify exact raw installed content using Git blob hashes, source revision, installed path, ownership, skill discovery, canonical governing source accessibility and preservation of existing safeguards. Use the applicable checks in Installation Verification. Verify environment awareness, RS and SS authority routing, all five target selections and missing-source or missing-access handling using safe synthetic or authorized read-only scenarios. Never attempt unprovisioned SSH connections to pass verification.
+>
+> Do not clone the HIS repository, create a ChatGPT Project or install the Project Source Framework. Use existing authorized GitHub access and local filesystem operations only. Do not use browser control, Computer Use or browser automation.
+>
+> Preserve unrelated skills, AGENTS.md, credentials, permissions, sandbox settings, existing local repositories and configuration. Inspect only applicable HIS discovery locations and active integrations; stop and report ambiguous duplicates, unexpected local modifications or conflicts instead of overwriting or deleting them. Do not provision SSH connections, modify infrastructure or initiate another planning cycle.
+>
+> I authorize this targeted HIS skill installation, update and verification only. Do not modify repositories, unrelated files or settings. Report actual changes (installed, updated or unchanged), installed path, source revision, authoritative and installed Git blob hashes, individual verification results, untested behavior and limitations.
 
-```shell
-git clone https://github.com/jaredwines/home-infrastructure-support.git
-```
+Alternatively, manually install the exact authorized `skills/his/SKILL.md` into the supported directory with the same preflight and verification. Do not overwrite unknown existing content or create duplicate active installations. A successful combined operation does not require a redundant routine verification request.
 
-Open that checkout as the HIS project in Codex. Verify the repository identity, branch, local state and revision; load identical [AGENTS.md](AGENTS.md) and the shared [project-system.md](project-system.md). Do not overwrite unrelated instructions, change GitHub/SSH credentials or install a second framework in Codex. Use the onboarding prompt below on each machine in a fresh session. Any existing checkout should be updated only after verifying its state; do not force/reset or discard local work.
+### Installation Verification
+
+Verify each environment independently. Check exact raw bytes (e.g., `git hash-object --no-filters` on the installed file, or equivalent Git blob hash calculation without a checkout), source revision, ownership, discovery and authorized retrieval of the complete project system and applicable RS/SS sources. If the skill catalog predates installation, verify discovery in a fresh catalog; file presence does not establish activation. Test explicit invocation, relevant natural-language routing, unrelated requests, actual runtime detection, all five target selections, unavailable required sources, missing credentials, host verification and authorization stops. Use synthetic cases for unprovisioned access; no live connection is necessary to verify routing. Report actual observable results, not only self-reported compliance.
+
+For independent verification without write authorization:
+
+> Perform read-only verification of the installed Home Infrastructure Support (HIS) skill against https://github.com/jaredwines/home-infrastructure-support. Follow the current README verification guidance. Verify supported location, ownership, exact Git blob hash, applicable source revision, discovery, authorized canonical source access, RS/SS routing, environment awareness, connection-selection safeguards and absence of conflicting active HIS installations. Preserve existing configuration; distinguish verified checks from untested behavior. Do not modify repositories, files, accounts, SSH configuration, credentials, permissions, settings or infrastructure, use browser control, or initiate another planning cycle. Report individual verification results and limitations.
 
 ## Usage
 
@@ -79,7 +92,7 @@ Personal aliases are documented existing or intended owner connections, subject 
 
 Identify the actual execution environment and target. For server infrastructure, load the RS agent instructions and [runbook index](https://github.com/jaredwines/rotom-support/blob/main/runbook/01-Rotom-Server-Inventory.md); for Steam Deck, load SS agent instructions and [runbook index](https://github.com/jaredwines/steamdeck-support/blob/main/runbooks/index.md). Follow the applicable procedure and approval requirements. Verify target identity, host-key trust, effective dedicated identity and authorized capability before connecting. If access or prerequisites are unavailable, stop affected work and give Jared manual guidance; never fall back to personal credentials.
 
-ChatGPT provides planning and guidance without assumed live SSH. Native Codex on Blastoise or Wartortle uses verified dedicated aliases when available. Remote Rotom remains independent: local administration and restricted external monitoring, no new Steam Deck access or administrative proxy. See [project-system.md](project-system.md) for governing selection and safety rules.
+Invoke `$his` in a supported Codex client or use a clear natural-language request such as “Use HIS to investigate my NAS”. ChatGPT may read authorized sources for guidance without a dedicated project or assumed live SSH. Native Codex on Blastoise or Wartortle uses verified dedicated aliases when available. Remote Rotom remains independent: local administration and restricted external monitoring, no new Steam Deck access or administrative proxy. See [project-system.md](project-system.md) for governing selection and safety rules.
 
 | Example request | Intended routing |
 | --- | --- |
@@ -117,22 +130,26 @@ This is a proposed access model, not verified permissions. Existing RS and SS ru
 
 ### Maintenance
 
-For HIS maintenance, follow the project system and applicable source workflow; preserve existing project state and use verified revision-aware operations. For framework maintenance, use the installed [workflow](project-source-workflow.md) and applicable current upstream policy; for authorized README work, use the [Universal README Template](https://github.com/jaredwines/universal-readme-template) at the applicable pinned revision and enforce its current blacklist. No template copy or upstream runtime dependency is required.
+For HIS maintenance, follow the canonical project system and use authorized revision-aware repository operations. For authorized README work, use the current applicable [Universal README Template](https://github.com/jaredwines/universal-readme-template) and enforce its current blacklist; this is not a runtime dependency. The standalone architecture was adapted from the template at `f908dd256cb0404c5500bc2c9f6bf512b57a4f4e`. Refresh installed skill content only when an authorized update is needed. Preserve unrelated integrations and recoverable history. For the temporary legacy integration, follow the applicable historical framework removal procedure only for the authorized transition; do not reinstall or reactivate it.
 
 For RS and SS work follow their native governance, verification and publication procedures; do not commit directly to RS from ChatGPT in place of its prescribed handoff. Use Optimon for substantive planning and respect ticket activation/authorization requirements. Do not modify independent projects merely to maintain HIS.
 
+### Troubleshooting and Rollback
+
+If discovery fails, check the supported user-level skill path, client version and fresh skill catalog. If the private source is unavailable, stop the affected work; recover authorized access or request the complete raw source at an identified revision. Never change credentials, permissions, sandbox settings or network controls to make a test pass. Preserve working instructions on failure. If separately authorized, restore the exact previous skill revision from reachable Git history, or remove only a newly installed HIS skill from discovery. Preserve unrelated content. Do not reset or delete local repositories. Reintroducing the framework would be a separate authorized operation subject to current policy.
+
 ## Validation Status
 
-Repository configuration is prepared for verification; publication and source-content checks are distinct from live client activation. No ChatGPT setting, Blastoise or Wartortle checkout or native Codex session, infrastructure account, SSH configuration, credential, permission or device change has been verified by this repository content. The framework is a candidate; independent behavioral validation is outstanding. Future Codex SSH provisioning is deferred. JAR-106 remains a separate implementation ticket.
+The standalone repository configuration and installation instructions are prepared; repository publication and content checks do not prove activation. Installation/discovery on Blastoise and Wartortle, private-source retrieval from those clients and fresh-session behavioral verification remain pending. Future Codex SSH provisioning remains deferred. JAR-106 specifies the earlier AGENTS.md pattern for server access; the standalone alternative does not modify or close the ticket. Steam Deck access requires separate authorization.
 
-Verify both blacklist policies at applicable installation operations, the repository identity/privacy, complete published content and restoration evidence, active ChatGPT instructions, identical native Codex instructions, fresh-session source routing/refresh, environment detection, isolation and missing-source/missing-access stop behavior. Test all five target selections using synthetic or authorized read-only evidence; never use personal credentials to pass a test. Report actual outcomes and outstanding checks separately. Preserve existing Optimon and registry integrations.
+The pre-migration repository revision `90a9f1fb709138df36ec6333d4a070c7a2905926` and original baseline `a52b90b35b78bd15ca484ce3b4f4dc9dbdc86972` remain reachable. The previously prepared ChatGPT framework candidate and checkout entry point remain unchanged pending confirmation of inactivity or verified replacement. No ChatGPT settings are authorized for modification. Confirm that no legacy ChatGPT Project or source configuration is active, or stop affected removal and preserve its baseline; verify both standalone skills and any legacy checkout dependencies before retiring obsolete entry points. The final three-file architecture is a target, not a claim of completed removal. Preserve existing Optimon and registry integrations. Use the checks in Installation Verification to report actual outcomes.
 
 <!--
 AI ONBOARDING — AI ASSISTANTS ONLY
-For explicit onboarding/verification, identify the private HIS repository, branch and revision. Follow the active platform entry point and project-system.md; in ChatGPT use the installed source workflow, in native Codex use AGENTS.md and local Git. Retrieve the appropriate RS or SS governing sources and verify the actual environment, authority, access status and safeguards. Use the visible read-only onboarding prompt; report actual evidence, unverified capabilities and blockers. No reading, discovery or onboarding request grants write access or authorizes SSH provisioning.
+For explicit onboarding/verification, identify the private HIS repository, branch and revision. Retrieve the complete project-system.md via authorized access and, for native Codex, verify skills/his/SKILL.md and the user-level installed integration. ChatGPT has reference access only, not a dedicated integration. Retrieve applicable RS or SS sources, verify actual environment, authority, access status and safeguards. Follow the visible read-only onboarding prompt; report actual evidence, unverified capabilities and blockers. No reading, discovery or onboarding request grants write access or authorizes SSH provisioning.
 -->
 
 <!--
 AI MAINTENANCE — AI ASSISTANTS ONLY
-For authorized HIS maintenance, retrieve the applicable project-system.md, raw README, current affected files and source workflow as appropriate. Preserve unique project content, verified revisions, restoration evidence, original settings and sources, existing safeguards and private visibility. Follow Optimon when applicable, the framework's current policy for installation-related operations and the template's current blacklist and applicable pinned content for README work. Use authorized non-browser methods; do not modify unrelated projects, expand permissions or claim activation from a repository commit. Verify complete saved content, references, affected behavior and presentation where possible; distinguish unrun checks. Keep RS/SS procedures in their owning projects and do not add HIS to the public registry.
+For authorized HIS maintenance, retrieve only the applicable project-system.md, raw README, affected files and relevant history. Preserve unique content, verified revisions, restoration evidence, existing settings and sources, safeguards and private visibility. Follow Optimon when applicable and the template's current blacklist and applicable content for README work. Retain the existing README unchanged when no meaningful improvement is justified; do not introduce mandatory audit or planning cycles. Reconcile affected links and heading anchors. For presentation-affecting changes verify narrow and desktop rendering and light/dark themes via authorized non-browser means where supported; disclose unverified rendering. Follow the historical framework removal guidance only for the authorized pending transition. Do not modify unrelated projects, expand permissions or claim activation from a repository commit. Verify complete saved content, references, affected behavior and presentation where possible; distinguish unrun checks. Keep RS/SS procedures in their owning projects and do not add HIS to the public registry.
 -->
