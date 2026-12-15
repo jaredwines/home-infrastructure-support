@@ -30,7 +30,7 @@ flowchart TD
     W --> S
     R --> T[Rotom / Gateway / NAS / PVE]
     S --> D[Steam Deck]
-    X[Independent remote Rotom Codex] -. existing restricted role .-> R
+    X[Independent remote Rotom Codex] -. local administration under RS .-> R
 ```
 
 HIS governs AI behavior, not operational procedures or privileges. [RS](https://support.rotom.casa) owns server infrastructure guidance; [SS](https://github.com/jaredwines/steamdeck-support) owns SteamOS guidance. [RC](https://github.com/jaredwines/rotom-compose) owns reviewed deployment configuration. Optimon governs substantive planning; Linear coordinates tasks. The public AI Project Registry is discovery only: HIS remains private and must not be added to it. Neither RS nor SS receives a framework or template installation.
@@ -76,9 +76,9 @@ For independent verification without write authorization:
 
 ### SSH Connections
 
-These aliases are a convenience reference, not operational authority. Jared runs personal aliases for manual administration. Codex uses only its future dedicated alias after separate authorized provisioning and verification.
+These aliases are a convenience reference, not operational authority. Jared runs personal aliases for manual administration. Codex uses a dedicated alias only where it has been independently provisioned and verified.
 
-| Target | Jared — personal | Codex — planned | When to use | Authority |
+| Target | Jared — personal | Dedicated Codex alias | When to use | Authority |
 | --- | --- | --- | --- | --- |
 | Rotom | `ssh rotom` | `ssh rotom-codex` | Docker, services, application logs, server diagnostics and maintenance | RS |
 | Gateway | `ssh gateway` | `ssh gateway-codex` | Network connectivity, routing, DNS and targeted gateway troubleshooting | RS |
@@ -86,7 +86,7 @@ These aliases are a convenience reference, not operational authority. Jared runs
 | PVE | `ssh pve` | `ssh pve-codex` | Virtualization, VM diagnostics and host maintenance; Jared-executed restrictions apply | RS |
 | Steam Deck | `ssh steamdeck` | `ssh steamdeck-codex` | SteamOS, games, applications, storage and recovery | SS |
 
-Personal aliases are documented existing or intended owner connections, subject to actual availability. All five Codex aliases are future references, not configured or verified by this setup. No new credentials or permissions are granted.
+Personal aliases are documented owner connections, subject to actual availability. On Wartortle, `rotom-codex`, `gateway-codex`, `nas-codex`, and `pve-codex` were independently provisioned and verified on 2026-12-14; Blastoise's dedicated server connections and both Steam Deck Codex connections remain unverified. HIS installation grants no credentials or permissions.
 
 ### How to select a connection
 
@@ -108,15 +108,15 @@ Invoke `$his` in a supported Codex client or use a clear natural-language reques
 
 ### Access Permissions
 
-| Target | Jared | Blastoise Codex (future) | Wartortle Codex (future) | Remote Rotom Codex (intended) |
+| Target | Jared | Blastoise Codex | Wartortle Codex | Remote Rotom Codex |
 | --- | --- | --- | --- | --- |
-| Rotom | Personal admin | Admin capable | Admin capable | Local admin |
-| Gateway | Personal admin | Admin capable | Admin capable | Read-only |
-| NAS | Personal admin | Admin capable | Admin capable | Read-only |
-| PVE | Personal admin | Admin capable | Admin capable | Read-only |
-| Steam Deck | Personal access | Controlled support | Controlled support | No new access |
+| Rotom | Personal admin | Not verified | Dedicated SSH and password-prompted sudo verified | Local admin |
+| Gateway | Personal admin | Not verified | Dedicated SSH and password-prompted sudo verified | Read-only external role |
+| NAS | Personal admin | Not verified | Dedicated SSH and password-prompted sudo verified | Read-only external role |
+| PVE | Personal admin | Not verified | Dedicated SSH and password-prompted sudo verified | Read-only external role |
+| Steam Deck | Personal access | Not provisioned | Not provisioned | No new access |
 
-This is a proposed access model, not verified permissions. Existing RS and SS rules prevail, including Jared-executed PVE administration, appliance-console restrictions, explicit approval for Steam Deck sudo, preservation of SteamOS read-only protection and normal Gaming Mode. Use separate credentials per management environment, preserve independent recovery and backups, require human-executed backup deletion, and prevent indirect external administrative access from Rotom. No personal credential fallback or privilege expansion. [JAR-106](https://linear.app/jared-chatgpt/issue/JAR-106/secure-codex-management-of-home-infrastructure) covers the four server targets; future Steam Deck Codex access requires separate implementation authorization.
+Wartortle's four server connections were verified on 2026-12-14 under RS; this table does not authorize any operation. Blastoise and Steam Deck dedicated access remain unverified. Existing RS and SS rules prevail, including Jared-executed PVE administration, appliance-console restrictions, explicit approval for Steam Deck sudo, preservation of SteamOS read-only protection and normal Gaming Mode. Use separate credentials per management environment, preserve independent recovery and backups, require human-executed backup deletion, and prevent indirect external administrative access from Rotom. No personal credential fallback or privilege expansion. [JAR-106](https://linear.app/jared-chatgpt/issue/JAR-106/secure-codex-management-of-home-infrastructure) covers the four server targets; future Steam Deck Codex access requires separate implementation authorization.
 
 ### Read-only onboarding
 
@@ -148,7 +148,7 @@ If discovery fails, check the supported user-level skill path, client version an
 
 ## Validation Status
 
-On December 14, 2026, Jared confirmed that the combined HIS installation, update and verification operation succeeded on both Blastoise and Wartortle with no unresolved failures. This is owner-reported client verification; individual installation reports, installed hashes and fresh-session test evidence were not independently inspected in the repository maintenance session. Repository publication and content checks alone do not prove client activation. Future Codex SSH provisioning remains deferred. JAR-106 specifies the earlier AGENTS.md pattern for server access; the standalone alternative does not modify or close the ticket. Steam Deck access requires separate authorization.
+On December 14, 2026, Jared confirmed that the combined HIS installation, update and verification operation succeeded on both Blastoise and Wartortle with no unresolved failures. This is owner-reported client verification; individual installation reports, installed hashes and fresh-session test evidence were not independently inspected in the repository maintenance session. Repository publication and content checks alone do not prove client activation. Wartortle's four dedicated server SSH aliases and regular `codex` accounts were independently verified under RS on December 14, 2026. Blastoise server access and Steam Deck Codex access remain unverified by this HIS maintenance; this repository update does not provision them. JAR-106 specifies the earlier AGENTS.md pattern for server access; the standalone alternative does not modify or close the ticket. Steam Deck access requires separate authorization.
 
 The pre-migration repository revision `90a9f1fb709138df36ec6333d4a070c7a2905926`, original baseline `a52b90b35b78bd15ca484ce3b4f4dc9dbdc86972` and pre-cleanup revision `38d05e810ce0f4a55b0c9351dff4b311f5b08407` remain recoverable in Git history. Jared confirmed that no active HIS ChatGPT Project uses the Project Source Framework and neither designated computer depends on a local HIS checkout. Based on these confirmations and the authorized standalone alternative, the former `AGENTS.md`, `project-custom-instructions.txt` and `project-source-workflow.md` were retired by corrective commit, leaving the three-file architecture. This is an authorized alternative to one-to-one framework restoration, not a claim of independent inspection of external settings or local files. No ChatGPT settings, local repositories, original external sources, installed skills, Optimon or registry integrations were changed during repository cleanup. Use Installation Verification for applicable future client checks.
 
