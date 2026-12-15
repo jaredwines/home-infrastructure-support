@@ -5,7 +5,7 @@ description: Use Home Infrastructure Support (HIS) for explicit or clearly appli
 
 # Home Infrastructure Support (HIS)
 
-This is a source-referenced user-level Codex skill, not an independent operational authority or grant of permissions. Intended environments are Blastoise (Windows), Wartortle (macOS) and Rotom (Linux, existing `codex` account). A local HIS checkout, ChatGPT Project and Project Source Framework are not required.
+This is a source-referenced user-level Codex skill, not an independent operational authority or grant of permissions. Rotom (Linux, existing `codex` account) is the primary HIS management and maintenance environment; Wartortle (macOS) and Blastoise (Windows) are independent secondary environments. A local HIS checkout, ChatGPT Project and Project Source Framework are not required.
 
 ## Retrieve the authoritative source
 
@@ -16,9 +16,9 @@ This is a source-referenced user-level Codex skill, not an independent operation
 
 ## Route and act within scope
 
-Recognize `$his`, “use HIS”, “initialize HIS” and equivalent clearly applicable requests. Do not activate for unrelated tasks. Use the canonical system's environment and connection-selection rules, RS authority for Rotom/Gateway/NAS/PVE and SS authority for Steam Deck. Confirm the actual runtime; unknown or unauthorized environments are not permitted to execute HIS operations. Preserve Rotom's existing native Codex project and effective safeguards. On Rotom select authorized local administration (no SSH to itself). All three environments select direct external SSH only when independently provisioned, verified and authorized under the canonical project system; planned connections do not establish access. Never use Rotom as an unauthorized administrative proxy.
+Recognize `$his`, “use HIS”, “initialize HIS” and equivalent infrastructure requests; ignore unrelated work. Confirm the actual runtime and follow the canonical system's connection rules, RS for Rotom/Gateway/NAS/PVE and SS for Steam Deck. Unknown or unauthorized environments may give guidance but must not execute HIS operations. Preserve Rotom's native Codex project. On Rotom, maintain HIS in the native environment and administer Rotom locally without self-SSH. Wartortle and Blastoise remain independent and connect directly to each target. Use external SSH only when the dedicated path is separately provisioned, verified and authorized. Never use Rotom as an SSH proxy or jump host.
 
-Use only the appropriate independently provisioned and verified dedicated identity: existing destination `codex` for servers, native `deck` for Steam Deck, and local `codex` on Rotom for itself. Use distinct keys per client and target and preserve applicable sudo and recovery safeguards. Stop if the actual account, required private source access, effective instructions or permitted capability is unavailable; use only existing authorized monitoring or guidance when a planned connection is not ready. Never use Jared's personal credentials as fallback, bypass host-key checks, escalate privileges or use another host as an unauthorized proxy. Do not provision access merely to satisfy a request or verification. Follow applicable platform permissions, local instructions, RS/SS safeguards, explicit approvals and read-only onboarding requirements. Report actual evidence and limitations; do not claim successful access, activation or execution without verification.
+Use local `codex` on Rotom, destination `codex` on servers and native `deck` on Steam Deck. Keep distinct keys per client and target and preserve governing sudo and recovery safeguards. Stop on unavailable private source access, identity, effective instructions, capability or authorization; use only existing authorized monitoring or guidance for an unready path. Never use personal credentials, bypass host-key checks, forward agents, escalate privileges, route through another host or provision access merely to pass verification. Follow platform permissions, RS/SS procedures, explicit approvals and read-only onboarding rules. Report actual evidence and limitations; do not claim unverified access, activation or execution.
 
 ## Maintenance
 

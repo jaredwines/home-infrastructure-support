@@ -1,6 +1,6 @@
 # Home Infrastructure Support (HIS)
 
-Home Infrastructure Support is a private, centralized AI-assisted administration, management and support project for home infrastructure and Steam Deck through a standalone user-level Codex skill on Blastoise (Windows), Wartortle (macOS) and Rotom (Linux, existing `codex` account). HIS coordinates planning, diagnostics, maintenance, upgrades, security, monitoring and recovery while Rotom Support (RS) and Steam Deck Support (SS) retain their independent operational authority. Rotom's existing Codex project is preserved. All three are designated administrative environments in the approved target design; HIS itself grants no access or privileges.
+Home Infrastructure Support (HIS) is a private AI-assisted support project for Rotom, Gateway, NAS, PVE and Steam Deck. Rotom is the primary environment for HIS management and maintenance; Wartortle and Blastoise are independent secondary environments. The same standalone Codex skill runs in each native environment. HIS coordinates work while Rotom Support (RS) and Steam Deck Support (SS) retain operational authority. HIS grants no access or privileges.
 
 **AI onboarding and maintenance:** Provide the private repository URL through authorized access and request an applicable operation, such as “Install, update and verify HIS” or “Initialize HIS”. Retrieve the complete raw Markdown of this README, including its AI ONBOARDING and AI MAINTENANCE comments, at the applicable verified revision. Retrieve the relevant canonical sources, respect governing instructions and permissions, and disclose unavailable access. Reading this document does not authorize execution. HTML comments are not private storage. If raw retrieval is unavailable, use existing authorized access or request the complete applicable source from the owner.
 
@@ -17,28 +17,35 @@ No operational runbooks, credentials, SSH configuration, synchronization service
 ## Architecture
 
 ```mermaid
-flowchart TD
-    accTitle: Unified HIS management and infrastructure architecture
-    accDescr: Target design, not verified access. Blastoise, Wartortle and Rotom share HIS. Rotom appears once as both a management environment and local infrastructure target. All three independently connect directly to Gateway, NAS, PVE and Steam Deck; the SSH grouping is not a proxy. Blastoise and Wartortle also connect directly to Rotom.
-    H[Private HIS repository: shared skill and project system]
-    H -. authorized reference only .-> C[ChatGPT]
-    H --> B[Blastoise: Windows / HIS]
-    H --> W[Wartortle: macOS / HIS]
-    H --> R[Rotom: Linux / codex / HIS and local infrastructure]
-    B -->|SSH| R
-    W -->|SSH| R
-    B --> X[Direct SSH from each client: logical grouping only]
-    W --> X
-    R --> X
-    X --> G[Gateway: codex]
-    X --> N[NAS: codex]
-    X --> P[PVE: codex]
-    X --> D[Steam Deck: deck]
+flowchart LR
+    accTitle: Direct HIS management connections
+    accDescr: Rotom is the primary HIS environment and administers itself locally. Wartortle and Blastoise are secondary environments with independent direct SSH paths to Rotom, Gateway, NAS, PVE and Steam Deck. Rotom has direct SSH paths to Gateway, NAS, PVE and Steam Deck. Steam Deck paths are deferred and unprovisioned. No connection uses a proxy or jump host.
+    B[Blastoise: secondary]
+    W[Wartortle: secondary]
+    R[Rotom: primary and local target]
+    G[Gateway]
+    N[NAS]
+    P[PVE]
+    D[Steam Deck: deferred]
+    B -->|direct SSH| R
+    W -->|direct SSH| R
+    B -->|direct SSH| G
+    B -->|direct SSH| N
+    B -->|direct SSH| P
+    B -. deferred direct SSH .-> D
+    W -->|direct SSH| G
+    W -->|direct SSH| N
+    W -->|direct SSH| P
+    W -. deferred direct SSH .-> D
+    R -->|direct SSH| G
+    R -->|direct SSH| N
+    R -->|direct SSH| P
+    R -. deferred direct SSH .-> D
 ```
 
-Each physical machine appears once. Rotom manages itself locally; Blastoise and Wartortle connect to Rotom directly. All three independently connect to the other four targets, not through an administrative proxy. The diagram depicts the approved target design; see Access Permissions for actual provisioning status. RS governs the four server targets and SS governs Steam Deck.
+Each physical machine appears once. Rotom administers itself locally without SSH. Wartortle and Blastoise connect independently to every target, including Rotom. No SSH proxies or jump hosts are used. The diagram shows the target topology; see [Access Permissions](#access-permissions) for dated verification and deferred paths.
 
-HIS governs AI behavior, not operational procedures or privileges. [RS](https://support.rotom.casa) owns server infrastructure guidance; [SS](https://github.com/jaredwines/steamdeck-support) owns SteamOS guidance. [RC](https://github.com/jaredwines/rotom-compose) owns reviewed deployment configuration. Optimon governs substantive planning; Linear coordinates tasks. The public AI Project Registry is discovery only: HIS remains private and must not be added to it. Neither RS nor SS receives a framework or template installation.
+[RS](https://github.com/jaredwines/rotom-support) owns server procedures, [SS](https://github.com/jaredwines/steamdeck-support) owns Steam Deck procedures, and [RC](https://github.com/jaredwines/rotom-compose) owns reviewed deployment configuration. [Optimon](https://github.com/jaredwines/optimon) governs substantive planning; Linear coordinates tickets. The public AI Project Registry is discovery only and must not list private HIS.
 
 ## Installation
 
@@ -88,19 +95,19 @@ These are the standard SSH commands for AI-assisted administration, not operatio
 
 | Target | Dedicated Codex alias | When to use | Authority |
 | --- | --- | --- | --- |
-| Rotom | `ssh codex-rotom` | Docker, services, application logs, server diagnostics and maintenance | RS |
+| Rotom | `ssh codex-rotom` from Wartortle or Blastoise; local on Rotom | Docker, services, application logs, server diagnostics and maintenance | RS |
 | Gateway | `ssh codex-gateway` | Network connectivity, routing, DNS and targeted gateway troubleshooting | RS |
 | NAS | `ssh codex-nas` | Storage, SMB, NFS, filesystem and mount diagnostics | RS |
 | PVE | `ssh codex-pve` | Virtualization, VM diagnostics and host maintenance; Jared-executed restrictions apply | RS |
 | Steam Deck | `ssh codex-steamdeck` (deferred; not provisioned) | SteamOS, games, applications, storage and recovery | SS |
 
-The four server paths from each of Wartortle and Blastoise and the three direct paths from Rotom were provisioned and verified on 2026-12-14 using the former alias names. Wartortle, Blastoise, and Rotom now use the `codex-*` aliases with their existing dedicated keys and destinations. Blastoise completed its client-local rename and personal recovery synchronization after the earlier blocked attempt. All three Steam Deck connections are explicitly deferred, unprovisioned and unverified; do not attempt the alias until separately authorized and provisioned. HIS installation grants no credentials or permissions.
+As recorded under RS on 2026-12-14, the eleven direct server paths use `codex-*` aliases and distinct client keys. All three `codex-steamdeck` paths are deferred and unprovisioned; do not attempt them before separate authorization, provisioning and verification. HIS installation grants no credentials or permissions.
 
 ### How to select a connection
 
 Identify the actual execution environment and target. For server infrastructure, load the RS agent instructions and [runbook index](https://github.com/jaredwines/rotom-support/blob/main/runbook/01-Rotom-Server-Inventory.md); for Steam Deck, load SS agent instructions and [runbook index](https://github.com/jaredwines/steamdeck-support/blob/main/runbooks/index.md). Follow the applicable procedure and approval requirements. Verify target identity, host-key trust, effective dedicated identity and authorized capability before connecting. If access or prerequisites are unavailable, stop affected work and give Jared manual guidance; never fall back to personal credentials.
 
-Invoke `$his` in a supported Codex client or use a clear natural-language request such as “Use HIS to investigate my NAS”. ChatGPT may read authorized sources for guidance without a dedicated project or assumed live SSH. All three native Codex clients use independently provisioned and verified dedicated aliases when available. Rotom uses its existing `codex` account for local administration under RS (no SSH to itself). Its separately authorized direct `codex-gateway`, `codex-nas`, and `codex-pve` paths were verified after the alias rename under RS; Steam Deck access remains unprovisioned. For an unprovisioned destination, retain existing permitted monitoring and guidance only. Never use Rotom as an unauthorized administrative proxy. See [project-system.md](project-system.md) for governing selection and safety rules.
+Invoke `$his` or use a clear request such as “Use HIS to investigate my NAS”. Rotom is the preferred native environment for HIS maintenance and administers itself locally. Wartortle and Blastoise remain independently usable for direct work; neither routes through Rotom. ChatGPT may consult authorized sources for guidance without assumed live SSH. Use [project-system.md](project-system.md) for governing selection and safety rules.
 
 | Example request | Intended routing |
 | --- | --- |
@@ -116,15 +123,15 @@ Invoke `$his` in a supported Codex client or use a clear natural-language reques
 
 ### Access Permissions
 
-| Target | Blastoise Codex | Wartortle Codex | Rotom Codex |
+| Target | Rotom Codex | Wartortle Codex | Blastoise Codex |
 | --- | --- | --- | --- |
-| Rotom | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Existing local admin under RS |
-| Gateway | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified |
-| NAS | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified |
-| PVE | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified |
+| Rotom | Local administration under RS | Direct SSH and password-prompted sudo verified | Direct SSH and password-prompted sudo verified |
+| Gateway | Direct SSH and password-prompted sudo verified | Direct SSH and password-prompted sudo verified | Direct SSH and password-prompted sudo verified |
+| NAS | Direct SSH and password-prompted sudo verified | Direct SSH and password-prompted sudo verified | Direct SSH and password-prompted sudo verified |
+| PVE | Direct SSH and password-prompted sudo verified | Direct SSH and password-prompted sudo verified | Direct SSH and password-prompted sudo verified |
 | Steam Deck | Deferred | Deferred | Deferred |
 
-The eight Blastoise and Wartortle server connections and Rotom's three direct server connections were verified on 2026-12-14 under RS; all three Steam Deck connections are deferred. The target is 14 direct SSH connections plus Rotom's local administration path. This table grants no access or authorization. Reuse existing destination `codex` accounts on server targets and the native `deck` account under SS; use distinct Ed25519 keys per client and destination, existing key-only SSH and strict host trust, and no personal credential fallback. Preserve password-prompted server sudo and the existing 120-minute global timestamp policy; an authenticated sudo timestamp may be shared across sessions on the same destination account. Clear authorization after work under RS. Steam Deck sudo requires explicit approval and SS's own temporary authorization and cleanup; do not copy server sudo policy. Existing Jared-executed PVE administration, appliance-console restrictions, SteamOS read-only protection, normal Gaming Mode, independent recovery and human-executed backup deletion remain mandatory. Rotom's outgoing keys increase lateral-access risk; the owner accepted this design trade-off for the approved target architecture, not blanket operational authorization. Never use indirect access, agent forwarding or personal recovery credentials to bypass restrictions. Do not activate any new connection until separately authorized, provisioned and verified and effective instruction conflicts reconciled. [JAR-106](https://linear.app/jared-chatgpt/issue/JAR-106/secure-codex-management-of-home-infrastructure) covers the four server targets; each planned Steam Deck connection requires separate scoped implementation authorization.
+The eleven server SSH paths were verified under RS on 2026-12-14; this dated evidence does not guarantee present availability. The complete target design has fourteen direct SSH paths plus Rotom's local path. All three Steam Deck paths are deferred. Use existing server `codex` and Deck `deck` accounts, distinct keys per client and target, key-only SSH and strict host trust. Preserve password-prompted server sudo, the 120-minute global timestamp policy, RS cleanup, independent owner recovery and human-executed backup deletion. Shared destination accounts can share sudo timestamps. Steam Deck sudo follows SS's separate approval and temporary cleanup rules. Jared executes PVE administration where RS requires it; preserve appliance restrictions and SteamOS safeguards. Never use personal credentials, agent forwarding or a proxy to bypass restrictions. A verified alias or this table does not grant authorization. [JAR-106](https://linear.app/jared-chatgpt/issue/JAR-106/secure-codex-management-of-home-infrastructure) covers the four server targets, not Steam Deck.
 
 ### Read-only onboarding
 
@@ -156,26 +163,11 @@ If discovery fails, check the supported user-level skill path, client version an
 
 ## Validation Status
 
-On December 14, 2026, the authorized Universal SSH Alias Standardization Plan v2.1 changed the active dedicated server aliases on Wartortle, Blastoise, and Rotom to `codex-*` without changing keys or destinations. All eleven direct paths passed strict key-only login during the migration: four from each external client and three from Rotom. Corresponding `ssh -G` settings matched the saved baselines apart from alias names. Blastoise first rolled back when its personal recovery write was blocked; the later client-local rename and targeted update of the existing `SSH_CONFIG` entry completed. The decoded recovery entry matched Blastoise’s final 1,796-byte config exactly, with SHA-256 `78025A14AE0F6215C4F391C2D17173EBA84182C8760FE935A957102303A523CE`. Wartortle and Rotom recovery configs also matched their final files byte for byte. Fresh Wartortle, Rotom, and Blastoise AI routing checks selected the new aliases from published HIS and RS and preserved Rotom local administration and deferred Steam Deck stop behavior. A noninteractive Blastoise PowerShell completion check did not offer the SSH host aliases; no completion customization was installed. A later read-only Blastoise session encountered transient DNS and port 22 failures; a final strict key-only retry succeeded on all four new aliases as `codex`. Wartortle’s four and Rotom’s three paths also passed again, so all eleven server paths succeeded in the final connection check. Steam Deck remains documentation-only and unprovisioned. The dated implementation evidence below retains former alias names as history.
+**Server paths, 2026-12-14:** Owner-supplied native reports and RS evidence record key-only login and applicable sudo checks for four direct server connections each from Wartortle and Blastoise and three from Rotom. The final retry passed all eleven paths with `codex-*` aliases. Rotom administered itself locally. The three HIS installations reported matching skill blob `caace9d8ab7288e730ebb67bebe201d309d4cdda`, discovery and read-only routing. The client reports and recovery checks were not independently rerun in this repository maintenance session. Rotom's authorized GitHub integration retrieved private HIS sources; its RS deploy key remains separate. The current [RS identity and access guidance](https://github.com/jaredwines/rotom-support/blob/main/runbook/07-Users-and-Permissions.md) owns the server details.
 
-The owner approved the unified administrative target architecture (Phase 1), superseding the earlier read-only external design at repository-policy level only. At that stage, six new SSH connections remained planned; no SSH keys, accounts, permissions, sudo policies, infrastructure or client skills were changed in Phase 1. Existing effective access restrictions remained in force until separately authorized provisioning and verified reconciliation of applicable instructions. Repository publication alone does not establish native installation, private source access, activation or behavior. At Phase 1, Rotom installation and the two existing clients' refresh remained separate verification work. Earlier installation and connectivity evidence below is retained as dated evidence.
+**Recovery and history:** The prior client SSH configurations were reported byte-matched to their recovery entries after alias migration; Blastoise's final 1,796-byte configuration had SHA-256 `78025A14AE0F6215C4F391C2D17173EBA84182C8760FE935A957102303A523CE`. Blastoise's initial blocked recovery write was rolled back before its later successful client-local update. The retired `AGENTS.md`, `project-custom-instructions.txt` and `project-source-workflow.md` remain recoverable in [pre-migration history](https://github.com/jaredwines/home-infrastructure-support/commit/90a9f1fb709138df36ec6333d4a070c7a2905926), [original baseline](https://github.com/jaredwines/home-infrastructure-support/commit/a52b90b35b78bd15ca484ce3b4f4dc9dbdc86972) and [pre-cleanup revision](https://github.com/jaredwines/home-infrastructure-support/commit/38d05e810ce0f4a55b0c9351dff4b311f5b08407). Jared confirmed there was no active HIS ChatGPT framework configuration or local HIS checkout dependency on the two original clients; external settings were not independently inspected during repository cleanup. [SS's instruction change](https://github.com/jaredwines/steamdeck-support/commit/906b9e5af9d7722543cdd24a0d5a58293fbb0f6a) and HIS history retain the phase-specific record.
 
-On December 14, 2026, Jared confirmed that the combined HIS installation, update and verification operation succeeded on both Blastoise and Wartortle with no unresolved failures. This is owner-reported client verification; individual installation reports, installed hashes and fresh-session test evidence were not independently inspected in the repository maintenance session. Repository publication and content checks alone do not prove client activation. Wartortle's four dedicated server SSH aliases and regular `codex` accounts were verified under RS on December 14, 2026. Blastoise's distinct SSH keys were added to those accounts; Jared's PowerShell 5.1 transcript confirmed key-only `codex` login and password-prompted, separate-session sudo on all four hosts. The Blastoise Codex handoff reports `ssh -G` validation and exact-byte Infisical recovery matches for eight key files and its updated SSH config. The server key files and continued Wartortle access were checked from the Mac; Blastoise client configuration and Infisical checks were reported by its Codex session, not independently inspected on the Mac. A newer scheduled backup and Gateway/NAS reboot or update persistence remain unverified. All three Steam Deck Codex connections remain planned; this repository update does not provision them. JAR-106 specifies the earlier AGENTS.md pattern for server access; the standalone alternative does not modify or close the ticket. Steam Deck access requires separate authorization.
-
-The pre-migration repository revision `90a9f1fb709138df36ec6333d4a070c7a2905926`, original baseline `a52b90b35b78bd15ca484ce3b4f4dc9dbdc86972` and pre-cleanup revision `38d05e810ce0f4a55b0c9351dff4b311f5b08407` remain recoverable in Git history. Jared confirmed that no active HIS ChatGPT Project uses the Project Source Framework and neither designated computer depends on a local HIS checkout. Based on these confirmations and the authorized standalone alternative, the former `AGENTS.md`, `project-custom-instructions.txt` and `project-source-workflow.md` were retired by corrective commit, leaving the three-file architecture. This is an authorized alternative to one-to-one framework restoration, not a claim of independent inspection of external settings or local files. No ChatGPT settings, local repositories, original external sources, installed skills, Optimon or registry integrations were changed during repository cleanup. Use Installation Verification for applicable future client checks.
-
-On December 14, 2026, a separately authorized Phase 2 provisioned Rotom's direct `gateway-codex`, `nas-codex`, and `pve-codex` connections under RS. Rotom's existing `codex` account uses distinct owner-only Ed25519 keys and strict host verification; Jared compared destination host fingerprints through Wartortle's verified sessions before Rotom trust entries were added. Each destination retained its existing authorized keys, account, password-prompted sudo policy, SSH restrictions and personal recovery path; Jared executed the PVE-side change. Direct key-only login, unrelated-key rejection, separate-session sudo as UID `0`, and `sudo -K` cleanup passed on all three. Gateway and NAS reboot or firmware-update persistence remains untested. This Phase 2 did not install or verify the Rotom HIS skill, provision Steam Deck access, or change RS/SS authority.
-
-
-### Server implementation closeout — 2026-12-14
-
-The owner closed the active server implementation of the unified administrative access plan v2.4; Steam Deck SSH provisioning and shell configuration remain intentionally deferred. The three native execution reports and subsequent Rotom closeout report record successful HIS installation or refresh, matching skill content, discovery, activation and read-only onboarding on Blastoise, Wartortle and Rotom. All three reported the same installed Git blob hash, `caace9d8ab7288e730ebb67bebe201d309d4cdda`, matching the authoritative skill at `bca4c516` and `6aaf2cc`. The reports record all eleven direct server SSH paths verified and Rotom local administration without self-SSH. These are owner-supplied native verification results, not new live checks by the repository maintenance session.
-
-Rotom successfully retrieved the private governing sources through its existing authorized GitHub integration in a fresh native session. Its RS-scoped SSH Git credential does not authorize HIS; do not reuse it or add credentials merely for consistency. Rotom's initial synthetic Gateway routing error was resolved in subsequent verification, including the fresh-session closeout. The canonical Optimon methodology was accessible; a separate installed Optimon skill is not required for HIS routing. Continued governed work depends on authorized source access, actual runtime identity and applicable permissions.
-
-Phase 4 standardized active AI SSH instructions in HIS (`6aaf2cc`) and [SS](https://github.com/jaredwines/steamdeck-support/commit/906b9e5af9d7722543cdd24a0d5a58293fbb0f6a). The owner reports the remaining applicable repositories were inspected without requiring edits and local instructions were updated on all three management environments. Fresh-session routing and stop behavior passed on all three. Blastoise's fresh-session independent file reread was unavailable because its local command runtime was unavailable; earlier file and hash checks and subsequent behavioral checks passed. Personal accounts, credentials, manual recovery and historical records were preserved.
-
-RS owns the [verified server shell state and safeguards](https://github.com/jaredwines/rotom-support/blob/96909f5b4593a694818507698c4914d345728d8b/runbook/07-Users-and-Permissions.md#codex-interactive-shell-configuration). Rotom and PVE use Zsh with user-scoped Oh My Zsh; the owner accepted retaining Bash on Gateway and NAS rather than pursuing unsupported appliance package or firmware changes. The PVE shell-work exception was task-specific; standing Jared-executed PVE administration remains in force. Post-shell-change independent inbound Rotom SSH, reboot persistence, fresh password-prompted sudo authorization and personal recovery were not all retested; Gateway/NAS firmware-update SSH persistence and the newer scheduled backup verification remain unestablished. These limitations are not new implementation requirements or claims of failed access. Preserve the owning projects' verification and recovery procedures for future work. All three `steamdeck-codex` connections remain unprovisioned and unverified; no Deck shell changes were performed. No additional client installation or infrastructure changes are implied by this documentation closeout.
+**Open verification limits:** All `codex-steamdeck` connections remain unprovisioned and unverified. Gateway/NAS reboot or firmware-update SSH persistence, a newer scheduled recovery backup, and some post-shell-change inbound Rotom SSH, sudo and personal-recovery checks were not fully retested. A noninteractive Blastoise PowerShell completion check did not offer SSH host aliases; no completion customization was installed. These are dated limits, not permission to change infrastructure. RS and SS own their future verification and recovery procedures. Repository publication does not establish skill installation or activation on any client.
 
 <!--
 AI ONBOARDING — AI ASSISTANTS ONLY
