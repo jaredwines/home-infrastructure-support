@@ -84,17 +84,17 @@ For independent verification without write authorization:
 
 ### SSH Connections
 
-These aliases are a convenience reference, not operational authority. Jared runs personal aliases for manual administration. Codex uses a dedicated alias only where it has been independently provisioned and verified.
+These are the standard SSH commands for AI-assisted administration, not operational authority. Use only an independently provisioned, verified and authorized dedicated alias. Retain independent owner recovery under the owning project's procedures; never use it as an AI credential fallback.
 
-| Target | Jared — personal | Dedicated Codex alias | When to use | Authority |
-| --- | --- | --- | --- | --- |
-| Rotom | `ssh rotom` | `ssh rotom-codex` | Docker, services, application logs, server diagnostics and maintenance | RS |
-| Gateway | `ssh gateway` | `ssh gateway-codex` | Network connectivity, routing, DNS and targeted gateway troubleshooting | RS |
-| NAS | `ssh nas` | `ssh nas-codex` | Storage, SMB, NFS, filesystem and mount diagnostics | RS |
-| PVE | `ssh pve` | `ssh pve-codex` | Virtualization, VM diagnostics and host maintenance; Jared-executed restrictions apply | RS |
-| Steam Deck | `ssh steamdeck` | `ssh steamdeck-codex` | SteamOS, games, applications, storage and recovery | SS |
+| Target | Dedicated Codex alias | When to use | Authority |
+| --- | --- | --- | --- |
+| Rotom | `ssh rotom-codex` | Docker, services, application logs, server diagnostics and maintenance | RS |
+| Gateway | `ssh gateway-codex` | Network connectivity, routing, DNS and targeted gateway troubleshooting | RS |
+| NAS | `ssh nas-codex` | Storage, SMB, NFS, filesystem and mount diagnostics | RS |
+| PVE | `ssh pve-codex` | Virtualization, VM diagnostics and host maintenance; Jared-executed restrictions apply | RS |
+| Steam Deck | `ssh steamdeck-codex` (deferred; not provisioned) | SteamOS, games, applications, storage and recovery | SS |
 
-Personal aliases are documented owner connections, subject to actual availability. On both Wartortle and Blastoise, `rotom-codex`, `gateway-codex`, `nas-codex`, and `pve-codex` were provisioned and verified on 2026-12-14. Rotom's `gateway-codex`, `nas-codex`, and `pve-codex` connections were separately provisioned and verified on 2026-12-14. All three Steam Deck connections remain planned and unverified. HIS installation grants no credentials or permissions.
+On both Wartortle and Blastoise, `rotom-codex`, `gateway-codex`, `nas-codex`, and `pve-codex` were provisioned and verified on 2026-12-14. Rotom's `gateway-codex`, `nas-codex`, and `pve-codex` connections were separately provisioned and verified on 2026-12-14. All three Steam Deck connections are explicitly deferred, unprovisioned and unverified; do not attempt the alias until separately authorized and provisioned. HIS installation grants no credentials or permissions.
 
 ### How to select a connection
 
@@ -116,15 +116,15 @@ Invoke `$his` in a supported Codex client or use a clear natural-language reques
 
 ### Access Permissions
 
-| Target | Jared | Blastoise Codex | Wartortle Codex | Rotom Codex |
-| --- | --- | --- | --- | --- |
-| Rotom | Personal admin | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Existing local admin under RS |
-| Gateway | Personal admin | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified |
-| NAS | Personal admin | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified |
-| PVE | Personal admin | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified |
-| Steam Deck | Personal access | Dedicated SSH planned | Dedicated SSH planned | Dedicated SSH planned |
+| Target | Blastoise Codex | Wartortle Codex | Rotom Codex |
+| --- | --- | --- | --- |
+| Rotom | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Existing local admin under RS |
+| Gateway | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified |
+| NAS | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified |
+| PVE | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified |
+| Steam Deck | Deferred | Deferred | Deferred |
 
-The eight personal-client server connections and Rotom's three direct server connections were verified on 2026-12-14 under RS; three Steam Deck connections remain planned. The target is 14 direct SSH connections plus Rotom's local administration path. This table grants no access or authorization. Reuse existing destination `codex` accounts on server targets and the native `deck` account under SS; use distinct Ed25519 keys per client and destination, existing key-only SSH and strict host trust, and no personal credential fallback. Preserve password-prompted server sudo and the existing 120-minute global timestamp policy; an authenticated sudo timestamp may be shared across sessions on the same destination account. Clear authorization after work under RS. Steam Deck sudo requires explicit approval and SS's own temporary authorization and cleanup; do not copy server sudo policy. Existing Jared-executed PVE administration, appliance-console restrictions, SteamOS read-only protection, normal Gaming Mode, independent recovery and human-executed backup deletion remain mandatory. Rotom's outgoing keys increase lateral-access risk; the owner accepted this design trade-off for the approved target architecture, not blanket operational authorization. Never use indirect access, agent forwarding or personal recovery credentials to bypass restrictions. Do not activate any new connection until separately authorized, provisioned and verified and effective instruction conflicts reconciled. [JAR-106](https://linear.app/jared-chatgpt/issue/JAR-106/secure-codex-management-of-home-infrastructure) covers the four server targets; each planned Steam Deck connection requires separate scoped implementation authorization.
+The eight Blastoise and Wartortle server connections and Rotom's three direct server connections were verified on 2026-12-14 under RS; all three Steam Deck connections are deferred. The target is 14 direct SSH connections plus Rotom's local administration path. This table grants no access or authorization. Reuse existing destination `codex` accounts on server targets and the native `deck` account under SS; use distinct Ed25519 keys per client and destination, existing key-only SSH and strict host trust, and no personal credential fallback. Preserve password-prompted server sudo and the existing 120-minute global timestamp policy; an authenticated sudo timestamp may be shared across sessions on the same destination account. Clear authorization after work under RS. Steam Deck sudo requires explicit approval and SS's own temporary authorization and cleanup; do not copy server sudo policy. Existing Jared-executed PVE administration, appliance-console restrictions, SteamOS read-only protection, normal Gaming Mode, independent recovery and human-executed backup deletion remain mandatory. Rotom's outgoing keys increase lateral-access risk; the owner accepted this design trade-off for the approved target architecture, not blanket operational authorization. Never use indirect access, agent forwarding or personal recovery credentials to bypass restrictions. Do not activate any new connection until separately authorized, provisioned and verified and effective instruction conflicts reconciled. [JAR-106](https://linear.app/jared-chatgpt/issue/JAR-106/secure-codex-management-of-home-infrastructure) covers the four server targets; each planned Steam Deck connection requires separate scoped implementation authorization.
 
 ### Read-only onboarding
 
@@ -132,7 +132,7 @@ The eight personal-client server connections and Rotom's three direct server con
 >
 > Identify the actual execution environment and retrieve the applicable governing instructions. Use RS for Rotom, Gateway, NAS and PVE, and SS for Steam Deck.
 >
-> Verify project identity, applicable source revisions, environment-specific capabilities, SSH connection-selection rules, credential isolation, authorization boundaries, project isolation and operational readiness. Distinguish documented personal connections from proposed, unavailable or verified Codex connections. For Rotom verify the existing local account and native project, authorized source access, local administration routing and independently provisioned external access status. For all three clients stop on unverified or unauthorized access and use guidance or existing permitted monitoring only; onboarding never provisions access. Never fall back to personal credentials or bypass existing permissions.
+> Verify project identity, applicable source revisions, environment-specific capabilities, SSH connection-selection rules, credential isolation, authorization boundaries, project isolation and operational readiness. Distinguish deferred, proposed, unavailable and verified dedicated Codex connections. For Rotom verify the existing local account and native project, authorized source access, local administration routing and independently provisioned external access status. For all three clients stop on unverified or unauthorized access and use guidance or existing permitted monitoring only; onboarding never provisions access. Never fall back to personal credentials or bypass existing permissions.
 >
 > Preserve existing instructions, integrations, configuration, credentials and permissions. Perform read-only onboarding and verification; do not modify repositories, infrastructure, accounts, SSH configuration, permissions or settings. Use synthetic routing tests if access is not available. Report verified capabilities, limitations and readiness for authorized work.
 
