@@ -1,6 +1,6 @@
 # Home Infrastructure Support (HIS)
 
-Home Infrastructure Support is a private, centralized AI-assisted administration, management and support project for home infrastructure and Steam Deck through a standalone user-level Codex skill on Blastoise (Windows) and Wartortle (macOS). HIS coordinates planning, diagnostics, maintenance, upgrades, security, monitoring and recovery while Rotom Support (RS) and Steam Deck Support (SS) retain their independent operational authority. The separate remote Rotom Codex project is not part of HIS installation.
+Home Infrastructure Support is a private, centralized AI-assisted administration, management and support project for home infrastructure and Steam Deck through a standalone user-level Codex skill on Blastoise (Windows), Wartortle (macOS) and Rotom (Linux, existing `codex` account). HIS coordinates planning, diagnostics, maintenance, upgrades, security, monitoring and recovery while Rotom Support (RS) and Steam Deck Support (SS) retain their independent operational authority. Rotom's existing Codex project is preserved; HIS adds coordination, not new administrative privileges.
 
 **AI onboarding and maintenance:** Provide the private repository URL through authorized access and request an applicable operation, such as “Install, update and verify HIS” or “Initialize HIS”. Retrieve the complete raw Markdown of this README, including its AI ONBOARDING and AI MAINTENANCE comments, at the applicable verified revision. Retrieve the relevant canonical sources, respect governing instructions and permissions, and disclose unavailable access. Reading this document does not authorize execution. HTML comments are not private storage. If raw retrieval is unavailable, use existing authorized access or request the complete applicable source from the owner.
 
@@ -19,7 +19,7 @@ No operational runbooks, credentials, SSH configuration, synchronization service
 ```mermaid
 flowchart TD
     accTitle: HIS project architecture
-    accDescr: Jared oversees HIS across two standalone Codex skill installations; ChatGPT has optional authorized reference access only. RS governs four server infrastructure targets and SS governs Steam Deck. Remote Rotom Codex remains independent.
+    accDescr: Jared oversees three supported HIS environments; ChatGPT has optional authorized reference access only. RS governs four server targets and SS governs Steam Deck. Rotom uses local administration and restricted external monitoring; Steam Deck guidance only.
     J[Jared: oversight] --> H[Private HIS repository]
     H -. authorized reference only .-> C[ChatGPT: no project required]
     H --> B[Blastoise: HIS skill]
@@ -30,19 +30,24 @@ flowchart TD
     W --> S
     R --> T[Rotom / Gateway / NAS / PVE]
     S --> D[Steam Deck]
-    X[Independent remote Rotom Codex] -. local administration under RS .-> R
+    H --> X[Rotom: HIS skill / existing Codex project]
+    X -->|local administration; restricted external monitoring| R
+    X -. guidance only .-> S
 ```
 
 HIS governs AI behavior, not operational procedures or privileges. [RS](https://support.rotom.casa) owns server infrastructure guidance; [SS](https://github.com/jaredwines/steamdeck-support) owns SteamOS guidance. [RC](https://github.com/jaredwines/rotom-compose) owns reviewed deployment configuration. Optimon governs substantive planning; Linear coordinates tasks. The public AI Project Registry is discovery only: HIS remains private and must not be added to it. Neither RS nor SS receives a framework or template installation.
 
 ## Installation
 
-Install the [HIS skill](skills/his/SKILL.md) at user scope on each designated native Codex computer, using existing authorized GitHub access. Verify that the installed client supports the location before writing.
+Install the [HIS skill](skills/his/SKILL.md) at user scope on each designated native Codex environment, using existing authorized GitHub access. Verify that the installed client supports the location before writing.
 
 | Environment | User-level skill directory |
 | --- | --- |
 | Blastoise (native Windows) | `%USERPROFILE%\.agents\skills\his\` |
 | Wartortle (macOS) | `~/.agents/skills/his/` |
+| Rotom (native Linux, `codex`) | `/home/codex/.agents/skills/his/` (verify actual supported location) |
+
+On Rotom, install only as the existing `codex` account with its supported user-level skill location and existing authorized read access to private HIS sources. The existing RS deploy key is repository-scoped; do not reuse it for HIS or copy personal credentials. If private source access or the intended account is unavailable, stop and request a scoped handoff or separate authorization for least-privilege, repository-specific read access. Do not change privileges or existing Codex configuration to make installation succeed.
 
 No local HIS Git checkout, global AGENTS.md change, ChatGPT Project or Project Source Framework is required. ChatGPT may read the explicitly identified private repository through authorized access; the public AI Project Registry is navigation only and must not list HIS.
 
@@ -54,7 +59,7 @@ Use this combined operation on each intended computer in a local Codex session a
 >
 > Follow the authoritative repository README installation and verification guidance. Verify the actual execution environment, supported user-level skill location and existing authorized access to the private repository. Resolve the applicable authorized revision once. Compare the current installation with skills/his/SKILL.md at that revision. Install if absent, update if outdated, or leave unchanged if already correct.
 >
-> Verify exact raw installed content using Git blob hashes, source revision, installed path, ownership, skill discovery, canonical governing source accessibility and preservation of existing safeguards. Use the applicable checks in Installation Verification. Verify environment awareness, RS and SS authority routing, all five target selections and missing-source or missing-access handling using safe synthetic or authorized read-only scenarios. Never attempt unprovisioned SSH connections to pass verification.
+> Verify exact raw installed content using Git blob hashes, source revision, installed path, ownership, skill discovery, canonical governing source accessibility and preservation of existing safeguards. Use the applicable checks in Installation Verification. Verify environment awareness, RS and SS authority routing, all five target selections and missing-source or missing-access handling using safe synthetic or authorized read-only scenarios. On Rotom verify local administration selection (no SSH to itself), restricted external monitoring only, Steam Deck guidance only, and denial of unauthorized proxy or credential paths. Never attempt unprovisioned SSH connections to pass verification.
 >
 > Do not clone the HIS repository, create a ChatGPT Project or install the Project Source Framework. Use existing authorized GitHub access and local filesystem operations only. Do not use browser control, Computer Use or browser automation.
 >
@@ -92,7 +97,7 @@ Personal aliases are documented owner connections, subject to actual availabilit
 
 Identify the actual execution environment and target. For server infrastructure, load the RS agent instructions and [runbook index](https://github.com/jaredwines/rotom-support/blob/main/runbook/01-Rotom-Server-Inventory.md); for Steam Deck, load SS agent instructions and [runbook index](https://github.com/jaredwines/steamdeck-support/blob/main/runbooks/index.md). Follow the applicable procedure and approval requirements. Verify target identity, host-key trust, effective dedicated identity and authorized capability before connecting. If access or prerequisites are unavailable, stop affected work and give Jared manual guidance; never fall back to personal credentials.
 
-Invoke `$his` in a supported Codex client or use a clear natural-language request such as “Use HIS to investigate my NAS”. ChatGPT may read authorized sources for guidance without a dedicated project or assumed live SSH. Native Codex on Blastoise or Wartortle uses verified dedicated aliases when available. Remote Rotom remains independent: local administration and restricted external monitoring, no new Steam Deck access or administrative proxy. See [project-system.md](project-system.md) for governing selection and safety rules.
+Invoke `$his` in a supported Codex client or use a clear natural-language request such as “Use HIS to investigate my NAS”. ChatGPT may read authorized sources for guidance without a dedicated project or assumed live SSH. Native Codex on Blastoise or Wartortle uses verified dedicated aliases when available. Rotom uses the same HIS skill in its existing `codex` project: local administration under RS (no SSH to itself), existing restricted read-only external monitoring only, and SS guidance without Steam Deck access. Never use Rotom as an administrative proxy. See [project-system.md](project-system.md) for governing selection and safety rules.
 
 | Example request | Intended routing |
 | --- | --- |
@@ -110,13 +115,13 @@ Invoke `$his` in a supported Codex client or use a clear natural-language reques
 
 | Target | Jared | Blastoise Codex | Wartortle Codex | Remote Rotom Codex |
 | --- | --- | --- | --- | --- |
-| Rotom | Personal admin | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Local admin |
+| Rotom | Personal admin | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Existing local admin under RS |
 | Gateway | Personal admin | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Read-only external role |
 | NAS | Personal admin | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Read-only external role |
 | PVE | Personal admin | Dedicated SSH and password-prompted sudo verified | Dedicated SSH and password-prompted sudo verified | Read-only external role |
-| Steam Deck | Personal access | Not provisioned | Not provisioned | No new access |
+| Steam Deck | Personal access | Not provisioned | Not provisioned | Guidance only; no access |
 
-Both clients' four server connections were verified on 2026-12-14 under RS; this table does not authorize any operation. Steam Deck dedicated access remains unprovisioned. Existing RS and SS rules prevail, including Jared-executed PVE administration, appliance-console restrictions, explicit approval for Steam Deck sudo, preservation of SteamOS read-only protection and normal Gaming Mode. Use separate credentials per management environment, preserve independent recovery and backups, require human-executed backup deletion, and prevent indirect external administrative access from Rotom. No personal credential fallback or privilege expansion. [JAR-106](https://linear.app/jared-chatgpt/issue/JAR-106/secure-codex-management-of-home-infrastructure) covers the four server targets; future Steam Deck Codex access requires separate implementation authorization.
+Both personal clients' four server connections were verified on 2026-12-14 under RS; this table does not authorize any operation or establish live availability of Rotom's external monitoring. Steam Deck dedicated access remains unprovisioned. Existing RS and SS rules prevail, including Jared-executed PVE administration, appliance-console restrictions, explicit approval for Steam Deck sudo, preservation of SteamOS read-only protection and normal Gaming Mode. Use separate credentials per management environment, preserve independent recovery and backups, require human-executed backup deletion, and prevent indirect external administrative access from Rotom. No personal credential fallback or privilege expansion. [JAR-106](https://linear.app/jared-chatgpt/issue/JAR-106/secure-codex-management-of-home-infrastructure) covers the four server targets; future Steam Deck Codex access requires separate implementation authorization.
 
 ### Read-only onboarding
 
@@ -124,7 +129,7 @@ Both clients' four server connections were verified on 2026-12-14 under RS; this
 >
 > Identify the actual execution environment and retrieve the applicable governing instructions. Use RS for Rotom, Gateway, NAS and PVE, and SS for Steam Deck.
 >
-> Verify project identity, applicable source revisions, environment-specific capabilities, SSH connection-selection rules, credential isolation, authorization boundaries, project isolation and operational readiness. Distinguish documented personal connections from proposed, unavailable or verified Codex connections. Never fall back to personal credentials or bypass existing permissions.
+> Verify project identity, applicable source revisions, environment-specific capabilities, SSH connection-selection rules, credential isolation, authorization boundaries, project isolation and operational readiness. Distinguish documented personal connections from proposed, unavailable or verified Codex connections. For Rotom verify the existing local account and native project, authorized source access, local administration routing and restricted external monitoring; Steam Deck guidance only. Never fall back to personal credentials or bypass existing permissions.
 >
 > Preserve existing instructions, integrations, configuration, credentials and permissions. Perform read-only onboarding and verification; do not modify repositories, infrastructure, accounts, SSH configuration, permissions or settings. Use synthetic routing tests if access is not available. Report verified capabilities, limitations and readiness for authorized work.
 
@@ -148,13 +153,15 @@ If discovery fails, check the supported user-level skill path, client version an
 
 ## Validation Status
 
+The authorized Rotom extension adds a third supported installation and preserves the existing remote Codex project, its local administration and restricted external monitoring boundaries. Repository publication alone does not establish native installation, private source access, activation or behavior. Rotom installation and verification and the two existing clients' refresh to the extended skill must be verified independently; until then, the earlier client evidence below remains historical. No new SSH access, privileges or credentials are granted by this extension.
+
 On December 14, 2026, Jared confirmed that the combined HIS installation, update and verification operation succeeded on both Blastoise and Wartortle with no unresolved failures. This is owner-reported client verification; individual installation reports, installed hashes and fresh-session test evidence were not independently inspected in the repository maintenance session. Repository publication and content checks alone do not prove client activation. Wartortle's four dedicated server SSH aliases and regular `codex` accounts were verified under RS on December 14, 2026. Blastoise's distinct SSH keys were added to those accounts; Jared's PowerShell 5.1 transcript confirmed key-only `codex` login and password-prompted, separate-session sudo on all four hosts. The Blastoise Codex handoff reports `ssh -G` validation and exact-byte Infisical recovery matches for eight key files and its updated SSH config. The server key files and continued Wartortle access were checked from the Mac; Blastoise client configuration and Infisical checks were reported by its Codex session, not independently inspected on the Mac. A newer scheduled backup and Gateway/NAS reboot or update persistence remain unverified. Steam Deck Codex access remains unprovisioned; this repository update does not provision it. JAR-106 specifies the earlier AGENTS.md pattern for server access; the standalone alternative does not modify or close the ticket. Steam Deck access requires separate authorization.
 
 The pre-migration repository revision `90a9f1fb709138df36ec6333d4a070c7a2905926`, original baseline `a52b90b35b78bd15ca484ce3b4f4dc9dbdc86972` and pre-cleanup revision `38d05e810ce0f4a55b0c9351dff4b311f5b08407` remain recoverable in Git history. Jared confirmed that no active HIS ChatGPT Project uses the Project Source Framework and neither designated computer depends on a local HIS checkout. Based on these confirmations and the authorized standalone alternative, the former `AGENTS.md`, `project-custom-instructions.txt` and `project-source-workflow.md` were retired by corrective commit, leaving the three-file architecture. This is an authorized alternative to one-to-one framework restoration, not a claim of independent inspection of external settings or local files. No ChatGPT settings, local repositories, original external sources, installed skills, Optimon or registry integrations were changed during repository cleanup. Use Installation Verification for applicable future client checks.
 
 <!--
 AI ONBOARDING — AI ASSISTANTS ONLY
-For explicit onboarding/verification, identify the private HIS repository, branch and revision. Retrieve the complete project-system.md via authorized access and, for native Codex, verify skills/his/SKILL.md and the user-level installed integration. ChatGPT has reference access only, not a dedicated integration. Retrieve applicable RS or SS sources, verify actual environment, authority, access status and safeguards. Follow the visible read-only onboarding prompt; report actual evidence, unverified capabilities and blockers. No reading, discovery or onboarding request grants write access or authorizes SSH provisioning.
+For explicit onboarding/verification, identify the private HIS repository, branch and revision. Retrieve the complete project-system.md via authorized access and, for native Codex, verify skills/his/SKILL.md and the user-level installed integration. ChatGPT has reference access only, not a dedicated integration. Retrieve applicable RS or SS sources, verify actual environment, authority, access status and safeguards, including Rotom's local-only administration, restricted external monitoring and Steam Deck guidance-only behavior. Follow the visible read-only onboarding prompt; report actual evidence, unverified capabilities and blockers. No reading, discovery or onboarding request grants write access or authorizes SSH provisioning.
 -->
 
 <!--

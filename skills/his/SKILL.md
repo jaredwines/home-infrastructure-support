@@ -5,7 +5,7 @@ description: Use Home Infrastructure Support (HIS) for explicit or clearly appli
 
 # Home Infrastructure Support (HIS)
 
-This is a source-referenced user-level Codex skill, not an independent operational authority or grant of permissions. Intended environments are Blastoise (Windows) and Wartortle (macOS). A local HIS checkout, ChatGPT Project and Project Source Framework are not required.
+This is a source-referenced user-level Codex skill, not an independent operational authority or grant of permissions. Intended environments are Blastoise (Windows), Wartortle (macOS) and Rotom (Linux, existing `codex` account). A local HIS checkout, ChatGPT Project and Project Source Framework are not required.
 
 ## Retrieve the authoritative source
 
@@ -16,9 +16,9 @@ This is a source-referenced user-level Codex skill, not an independent operation
 
 ## Route and act within scope
 
-Recognize `$his`, “use HIS”, “initialize HIS” and equivalent clearly applicable requests. Do not activate for unrelated tasks. Use the canonical system's environment and connection-selection rules, RS authority for Rotom/Gateway/NAS/PVE and SS authority for Steam Deck. Confirm the actual runtime; unknown or unauthorized environments are not permitted to execute HIS operations. Preserve the separate remote Rotom project and its existing restrictions.
+Recognize `$his`, “use HIS”, “initialize HIS” and equivalent clearly applicable requests. Do not activate for unrelated tasks. Use the canonical system's environment and connection-selection rules, RS authority for Rotom/Gateway/NAS/PVE and SS authority for Steam Deck. Confirm the actual runtime; unknown or unauthorized environments are not permitted to execute HIS operations. Preserve Rotom's existing native Codex project and restrictions. On Rotom select authorized local administration (no SSH to itself), existing restricted external read-only monitoring only and Steam Deck guidance only; never use it as an administrative proxy. Follow the canonical project system for each environment's capabilities.
 
-Select only the appropriate independently provisioned and verified dedicated Codex identity; all five dedicated aliases are planned until actual evidence establishes availability. Never use Jared's personal credentials as fallback, bypass host-key checks, escalate privileges or use another host as an unauthorized proxy. Do not provision access merely to satisfy a request or verification. Follow applicable platform permissions, local instructions, RS/SS safeguards, explicit approvals and read-only onboarding requirements. Report actual evidence and limitations; do not claim successful access, activation or execution without verification.
+On Blastoise and Wartortle select only the appropriate independently provisioned and verified dedicated Codex identity; verify actual access against the canonical system. On Rotom use the existing local `codex` identity and only existing authorized restricted external monitoring; stop if the actual account, required private source access or permitted capability is unavailable. Never use Jared's personal credentials as fallback, bypass host-key checks, escalate privileges or use another host as an unauthorized proxy. Do not provision access merely to satisfy a request or verification. Follow applicable platform permissions, local instructions, RS/SS safeguards, explicit approvals and read-only onboarding requirements. Report actual evidence and limitations; do not claim successful access, activation or execution without verification.
 
 ## Maintenance
 
