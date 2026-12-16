@@ -16,9 +16,11 @@ No operational runbooks, credentials, SSH configuration, synchronization service
 
 ## Architecture
 
+### Native Codex Architecture
+
 ```mermaid
 flowchart LR
-    accTitle: Direct HIS management connections
+    accTitle: Native Codex direct HIS management connections
     accDescr: Rotom is the primary HIS environment and administers itself locally. Wartortle and Blastoise are secondary environments with independent direct SSH paths to Rotom, Gateway, NAS, PVE and Steam Deck. Rotom has direct SSH paths to Gateway, NAS, PVE and Steam Deck. Steam Deck paths are deferred and unprovisioned. No connection uses a proxy or jump host.
     B[Blastoise: secondary]
     W[Wartortle: secondary]
@@ -44,6 +46,20 @@ flowchart LR
 ```
 
 Each physical machine appears once. Rotom administers itself locally without SSH. Wartortle and Blastoise connect independently to every target, including Rotom. No SSH proxies or jump hosts are used. The diagram shows the target topology; see [Access Permissions](#access-permissions) for dated verification and deferred paths.
+
+### ChatGPT Diagnostic Architecture
+
+```mermaid
+flowchart TD
+    accTitle: Restricted ChatGPT diagnostics
+    accDescr: ChatGPT connects to Remote Desktop Commander on Rotom as desktopcmd. Rotom diagnostics run locally without SSH. Three separate direct SSH paths to Gateway, NAS and PVE enforce destination commands for identity, health and resources only. No Steam Deck access or repair authority is provided.
+    C[ChatGPT] -->|Remote Desktop Commander| R["Rotom: desktopcmd"]
+    R -->|Restricted direct SSH| G[Gateway]
+    R -->|Restricted direct SSH| N[NAS]
+    R -->|Restricted direct SSH| P[PVE]
+```
+
+Rotom's scoped local checks run as `desktopcmd` without SSH; its account and sandbox controls differ from the remote forced-command restrictions. Each remote path uses a separate dedicated key and permits only `identity`, `health` and `resources` on the destination `codex` account. Confirm device and target identity and host trust before further checks; stop on failed or unverified access. This path grants no arbitrary remote shell, sudo, forwarding, repairs or Steam Deck access. It depends on Rotom being online and cannot recover a Rotom outage; preserve independent recovery. See the [RS ChatGPT Desktop Commander guide](https://github.com/jaredwines/rotom-support/blob/main/guide/ChatGPT-Desktop-Commander.md) and its governing [RS access contract](https://github.com/jaredwines/rotom-support/blob/main/runbook/07-Users-and-Permissions.md#remote-desktop-commander-restricted-ssh-diagnostics).
 
 [RS](https://github.com/jaredwines/rotom-support) owns server procedures, [SS](https://github.com/jaredwines/steamdeck-support) owns Steam Deck procedures, and [RC](https://github.com/jaredwines/rotom-compose) owns reviewed deployment configuration. [Optimon](https://github.com/jaredwines/optimon) governs substantive planning; Linear coordinates tickets. The [AI Project Registry (APR)](https://github.com/jaredwines/ai-project-registry) may list public HIS for discovery only; discovery grants no authority or access.
 
