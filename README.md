@@ -65,7 +65,7 @@ Rotom's scoped local checks run as `desktopcmd` without SSH; its account and san
 
 ## Installation
 
-Install the [HIS skill](skills/his/SKILL.md) at user scope on each designated native Codex environment, using existing authorized GitHub access. Verify that the installed client supports the location before writing.
+Install the [HIS skill](skills/his/SKILL.md) at user scope on each designated native Codex environment, using existing authorized GitHub access or an existing verified canonical checkout under the [source retrieval contract](project-system.md#source-authority-and-retrieval). Verify that the installed client supports the location before writing.
 
 | Environment | User-level skill directory |
 | --- | --- |
@@ -75,7 +75,7 @@ Install the [HIS skill](skills/his/SKILL.md) at user scope on each designated na
 
 On Rotom, install only as the existing `codex` account with its supported user-level skill location and authorized read access to public HIS sources. The existing RS deploy key is repository-scoped; do not reuse it for HIS or copy personal credentials. If required source access or the intended account is unavailable, stop and request a scoped handoff or separate authorization for least-privilege, repository-specific read access. Do not change privileges or existing Codex configuration to make installation succeed.
 
-No local HIS Git checkout, global AGENTS.md change, ChatGPT Project or Project Source Framework is required. ChatGPT may read the explicitly identified public repository through authorized access; APR is optional navigation and does not authorize work.
+No local HIS Git checkout, global AGENTS.md change, ChatGPT Project or Project Source Framework is required. Native environments may use an existing verified canonical checkout at the applicable committed revision, with required GitHub freshness checks and the same authorization and stop boundaries. Ordinary skill installation does not create a checkout. ChatGPT continues to read the explicitly identified public repository through authorized access; APR is optional navigation and does not authorize work.
 
 ### Install, Update, and Verify
 
@@ -87,7 +87,7 @@ Use this combined operation on each intended computer in a local Codex session a
 >
 > Verify exact raw installed content using Git blob hashes, source revision, installed path, ownership, skill discovery, canonical governing source accessibility and preservation of existing safeguards. Use the applicable checks in Installation Verification. Verify environment awareness, RS and SS authority routing, all five target selections and missing-source or missing-access handling using safe synthetic or authorized read-only scenarios. Verify local administration on Rotom (no SSH to itself), direct dedicated SSH selection for external targets on all three clients only after separately authorized provisioning and verification, and denial of unauthorized proxy or credential paths. Never attempt unprovisioned SSH connections to pass verification.
 >
-> Do not clone the HIS repository, create a ChatGPT Project or install the Project Source Framework. Use existing authorized GitHub access and local filesystem operations only. Do not use browser control, Computer Use or browser automation.
+> Do not clone the HIS repository, create a ChatGPT Project or install the Project Source Framework. Use existing authorized GitHub access or an existing verified canonical checkout under the source retrieval contract, and local filesystem operations only. Do not use browser control, Computer Use or browser automation.
 >
 > Preserve unrelated skills, AGENTS.md, credentials, permissions, sandbox settings, existing local repositories and configuration. Inspect only applicable HIS discovery locations and active integrations; stop and report ambiguous duplicates, unexpected local modifications or conflicts instead of overwriting or deleting them. Do not provision SSH connections, modify infrastructure or initiate another planning cycle.
 >
