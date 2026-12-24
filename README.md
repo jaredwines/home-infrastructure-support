@@ -47,19 +47,9 @@ flowchart LR
 
 Each physical machine appears once. Rotom administers itself locally without SSH. Wartortle and Blastoise connect independently to every target, including Rotom. No SSH proxies or jump hosts are used. The diagram shows the target topology; see [Access Permissions](#access-permissions) for dated verification and deferred paths.
 
-### ChatGPT Diagnostic Architecture
+### ChatGPT Diagnostic Architecture — Retired
 
-```mermaid
-flowchart TD
-    accTitle: Restricted ChatGPT diagnostics
-    accDescr: ChatGPT connects to Remote Desktop Commander on Rotom as desktopcmd. Rotom diagnostics run locally without SSH. Three separate direct SSH paths to Gateway, NAS and PVE enforce destination commands for identity, health and resources only. No Steam Deck access or repair authority is provided.
-    C[ChatGPT] -->|Remote Desktop Commander| R["Rotom: desktopcmd"]
-    R -->|Restricted direct SSH| G[Gateway]
-    R -->|Restricted direct SSH| N[NAS]
-    R -->|Restricted direct SSH| P[PVE]
-```
-
-Rotom's scoped local checks run as `desktopcmd` without SSH; its account and sandbox controls differ from the remote forced-command restrictions. Each remote path uses a separate dedicated key and permits only `identity`, `health` and `resources` on the destination `codex` account. Confirm device and target identity and host trust before further checks; stop on failed or unverified access. This path grants no arbitrary remote shell, sudo, forwarding, repairs or Steam Deck access. It depends on Rotom being online and cannot recover a Rotom outage; preserve independent recovery. See the [RS ChatGPT Desktop Commander guide](https://github.com/jaredwines/rotom-support/blob/main/guide/ChatGPT-Desktop-Commander.md) and its governing [RS access contract](https://github.com/jaredwines/rotom-support/blob/main/runbook/07-Users-and-Permissions.md#remote-desktop-commander-restricted-ssh-diagnostics).
+The Rotom Remote Desktop Commander integration was retired on 2026-12-17. RS records that its service, device registration, and dedicated restricted SSH access were removed. This repository does not document an active ChatGPT diagnostic route to Rotom, Gateway, NAS or PVE. Do not use or reconstruct the retired interface without separate authorization. Any future ChatGPT connection needs its own current project authorization and independently verified access path; this README does not establish one. See the [RS retirement record](https://github.com/jaredwines/rotom-support/blob/main/runbook/07-Users-and-Permissions.md#remote-desktop-commander-restricted-ssh-diagnostics).
 
 [RS](https://github.com/jaredwines/rotom-support) owns server procedures, [SS](https://github.com/jaredwines/steamdeck-support) owns Steam Deck procedures, and [RC](https://github.com/jaredwines/rotom-compose) owns reviewed deployment configuration. [Optimon](https://github.com/jaredwines/optimon) governs substantive planning; Linear coordinates tickets. The [AI Project Registry (APR)](https://github.com/jaredwines/ai-project-registry) may list public HIS for discovery only; discovery grants no authority or access.
 
@@ -71,9 +61,9 @@ Install the [HIS skill](skills/his/SKILL.md) at user scope on each designated na
 | --- | --- |
 | Blastoise (native Windows) | `%USERPROFILE%\.agents\skills\his\` |
 | Wartortle (macOS) | `~/.agents/skills/his/` |
-| Rotom (native Linux, `codex`) | `/home/codex/.agents/skills/his/` (verify actual supported location) |
+| Rotom (native Linux, account `ai`) | `/home/ai/.agents/skills/his/` (verify actual supported location) |
 
-On Rotom, install only as the existing `codex` account with its supported user-level skill location and authorized read access to public HIS sources. The existing RS deploy key is repository-scoped; do not reuse it for HIS or copy personal credentials. If required source access or the intended account is unavailable, stop and request a scoped handoff or separate authorization for least-privilege, repository-specific read access. Do not change privileges or existing Codex configuration to make installation succeed.
+On Rotom, install only as the existing `ai` account with its supported user-level skill location and authorized read access to public HIS sources. The existing RS deploy key is repository-scoped; do not reuse it for HIS or copy personal credentials. If required source access or the intended account is unavailable, stop and request a scoped handoff or separate authorization for least-privilege, repository-specific read access. Do not change privileges or existing Codex configuration to make installation succeed.
 
 No local HIS Git checkout, global AGENTS.md change, ChatGPT Project or Project Source Framework is required. Native environments may use an existing verified canonical checkout at the applicable committed revision, with required GitHub freshness checks and the same authorization and stop boundaries. Ordinary skill installation does not create a checkout. ChatGPT continues to read the explicitly identified public repository through authorized access; APR is optional navigation and does not authorize work.
 
@@ -109,21 +99,21 @@ For independent verification without write authorization:
 
 These are the standard SSH commands for AI-assisted administration, not operational authority. Use only an independently provisioned, verified and authorized dedicated alias. Retain independent owner recovery under the owning project's procedures; never use it as an AI credential fallback.
 
-| Target | Dedicated Codex alias | When to use | Authority |
+| Target | Dedicated SSH alias | When to use | Authority |
 | --- | --- | --- | --- |
-| Rotom | `ssh codex-rotom` from Wartortle or Blastoise; local on Rotom | Docker, services, application logs, server diagnostics and maintenance | RS |
-| Gateway | `ssh codex-gateway` | Network connectivity, routing, DNS and targeted gateway troubleshooting | RS |
-| NAS | `ssh codex-nas` | Storage, SMB, NFS, filesystem and mount diagnostics | RS |
-| PVE | `ssh codex-pve` | Virtualization, VM diagnostics and host maintenance; Jared-executed restrictions apply | RS |
+| Rotom | `ssh ai-rotom` from Wartortle or Blastoise; local as `ai` on Rotom | Docker, services, application logs, server diagnostics and maintenance | RS |
+| Gateway | `ssh ai-gateway` (remote login as `ai`) | Network connectivity, routing, DNS and targeted gateway troubleshooting | RS |
+| NAS | `ssh ai-nas` (remote login as `ai`) | Storage, SMB, NFS, filesystem and mount diagnostics | RS |
+| PVE | `ssh ai-pve` (remote login as `ai`) | Virtualization, VM diagnostics and host maintenance; Jared-executed restrictions apply | RS |
 | Steam Deck | `ssh codex-steamdeck` (deferred; not provisioned) | SteamOS, games, applications, storage and recovery | SS |
 
-As recorded under RS on 2026-12-14, the eleven direct server paths use `codex-*` aliases and distinct client keys. All three `codex-steamdeck` paths are deferred and unprovisioned; do not attempt them before separate authorization, provisioning and verification. HIS installation grants no credentials or permissions.
+RS records that the four server accounts are now `ai`. Its 2026-12-24 account-rename evidence documents all eleven direct server paths through the `ai-*` aliases passing key-only login from Wartortle, Blastoise and Rotom, with remote sudo checks returning UID 0. Rotom administers itself locally. These checks are dated and do not guarantee present availability or persistence across appliance updates. All three `codex-steamdeck` paths remain deferred and unprovisioned; do not attempt them before separate authorization, provisioning and verification. HIS installation grants no credentials or permissions.
 
 ### How to select a connection
 
 Identify the actual execution environment and target. For server infrastructure, load the RS agent instructions and [runbook index](https://github.com/jaredwines/rotom-support/blob/main/runbook/01-Rotom-Server-Inventory.md); for Steam Deck, load SS agent instructions and [runbook index](https://github.com/jaredwines/steamdeck-support/blob/main/runbooks/index.md). Follow the applicable procedure and approval requirements. Verify target identity, host-key trust, effective dedicated identity and authorized capability before connecting. If access or prerequisites are unavailable, stop affected work and give Jared manual guidance; never fall back to personal credentials.
 
-Invoke `$his` or use a clear request such as “Use HIS to investigate my NAS”. Rotom is the preferred native environment for HIS maintenance and administers itself locally. Wartortle and Blastoise remain independently usable for direct work; neither routes through Rotom. ChatGPT may consult authorized sources for guidance without assumed live SSH. Use [project-system.md](project-system.md) for governing selection and safety rules.
+Invoke `$his` or use a clear request such as “Use HIS to investigate my NAS”. Rotom is the preferred native environment for HIS maintenance and administers itself locally as `ai`. Wartortle and Blastoise remain independently usable for direct work; neither routes through Rotom. ChatGPT may consult authorized sources for guidance without assumed live SSH or diagnostic tools. Use [project-system.md](project-system.md) for governing selection and safety rules.
 
 | Example request | Intended routing |
 | --- | --- |
@@ -181,11 +171,13 @@ If discovery fails, check the supported user-level skill path, client version an
 
 ## Validation Status
 
-**Server paths, 2026-12-14:** Owner-supplied native reports and RS evidence record key-only login and applicable sudo checks for four direct server connections each from Wartortle and Blastoise and three from Rotom. The final retry passed all eleven paths with `codex-*` aliases. Rotom administered itself locally. The three HIS installations reported matching skill blob `caace9d8ab7288e730ebb67bebe201d309d4cdda`, discovery and read-only routing. The client reports and recovery checks were not independently rerun in this repository maintenance session. Rotom's authorized GitHub integration retrieved then-private HIS sources; its RS deploy key remains separate. The current [RS identity and access guidance](https://github.com/jaredwines/rotom-support/blob/main/runbook/07-Users-and-Permissions.md) owns the server details.
+**Historical server paths, verified 2026-12-14; superseded by the account rename below:** Owner-supplied native reports and RS evidence recorded key-only login and applicable sudo checks for four direct server connections each from Wartortle and Blastoise and three from Rotom, using the then-current `codex-*` aliases. Rotom administered itself locally. The three HIS installations reported matching skill blob `caace9d8ab7288e730ebb67bebe201d309d4cdda`, discovery and read-only routing. The client reports and recovery checks were not independently rerun in that repository maintenance session. Rotom's authorized GitHub integration retrieved then-private HIS sources; its RS deploy key remains separate. Current account and SSH details belong to the [RS identity and access guidance](https://github.com/jaredwines/rotom-support/blob/main/runbook/07-Users-and-Permissions.md).
+
+**Four-host account rename, recorded by RS on 2026-12-24:** Rotom, Gateway, NAS and PVE now use account `ai`; their existing IDs, homes, shells, groups, authorized-key bytes and sudo access were preserved. RS records key-only login through `ai-*` aliases from Wartortle, Blastoise and Rotom and successful remote sudo checks. Wartortle and Blastoise use four direct server aliases each; Rotom uses three outbound aliases and administers itself locally as `ai`. RS retains dated host-specific rollback copies and records the current client-key and recovery-copy state. This repository update does not install the new HIS skill or update active ChatGPT settings.
 
 **Recovery and history:** The prior client SSH configurations were reported byte-matched to their recovery entries after alias migration; Blastoise's final 1,796-byte configuration had SHA-256 `78025A14AE0F6215C4F391C2D17173EBA84182C8760FE935A957102303A523CE`. Blastoise's initial blocked recovery write was rolled back before its later successful client-local update. The retired `AGENTS.md`, `project-custom-instructions.txt` and `project-source-workflow.md` remain recoverable in [pre-migration history](https://github.com/jaredwines/home-infrastructure-support/commit/90a9f1fb709138df36ec6333d4a070c7a2905926), [original baseline](https://github.com/jaredwines/home-infrastructure-support/commit/a52b90b35b78bd15ca484ce3b4f4dc9dbdc86972) and [pre-cleanup revision](https://github.com/jaredwines/home-infrastructure-support/commit/38d05e810ce0f4a55b0c9351dff4b311f5b08407). Jared confirmed there was no active HIS ChatGPT framework configuration or local HIS checkout dependency on the two original clients; external settings were not independently inspected during repository cleanup. [SS's instruction change](https://github.com/jaredwines/steamdeck-support/commit/906b9e5af9d7722543cdd24a0d5a58293fbb0f6a) and HIS history retain the phase-specific record.
 
-**Open verification limits:** All `codex-steamdeck` connections remain unprovisioned and unverified. Gateway/NAS reboot or firmware-update SSH persistence, a newer scheduled recovery backup, and some post-shell-change inbound Rotom SSH, sudo and personal-recovery checks were not fully retested. A noninteractive Blastoise PowerShell completion check did not offer SSH host aliases; no completion customization was installed. These are dated limits, not permission to change infrastructure. RS and SS own their future verification and recovery procedures. Repository publication does not establish skill installation or activation on any client.
+**Open verification limits:** All `codex-steamdeck` connections remain unprovisioned and unverified. Gateway/NAS reboot or firmware-update SSH persistence remains unverified. Jared reports the physical 128 GB PVE recovery USB was formatted on 2026-12-24; rebuild it later using the [RS USB recovery procedure](https://github.com/jaredwines/rotom-support/blob/main/guide/PVE-Recovery-Online-and-USB-Methods.md#usb-recovery-prepare-the-usb-while-rotom-and-secrets-are-available), then verify it before relying on it. A noninteractive Blastoise PowerShell completion check did not offer SSH host aliases; no completion customization was installed. These are dated limits, not permission to change infrastructure. RS and SS own their future verification and recovery procedures. Repository publication does not establish skill installation or activation on any client.
 
 <!--
 AI ONBOARDING — AI ASSISTANTS ONLY
