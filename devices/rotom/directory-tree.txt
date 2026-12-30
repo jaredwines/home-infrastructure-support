@@ -1,0 +1,263 @@
+# Staged migration copy from RS commit 2b8d4d4: runbook/08-Rotom-Directory-Tree.txt
+# Current RS source remains authoritative until migration acceptance.
+# 08 - Rotom Directory Tree
+# Documentation set: Rotom Support
+# Document role: Concise current filesystem topology and recovery-critical paths.
+# Configuration semantics remain canonical in documents 02 through 07.
+# Index: 01-Rotom-Server-Inventory.md
+# Maintenance contract: 00-Rotom-Change-Log.md; protected dated history: 09-RS-Change-History.md
+# Evidence date: mixed; Caddy cutover and legacy proxy retirement verified 2026-12-07; corrected path metadata checked 2026-12-08
+#
+# CURRENT TOPOLOGY
+#
+# The reviewed deployment has 25 Compose definitions after the offline Ansible
+# addition and on-demand Gateway/NAS/PVE profiles added on 2026-12-29. These are paths, not a
+# fresh runtime inventory. Container counts, stopped services, Arcane permissions,
+# and unresolved Docker-object ownership remain in 02-Docker-Services.md.
+# The retired rotom-docs rollback stack and network were removed on 2026-10-18.
+# Master Interview's stack, appdata, and private files were removed on 2026-12-07. The legacy proxy container, stack, appdata, and Caddy certificate mounts were also removed on 2026-12-07.
+#
+# /srv/rotom/
+#   stacks/
+#     .git/                              Jared-owned nested Git metadata; public non-secret Compose history
+#     README.md, AGENTS.md, .gitignore   scope, agent routing, and exclusions for the nested repository
+#     platform/
+#       ansible/compose.yaml               offline CLI and on-demand one-host Gateway/NAS/PVE checks; UID 1100
+#       arcane/compose.yaml
+#       cloudflare-ddns/compose.yaml        explicit container DNS 192.168.1.1
+#       command-center/compose.yaml         immutable image digest; loopback-only 8790
+#       homepage/compose.yaml              Homepage + Glances
+#       caddy/compose.yaml                   host-networked reverse proxy; CaddyUI on loopback
+#       infisical/compose.yaml               app loopback-only 8871; private PostgreSQL and Redis
+#       mkdocs-rr/compose.yaml              Rotom Support active stack
+#       sambee/compose.yaml                  loopback-only authenticated SMB-drive service
+#       seafile/compose.yaml                 guarded Seafile, MariaDB, and Redis stack
+#     libraries/
+#       audiobookshelf/compose.yaml        loopback-only 13378; writable non-creating NAS audiobook bind
+#       jellyfin/compose.yaml
+#       paperless/compose.yaml
+#       prowlarr/compose.yaml
+#       qbittorrentvpn/compose.yaml
+#       radarr/compose.yaml
+#       romm/compose.yaml
+#       seerr/compose.yaml                 loopback-only media-request service
+#       sonarr/compose.yaml
+#     hosted-websites/
+#       alohamillworks.com/compose.yaml
+#       jaredwines.com/compose.yaml
+#     game-servers/
+#       palworld-jared/compose.yaml
+#       palworld-fran/compose.yaml
+#     smart-home/
+#       home-assistant/compose.yaml
+#       homebridge/compose.yaml
+#   appdata/                              authoritative VM-local mutable state
+#     platform/
+#       ansible/passwd                      non-secret synthetic identity; read-only bind
+#       ansible/{pve,gateway,nas}-{known-hosts,ssh-config}  per-target trust and SSH inputs; read-only binds
+#       command-center/                     library.db plus active WAL/SHM; owner UID 10001, Platform GID
+#       seafile/{shared,database,backups}/  VM-local Seafile state and MariaDB dumps
+#       sambee/data/                         Sambee SQLite state; UID:GID 1000:1000
+#       sambee/overrides/api-DpbjD9iP.js     read-only buffered-upload compatibility override
+#       homepage/glances/glances.conf
+#       caddy/{data,config}/                  active Caddy certificates, state, and config
+#       caddyui/data/caddyui.db              WAL-mode UI database; included in SQLite staging
+#       infisical/{postgres,redis}/           private database and cache state
+#       mkdocs-rr/{repository,source,site}/  active guarded publisher state
+#       mkdocs-rr/site.before-mirror.*/  transient publisher rollback path; no directories remained after 2026-12-27 cleanup
+#     libraries/
+#       paperless/
+#       prowlarr/
+#       qbittorrentvpn/
+#       radarr/
+#       romm/
+#       sonarr/
+#       jellyfin/
+#       seerr/config/                      protected Seerr settings and SQLite state; numeric owner 1000:1000
+#       audiobookshelf/{config,metadata}/  VM-local Audiobookshelf state; owner 127:5000
+#     hosted-websites/
+#     game-servers/
+#     smart-home/
+#   secrets/                              root-protected; values never document
+#     platform/ansible/                    root-controlled dedicated per-target Ansible keys; contents never document
+#     platform/command-center/password    exact read-only container secret; contents never document
+#     platform/seafile/seafile.env         Seafile runtime secrets; contents never document
+#     platform/sambee/                     protected Sambee credentials; contents never document
+#     platform/infisical/                  root-owned mode 0700; protected Infisical inputs; contents never document
+#     libraries/audiobookshelf/            root-only initial admin credential; value never document
+#   scripts/                              ABSENT on 2026-12-08; do not create to match this topology
+#   backup-staging/                       ABSENT at the evidence date
+#
+# /mnt/
+#   nas-libraries/                        192.168.1.70:/Libraries
+#     audiobooks/                         authoritative Audiobookshelf media; owner 127:5000
+#     documents/
+#       paperless/                        authoritative Paperless media
+#     games/                              authoritative game library; RomM reads this tree
+#       roms/                             RomM's only writable nested bind; browser-upload destination
+#     movies/                             authoritative movie library
+#     shows/                              authoritative TV library
+#     torrents/                           qBittorrent payload
+#     .rotom-qbt-media-ready/              qBittorrent NFS readiness sentinel
+#   nas-rotom-restic-backup/              192.168.1.70:/Rotom_Restic_Backup
+#     rotom-restic-backup/                current guest Restic repository; select recovery points through document 05
+#   nas-cloud/                            192.168.1.70:/Cloud; Seafile library payload and readiness sentinel
+#
+# /etc/
+#   fstab                                 three current guest NFS automount entries
+#   restic/
+#     include.txt
+#     exclude.txt
+#     restic-repository-password          root-only credential; contents never document
+#   systemd/system/
+#     rotom-nas-docker-recovery.service
+#     rotom-qbittorrent-media-guard.{service,timer}
+#     rotom-restic-backup.{service,timer}
+#     rotom-seafile.service                 guarded Cloud-automount activation and Seafile stack startup
+#     rotom-seafile.service.d/retry.conf    bounded 30-second guarded-start retry policy
+#     rotom-seafile-mariadb-dump.{service,timer}
+#     rotom-restic-backup-status-api.service
+#     rotom-weekly-maintenance.{service,timer}
+#
+# /var/backups/system-info/sqlite/
+#   command-center-library.db             transactionally consistent Restic staging copy
+#   caddyui.db                            transactionally consistent CaddyUI SQLite staging copy
+#
+# /home/ai/rollback/                       ai:ai mode 0700; local nonsecret change rollback copies
+#   rotom-support-sync.before-transaction-copy-cleanup-20261227  ai:ai mode 0600; existing unbundled copy, checked 2026-12-27
+#   Agreed independent Rotom/PVE bundle rules and incomplete rollout: 05-Backup-and-Restore.md#local-change-rollback-bundles
+#
+# /usr/local/
+#   bin/
+#     backup-restic-to-nas
+#   sbin/
+#     rotom-nas-docker-recovery
+#     rotom-restic-backup
+#     rotom-restic-backup-status-api
+#     rotom-seafile-nas-guard
+#     rotom-seafile-mariadb-dump
+#     weekly-host-maintenance
+#
+# /opt/
+#   desktop-commander/                    retained locked account home; Desktop Commander service and application removed
+#
+# /home/
+#   jared/                                human administrator
+#     .ccnet/                             private Seafile CLI state
+#     seafile/shared-folder/              Jared-owned local sync; AI account read/write via ACL and /home/ai/seafile/shared-folder symlink
+#   ai/                                   regular administration account; active RS checkout below
+#     seafile/shared-folder -> /home/jared/seafile/shared-folder
+#     projects/
+#       rotom-support/                     active RS checkout
+#       rotom-compose -> /srv/rotom/stacks  navigation shortcut; RC remains in place
+#   fran/                                 human administrator
+#
+# CURRENT SERVICE IDENTITIES
+# platform          997:5002    NSS home /home/platform          physical home absent
+# ansible          1100:1100    NSS home /nonexistent            locked, nologin
+# command-center  10001:5002    container-only UID exception     no host NSS account
+# libraries         127:5000    NSS home /home/libraries         physical home absent
+# hosted-websites   902:5004    NSS home /home/hosted-websites   physical home absent
+# game-servers      995:5001    NSS home /home/game-servers      physical home absent
+# smart-home        126:5003    NSS home /home/smart-home        physical home absent
+# desktopcmd       1001:1001    home /opt/desktop-commander
+#
+# PVE BACKUP TOPOLOGY
+# /mnt/nas-pve-restic-backup/
+#   pve-restic-backup/                    PVE host-configuration Restic repository; recovery evidence in document 05
+# /mnt/pve/nas-rotom-vm-backup/           PVE-managed 192.168.1.70:/Rotom_VM_Backup storage for VMID 100 archives
+# /var/backups/pve-restic-recovery/       PVE recovery staging; current 2026-10-20 worker tree retained locally
+# /etc/restic/restic-repository-password  PVE-local root-only credential
+# /usr/local/sbin/pve-restic-backup
+# /usr/local/sbin/pve-backup-status-api
+# /usr/local/sbin/rotom-vm-vzdump-manual
+# /var/lib/vz/template/iso/proxmox-ve_9.2-1.iso        verified PVE installer retained after the temporary VMID 101 test was removed
+# /var/lib/vz/template/iso/pve-bootstrap-fixture-v18.iso  final synthetic test fixture; not a production backup
+#
+# RETIRED PATH WARNINGS
+#
+# The following guest paths are retired and absent. Do not recreate them from
+# historical records without current NAS-side evidence and explicit authorization:
+# /mnt/nas-media
+# /mnt/nas-library
+# /mnt/nas-downloaders
+# /mnt/nas-documents
+# /mnt/nas-filesync
+# /mnt/nas-web
+# /mnt/nas-gameserver
+# /mnt/nas-smarthome
+# /mnt/nas-customapps
+# /mnt/nas-apps
+# /mnt/nas-auth
+# /mnt/nas-shared-drive
+#
+# Legacy /home service trees and singular domain roots are absent. Current operation
+# uses the five /srv/rotom domains above. Uptime Kuma, Syncthing, Gamarr, JDownloader,
+# the ROM importer, Igir automation, browser-upload bridge, and their dedicated
+# listeners are retired. Standalone Glances paths are retired; Glances itself is
+# current inside Homepage's Compose project.
+#
+# /var/lib/rotom-alerting contains six retained root-owned state files (2026-12-08). The alert workers,
+# scripts, units, timers, Homepage integration, and delivery configuration are absent.
+#
+# PRE-MIGRATION RESTORATION TARGET
+#
+# Use current documents 02 through 07 first. Historical paths below are recovery
+# evidence, not current deployment targets.
+#
+# Final pre-virtualization Restic snapshot:
+#   fbe1838e, 2026-09-25 18:14:22 PDT
+#   Validation, restore-test results, and current availability caveats are owned by
+#   05-Backup-and-Restore.md#final-pre-virtualization-restic-baseline.
+#
+# Preserved audit paths inside the historical guest source scope:
+# /home/jared/audits/jar-22-2026-09-22
+# /home/jared/audits/jar-23-2026-09-23
+# /home/jared/audits/jar-24-2026-09-25
+#
+# Historical raw NVMe image:
+# /mnt/nas-shared-drive/rotom-bare-metal/jar-25-2026-09-25/rotom-nvme-live-pre-proxmox-2026-09-25.img
+# Recorded size, SHA-256, reread/partition evidence, and recovery limitations:
+# 05-Backup-and-Restore.md#raw-nvme-rollback-image.
+# best-effort live / crash-consistent; actual bare-metal restore not rehearsed
+# guest Shared Drive mount retired; separately authorized NAS access required
+#
+# RECOVERY RULES
+# Supplementary RS total-loss guide: guide/PVE-and-Rotom-Total-Loss-Recovery.md (not a canonical operational fact owner).
+# - Verify an exact recovery point before use.
+# - Restore into an isolated target when practical.
+# - Preserve numeric identity, modes, ACLs, secret boundaries, and non-creating binds.
+# - Do not overwrite production merely to test recoverability.
+# - Do not manually alter Restic repository internals.
+# - Do not infer NAS-side deletion from a retired guest mount.
+# - Keep PVE actions Jared-executed where the RS labels them that way.
+#
+# RS / AI / GITHUB
+# /home/ai/projects/rotom-compose -> /srv/rotom/stacks             navigation shortcut
+# /home/ai/projects/rotom-support/                                 active RS checkout
+# /home/ai/projects/rotom-support/runbook/                         numbered RS documents 00–09
+# /home/ai/projects/rotom-support/architecture/                    supplementary RS architecture material; defers to current runbook authority
+# /srv/rotom/appdata/platform/mkdocs-rr/repository/        root-owned Rotom Support publisher clone
+# /srv/rotom/appdata/platform/mkdocs-rr/repository.pre-runbook-directory-20261016/  ABSENT on 2026-12-08; historical former publisher clone, not a current recovery path
+# /usr/local/bin/rs                                      canonical installed helper
+# /usr/local/bin/rr                                      compatibility wrapper
+# /home/jared/.config/rr/repository                      private path configuration
+# /srv/rotom/stacks/                                        nested public Git working tree for reviewed non-secret Compose configuration
+# https://github.com/jaredwines/rotom-compose               public off-site configuration-history copy; not a recovery or secret store
+# Intentionally tracked repository content is RS; untracked/ignored/generated/Git-internal content is excluded.
+# Use the checkout resolved by rs path as the working source for all RS content.
+# Router/WAN, PVE, NAS control-plane, and NAS snapshot operation were owner-confirmed working on 2026-10-17;
+# exact authenticated control-plane exports were intentionally not captured in this review.
+#
+# NEEDS VERIFICATION
+# - Root-only rollback archive retention.
+# - Residual Docker network/image objects before any object cleanup.
+# - Incident-specific recovery-point selection.
+#
+# MAINTENANCE AND REVALIDATION TRIGGERS
+# Follow the canonical Runbook-First Maintenance Standard in
+# 00-Rotom-Change-Log.md#runbook-first-maintenance-standard.
+# Revalidate when an operationally important path, mount, identity, service root,
+# backup destination, recovery artifact, total-loss phase, or ownership boundary changes. Update the
+# owning subject document as well; this file records topology and must not become a
+# competing procedure owner.
