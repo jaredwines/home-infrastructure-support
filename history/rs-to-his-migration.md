@@ -2,7 +2,14 @@
 
 ## Staged transfer from RS commit `2b8d4d4`
 
-GitHub identity verification on 2026-12-29 confirms RS is `jaredwines/rotom-support` (repository ID `1390601496`) at source commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`. HIC is `jaredwines/home-infrastructure-compose` (repository ID `1427692148`) and contains the reviewed Compose source formerly called RC; the prior `rotom-compose` URL redirects to this repository. The former empty HIC repository (ID `1514984455`) is deleted. This HIS candidate is on branch `codex/rs-to-his-docs-2b8d4d4`, based on HIS `main` at `9ece5b6274dadb4581d7b9a38222eed71549fa4f`. It copies 25 documentation files into HIS and preserves the RS source snapshot in `rotom-support`. Each copied Markdown file carries a staged-migration notice; links to source tooling that is not transferred are pinned to the RS source commit.
+GitHub identity verification on 2026-12-29 confirms RS is `jaredwines/rotom-support` (repository ID `1390601496`) at source commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`. HIC is `jaredwines/home-infrastructure-compose` (repository ID `1427692148`) and contains the reviewed Compose source formerly called RC; the prior `rotom-compose` URL redirects to this repository. The former empty HIC repository (ID `1514984455`) is deleted. The initial candidate branch `codex/rs-to-his-docs-2b8d4d4` was merged to HIS `main` by PR #4 at `caa6e69b1d2cd136cccd78d192067e39d292bcf4`. PR #5 refreshed the HIS copies of RS documents 02 and 09 from RS `main` at `eb5f3748b00a4027345d54387a4775265d270c6d`; it was merged at HIS commit `7d0a1f88b95abca9386c7a1fb7992946d6ba0d0d` on 2026-12-30. The original 25-document transfer and pinned RS source snapshot remain intact. Each copied Markdown file carries a staged-migration notice; links to source tooling that is not transferred are pinned to the RS source commit.
+
+### Transfer status as of 2026-12-30
+
+- **Verified source:** RS `main` is at `eb5f3748b00a4027345d54387a4775265d270c6d`; `rs check` passed with a clean checkout matching `origin/main`.
+- **Verified mapping:** All 25 source paths from the baseline and all 25 HIS destinations exist. Only RS `runbook/02-Docker-Services.md` and `runbook/09-RS-Change-History.md` changed since the baseline; their HIS copies were refreshed in PR #5. The remaining 23 mapped source documents are unchanged since the baseline at this RS revision.
+- **Verified links:** The staged candidate passed a relative-link and anchor scan across 24 mapped Markdown files with no missing targets or unresolved anchors. `git diff --check` passed. The GitHub rendered view of the Docker runbook was inspected; GitHub did not expose rendered content for the 645 KB change-history file, so that preview remains unverified.
+- **Authority:** This is still a staged documentation transfer. RS remains the operational authority for Rotom, Gateway, NAS and PVE, and SS remains the authority for Steam Deck. No publisher, client, host or service cutover is recorded by the two HIS merges.
 
 ### File mapping
 
@@ -38,9 +45,22 @@ The RS root `AGENTS.md`, `internals/agents/README.md` and `internals/agents/roto
 
 ### Not included in this stage
 
-- RS scripts, service units, tests or recovery bundle outputs.
 - HIC/RC Compose files or the live `/srv/rotom/stacks/` working tree.
 - SS documentation, scripts, assets or fixtures.
 - Authority cutover, source deletion, repository archival, host changes or service lifecycle actions.
+
+### Remaining tracked RS implementation and support files
+
+The 25-file transfer copied documentation READMEs for these areas but not their 52 implementation, test, asset, or metadata files. Counts are from RS `main` at `eb5f3748b00a4027345d54387a4775265d270c6d`.
+
+| RS area | Files not transferred | Candidate owner and gate |
+| --- | ---: | --- |
+| `internals/publisher/` | 9 | **Proposed HIS publisher tooling.** Review the builder, sync logic, checks and service units. RS currently documents the site as publishing from an RS deployment clone; verify the live source, build, readiness, rollback and timer before changing it. |
+| `internals/tooling/pve-recovery/` | 30 | **Proposed HIA recovery implementation; HIS retains the recovery procedures.** Preserve independently available offline resources and verify bundle assembly, restore, and recovery tests before any RS retirement. |
+| `internals/tooling/repository/` | 7 | **Proposed HIS repository maintenance tooling.** Review the `rs` helper and validation contracts, then decide which remain, are renamed, or are replaced; do not assume the current installed helper follows HIS. |
+| `internals/tooling/rotom-compose/` | 2 | **Owner unresolved; HIC is a candidate** if the credential helper remains necessary for HIC access. Review its access boundary and installed copy; keep credentials outside Git. |
+| RS root and agent metadata | 4 | HIS already owns its own `AGENTS.md` and governance. Compare the two RS internal agent documents for unique safeguards and review `.gitignore` separately; do not copy RS instructions into active HIS policy without reconciliation. |
+
+These owner assignments are proposals, not accepted migrations. The associated source files, service units, installed helpers and current deployments remain with their existing owners until their replacements are reviewed and verified. The support-site transition and client/tooling updates need their owning procedures and separate live verification.
 
 Until the transition is accepted, the staged copies are review material and current RS/SS sources retain operational authority. HIA remains the implementation repository; its current recovery and Compose deployment entry points remain fail-closed.
