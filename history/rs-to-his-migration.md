@@ -52,7 +52,7 @@ The RS root `AGENTS.md`, `internals/agents/README.md` and `internals/agents/roto
 
 ### Remaining tracked RS implementation and support files
 
-The original 25-document transfer left 52 RS implementation, test, asset, or metadata files outside that stage. The inventory below was rechecked against RS `main` at `f8415eda9f36c4a2e04baa4a4229f16671739a68` on 2026-12-30. Ported files and remaining gates are identified per area; a source copy alone does not replace or verify an installed tool.
+The original 25-document transfer left 52 RS implementation, test, asset, or metadata files outside that stage. The inventory below was rechecked against RS `main` at `383206014d30f65c27d73e668dc1061bf2973182` on 2026-12-30. Ported files and remaining gates are identified per area; a source copy alone does not replace or verify an installed tool.
 
 | RS area | Files outside the 25-document transfer | Assigned destination and completion gate |
 | --- | ---: | --- |
@@ -140,3 +140,11 @@ Until the transition is accepted, the staged copies are review material and curr
 - **Refreshed copies:** Updated HIS's staged Semaphore task evidence in runbook 02 and the current history entry in runbook 09. Advanced the RS provenance pins in README, project-system, both staged source notices, and this migration record. The runbook 08 directory tree remains current at RS `c5de58b15f46858d34c7ed0a369a912f6dd77574` because RS document 08 did not change in `f8415ed`.
 - **Evidence:** Public Semaphore password login succeeded after TOTP and recovery were disabled. Tasks 5 (PVE), 6 (Gateway), and 7 (NAS) each completed six successful tasks with `changed=0`, `unreachable=0`, and `failed=0`; strict checks found no remaining target-side Ansible temporary entries. All three used HIA `main` at `3b3c29ab256117fd32031008b025b4457fac620c`, the production inventory, the reviewed information playbook, and their fixed one-host limits. No HIA or HIC source or configuration was changed.
 - **Authority and gates:** HIS remains staged documentation; RS remains the operating authority. HIA recovery and Compose deployment remain fail-closed. The recovery USB is absent, fresh-hardware recovery is untested, and the live HIC source checkout and installed 27-file map remain unchanged.
+
+
+### RS documentation refresh at `3832060` on 2026-12-30
+
+- **Verified source:** RS `main` is `383206014d30f65c27d73e668dc1061bf2973182`; `rs check` passed with a clean checkout matching GitHub. This commit changes RS runbooks 02 and 09 only.
+- **Refreshed copies:** Replaced HIS's staged HIC/HIA section with the current RS section, copied the new RS history entry, and advanced README, project-system, staged provenance, and migration inventory pins. RS runbook 08 did not change, so its HIS copy remains at `c5de58b15f46858d34c7ed0a369a912f6dd77574`.
+- **Current HIC/HIA status:** HIC `main` is `afae761a5c77ecf773f16d75834e612009bc2a31`; the live RC Ansible definition matches the reviewed one-unit `tools` profile, and default and profile Compose validation pass. HIC PR #1 remains open/draft at `1944f6277c355fb44ab61772a5fc92d86cb0d999` and is no longer mergeable after `main` advanced. HIA PR #3 remains open/draft at `4611c24cbfa0868e719068c51eea48d03f6ddaaa`. Its local mounted playbook and manifest remain untracked in the HIA checkout; their Git blob IDs match PR #3, while the pre-existing `AGENTS.md` modification was left untouched.
+- **Boundary and remaining gates:** The staging profile prepares one bundle but does not install it or manage service lifecycle. One `platform/ansible` file is already installed in RC as recorded by RS; no further stage or install ran during this refresh. HIA recovery and full Compose deployment remain fail-closed. The recovery USB is absent and fresh-hardware recovery is untested. RS remains the operating authority until a separately reviewed cutover is accepted.
