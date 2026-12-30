@@ -63,4 +63,12 @@ The 25-file transfer copied documentation READMEs for these areas but not their 
 
 These owner assignments are proposals, not accepted migrations. The associated source files, service units, installed helpers and current deployments remain with their existing owners until their replacements are reviewed and verified. The support-site transition and client/tooling updates need their owning procedures and separate live verification.
 
+
+### Live publisher baseline checked 2026-12-30
+
+- Rotom's `rs check` passed. RS `main` is clean and matches GitHub at `eb5f3748b00a4027345d54387a4775265d270c6d`.
+- The root-owned deployment clone at `/srv/rotom/appdata/platform/mkdocs-rr/repository` is clean on `main`, tracks `origin/main`, and uses the expected RS GitHub origin. Its HEAD and the site's `.repository-commit` marker both match the verified RS revision.
+- The synchronization timer is active; the last one-shot service run exited successfully. The local published site returned HTTP 200.
+- The installed `build-input.py` and both systemd unit files match the tracked RS sources. The installed `/usr/local/sbin/rotom-support-sync` differs only by omission of the two PVE Bootstrap redirect entries. RS records this live difference in [document 06](https://github.com/jaredwines/rotom-support/blob/eb5f3748b00a4027345d54387a4775265d270c6d/runbook/06-Maintenance-and-Automation.md); any publisher port must preserve those redirects.
+- These read-only checks establish the current RS publisher baseline. They do not establish an HIS publisher, verify the public HTTPS route or client behavior, or authorize a source switch. No publisher, site, unit, timer, or client was changed.
 Until the transition is accepted, the staged copies are review material and current RS/SS sources retain operational authority. HIA remains the implementation repository; its current recovery and Compose deployment entry points remain fail-closed.
