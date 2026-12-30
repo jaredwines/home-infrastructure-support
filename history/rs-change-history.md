@@ -1,10 +1,27 @@
 # 09 - RS Change History
 
-> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d` and `a5a286bc5b7bb00ee237472a87b711b194587a6a` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d`, `a5a286bc5b7bb00ee237472a87b711b194587a6a`, and `14e3e5ddc9650c1eabaca15e48493869a90f352f` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
 
 **Document role:** Protected dated RS change history; current maintenance rules remain in [00 - RS Governance and Change Control](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules).
 
 ## Change History
+
+## 2026-12-30 — Clarify PVE Ansible key status in the service table
+
+- **Files changed:** `runbook/02-Docker-Services.md` and this history.
+- **Status:** Documentation only.
+- **Changes:** Corrected the Ansible service-table summary to state that the Gateway, NAS, and PVE Ansible target keys use OpenSSH `restrict`, while PVE's host-wide SSH policy remains unchanged. This resolves stale table wording against the current PVE preflight text and the verified key-change record below it.
+- **Evidence:** RS `main` at `fde9c8fc8734eb816802ff63753a04e7a52df252` records PVE's single Ansible authorized key with `restrict`, successful `sshd -t`, and the one-host check with six successful tasks and no changes or failures. HIA PR #4 subsequently updated HIA's instructions and README; it merged at `3b3c29ab256117fd32031008b025b4457fac620c` on 2026-12-30. No host, Compose, key, or service state changed for this documentation correction.
+- **Outstanding:** None.
+
+## 2026-12-30 — Restrict the PVE Ansible SSH key
+
+- **Files changed:** `runbook/02-Docker-Services.md`, `runbook/07-Users-and-Permissions.md`, and this history.
+- **Status:** Implemented and verified; Gateway/NAS persistence, key recovery, and Semaphore MFA enrollment remain unresolved.
+- **Changes:** Added OpenSSH `restrict` to PVE's single Ansible authorized key while preserving its account, key, and server-wide SSH policy. A root-only rollback copy of the prior file is at `/root/rollback/2026-12-30-ansible-pve/authorized_keys.before`.
+- **Verified:** PVE `sshd -t` passed. The existing one-host information playbook succeeded with six successful tasks, `changed=0`, `unreachable=0`, and `failed=0`; no Ansible temporary directories remained. The Ansible account remains locked, without sudo or supplementary groups. No Compose or container definition changed.
+- **Cross-repository impact:** Reviewed CRIF workflow and relationships at `eecebaace40c75449a76c94e540c263871103126`. HIA local `AGENTS.md` at `e20993799fb0d9e9c4accc0bce777772325d3666` still says the PVE key policy remains unchanged. HIA was not modified; that downstream instruction needs a separately authorized update before future HIA work relies on it. No relationship record change is supported by this task.
+- **Outstanding:** Semaphore TOTP enrollment was not verified or changed because it requires the administrator's interactive authenticator enrollment. No approved independent recovery destination for the three runtime keys was available; use reviewed targeted rekeying through the independent admin path if a key is lost. Gateway/NAS account persistence across updates remains unverified because no update or reboot was performed.
 
 ## 2026-12-30 — Switch the public support site source to HIS
 
