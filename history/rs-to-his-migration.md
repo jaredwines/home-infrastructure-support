@@ -51,17 +51,17 @@ The RS root `AGENTS.md`, `internals/agents/README.md` and `internals/agents/roto
 
 ### Remaining tracked RS implementation and support files
 
-The 25-file transfer copied documentation READMEs for these areas but not their 52 implementation, test, asset, or metadata files. Counts are from RS `main` at `eb5f3748b00a4027345d54387a4775265d270c6d`.
+The 25-document transfer did not transfer 52 RS implementation, test, asset, or metadata files. The inventory below was rechecked against RS `main` at `a5a286bc5b7bb00ee237472a87b711b194587a6a` on 2026-12-30. These assignments allocate future owners; they do not mean code was moved or its replacement verified.
 
-| RS area | Files not transferred | Candidate owner and gate |
+| RS area | Files outside the 25-document transfer | Assigned destination and completion gate |
 | --- | ---: | --- |
-| `internals/publisher/` | 9 | **The HIS publisher implementation is active on Rotom as of 2026-12-30.** The exact pre-cutover RS deployment clone and root-only rollback copies are retained; see the verified cutover record below. |
-| `internals/tooling/pve-recovery/` | 30 | **Proposed HIA recovery implementation; HIS retains the recovery procedures.** Two published text resources are staged under `devices/pve/runbooks/`, and the tests README is archived. Preserve independently available offline resources and verify bundle assembly, restore and recovery tests before any RS retirement. |
-| `internals/tooling/repository/` | 7 | **Proposed HIS repository maintenance tooling.** Review the `rs` helper and validation contracts, then decide which remain, are renamed, or are replaced; do not assume the current installed helper follows HIS. |
-| `internals/tooling/rotom-compose/` | 2 | **Owner unresolved; HIC is a candidate** if the credential helper remains necessary for HIC access. Review its access boundary and installed copy; keep credentials outside Git. |
-| RS root and agent metadata | 4 | HIS owns the active `AGENTS.md` and governance. Historical RS instruction snapshots are retained under `history/rs-published-pages/`; `.gitignore` remains to be reviewed separately. Do not use the archived RS instructions as active HIS policy. |
+| `internals/publisher/` | 9 | **Already ported and active in HIS.** Keep the RS publisher snapshot and exact rollback copies through a separate retention and cleanup decision. |
+| `internals/tooling/pve-recovery/` | 30 | **HIA recovery implementation:** `recovery/`, PVE playbooks/roles, supporting scripts and tests. **HIS keeps the procedures and offline operator guidance.** Preserve independently available recovery resources; verify bundle assembly, offline inputs, isolated restore, online handoff, and recovery rehearsal before RS retirement. HIA recovery remains fail-closed until those gates pass. |
+| `internals/tooling/repository/` | 7 | **HIS `scripts/repository/`.** Adapt the guarded repository workflow and validation tests for HIS; do not blindly rename `rs` or assume the installed helper follows the HIS workflow. Review `rr` callers before retiring compatibility support. Keep `rs` for RS operations until a replacement is reviewed and verified. |
+| `internals/tooling/rotom-compose/` | 2 | **HIS `scripts/rotom-compose/` support tooling.** This is the assigned owner for the Rotom HIC checkout credential wrapper and its test; HIC remains Compose configuration. Before replacing the installed helper, review its exact root wrapper, sudoers boundary, checkout callers, and current need. Keep credentials outside Git. |
+| RS root and agent metadata | 4 | **HIS owns active project instructions and governance.** Review `.gitignore` and adopt only relevant HIS-specific patterns. Keep superseded RS agent snapshots as historical evidence where useful; they are not active HIS instructions. |
 
-Remaining owner assignments are proposals. The HIS publisher is installed and its cutover is recorded below; the pre-cutover RS publisher clone and exact rollback copies remain retained. RS recovery and repository-maintenance tooling still need separate ownership review. The publisher cutover did not transfer operational procedure authority, and future client or tooling changes require their own procedures and verification.
+These assignments do not transfer operating authority or change live systems. Until a separate cutover is accepted, current RS remains the operating reference, RS remains the repository workflow for RS changes, and HIA recovery and Compose deployment remain fail-closed. Before RS retirement, reconcile HIS task routing and governance with the new owners; compare operational guidance with current evidence; migrate and verify the HIA recovery implementation and HIS repository tooling; review the installed HIC credential helper; and preserve recovery and publisher rollback until their retention gates are accepted. This migration record does not modify HIA or HIC.
 
 ### Live publisher baseline checked 2026-12-30
 
@@ -88,7 +88,7 @@ Remaining owner assignments are proposals. The HIS publisher is installed and it
 - Local `127.0.0.1:8082` and public `https://support.rotom.casa/` returned HTTP 200. The new Docker and PVE pages, prior RS runbook and PVE Bootstrap aliases, archived agent page, `/AGENTS/`, and `/raw/AGENTS.md` returned HTTP 200 with expected content. The old/new Docker runbook raw aliases and PVE `ONLINE-COMMAND.txt` raw aliases were byte-identical.
 - The previous RS clone remains at `/srv/rotom/appdata/platform/mkdocs-rr/repository.rs-before-his-20261230`. A root-only rollback directory at `/root/rollback/his-publisher-cutover-20261230` retains byte-verified copies of the previous site, publisher, builder, and systemd units. HIS's isolated publisher test checked rollback ordering; no production failure was injected and no live rollback was required.
 - RS commit `a5a286bc5b7bb00ee237472a87b711b194587a6a` records the cutover, updates the portal source description and states that RS remains the operating reference pending separate acceptance of the staged HIS procedures. HIA, HIC, SS and CRIF were not changed.
-- **Still outstanding:** Review and accept HIS's operational procedures separately before transferring authority. Keep RS and the exact rollback copies available while the remaining RS recovery and repository tooling are reviewed for replacement.
+- **Still outstanding:** Review and accept HIS's operational procedures separately before transferring authority. Keep RS and exact rollback copies available while the assigned HIA recovery implementation and HIS repository tooling are migrated and verified; complete the HIC credential-helper review before replacing its installed source.
 
 ### HIS authority references synchronized after publisher port
 
