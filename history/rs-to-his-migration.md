@@ -6,7 +6,7 @@ GitHub identity verification on 2026-12-29 confirms RS is `jaredwines/rotom-supp
 
 ### Transfer status as of 2026-12-30
 
-- **Verified source:** RS `main` is at `eb5f3748b00a4027345d54387a4775265d270c6d`; `rs check` passed with a clean checkout matching `origin/main`.
+- **Verified source:** Before publisher cutover, RS `main` was at `eb5f3748b00a4027345d54387a4775265d270c6d` and `rs check` passed. RS `main` now includes the cutover record at `a5a286b`; the post-push `rs check` passed with the clean checkout matching `origin/main`.
 - **Verified mapping:** All 25 source paths from the baseline and all 25 HIS destinations exist. Only RS `runbook/02-Docker-Services.md` and `runbook/09-RS-Change-History.md` changed since the baseline; their HIS copies were refreshed in PR #5. The remaining 23 mapped source documents are unchanged since the baseline at this RS revision.
 - **Verified links:** The staged candidate passed a relative-link and anchor scan across 24 mapped Markdown files with no missing targets or unresolved anchors. `git diff --check` passed. The GitHub rendered view of the Docker runbook was inspected; GitHub did not expose rendered content for the 645 KB change-history file, so that preview remains unverified.
 - **Authority:** This is still a staged documentation transfer. RS remains the operational authority for Rotom, Gateway, NAS and PVE, and SS remains the authority for Steam Deck. No publisher, client, host or service cutover is recorded by the two HIS merges.
@@ -78,11 +78,21 @@ The remaining owner assignments are proposals. The publisher port and resource c
 - The current RS publisher exposes 31 tracked files. The candidate maps the 25 transferred documents, preserves three additional published RS pages as marked history, stages `ONLINE-COMMAND.txt` and `START-HERE.txt` as PVE runbook resources, and serves the new HIS `AGENTS.md` at the matching root route. It preserves the old page and raw paths for moved files and the PVE Bootstrap aliases.
 - Archived RS instruction pages carry the pinned source revision and a notice that they are not active HIS policy. The two PVE text resources remain byte-for-byte copies; their generated site pages identify them as staged RS material. The PVE runbook README records the authority and rehearsal limits.
 - `python3 scripts/publisher/test-publisher.py` passed, including the embedded raw-path and redirect checks. `python3 scripts/publisher/preview-site.py --sudo-docker` passed without MkDocs warnings. `sh -n` passed for the publisher scripts and `git diff --check` passed.
-- The candidate has not been installed on Rotom. A host `--validate-only` run, rollback exercise, public HTTPS route and representative live page/raw checks remain outstanding before a separately reviewed source switch. No service, timer, site, client or authority changed.
+- The publisher was installed and cut over on 2026-12-30 at HIS `main` revision `95fbbe101addb8d39cf9064da3090a046582d6b3`. The host `--validate-only` run, full publish, rollback-copy checks, public HTTPS route, and representative page/raw checks passed. See the verified cutover section below. The site-source switch did not transfer operational authority from RS.
+
+
+### Verified live HIS publisher cutover 2026-12-30
+
+- With approval, Rotom's scheduled publisher source was switched from RS to HIS `main` at `95fbbe101addb8d39cf9064da3090a046582d6b3`. The separate root-owned deployment clone is clean on `main` with the expected HIS origin. The active sync script, builder and systemd units match the HIS sources.
+- The host `--validate-only` build passed before the full publish. The published site marker matches the HIS revision. The five-minute timer is enabled and active; a systemd one-shot check completed successfully.
+- Local `127.0.0.1:8082` and public `https://support.rotom.casa/` returned HTTP 200. The new Docker and PVE pages, prior RS runbook and PVE Bootstrap aliases, archived agent page, `/AGENTS/`, and `/raw/AGENTS.md` returned HTTP 200 with expected content. The old/new Docker runbook raw aliases and PVE `ONLINE-COMMAND.txt` raw aliases were byte-identical.
+- The previous RS clone remains at `/srv/rotom/appdata/platform/mkdocs-rr/repository.rs-before-his-20261230`. A root-only rollback directory at `/root/rollback/his-publisher-cutover-20261230` retains byte-verified copies of the previous site, publisher, builder, and systemd units. HIS's isolated publisher test checked rollback ordering; no production failure was injected and no live rollback was required.
+- RS commit `a5a286b` records the cutover, updates the portal source description and states that RS remains the operating reference pending separate acceptance of the staged HIS procedures. HIA, HIC, SS and CRIF were not changed.
+- **Still outstanding:** Review and accept HIS's operational procedures separately before transferring authority. Keep RS and the exact rollback copies available while the remaining RS recovery and repository tooling are reviewed for replacement.
 
 ### HIS authority references synchronized after publisher port
 
 - On 2026-12-30, corrected the HIS root instructions, project system, governance and README to identify `2b8d4d454794e8cf024d74c4cab092cefb4177cd` as the initial transfer baseline, record the later refresh of RS runbooks 02 and 09 from `eb5f3748b00a4027345d54387a4775265d270c6d`, and route current server operations to RS `main`.
-- Merging publisher candidate PR #9 did not install it or change the live site, clients, or operational authority. The live source-switch gates remain outstanding.
+- At the time PR #9 merged, the candidate was not installed; the live source-switch gates remained outstanding. The verified cutover is recorded below.
 
 Until the transition is accepted, the staged copies are review material and current RS/SS sources retain operational authority. HIA remains the implementation repository; its current recovery and Compose deployment entry points remain fail-closed.
