@@ -1,19 +1,17 @@
-# Rotom Repository Internals Overview
+# Staged RS Internals Documentation
 
-> **Staged migration copy:** Source `internals/README.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** This overview was transferred from RS `internals/README.md` at commit `2b8d4d4`. It describes RS repository documentation and does not make RS tooling part of HIS. RS remains the operational authority for Rotom, Gateway, NAS and PVE until the procedure migration is separately reviewed and accepted.
 
-This directory is an RS component containing material that supports work on and publication of the repository. It is not an operational runbook collection, and its tracked files do not override current runbook facts or procedures.
-
-Internals are optimized for both AI assistants and humans maintaining RS tooling, validation, agent support, and publication. Keep instructions precise and preserve the context needed to use and maintain these components safely. Follow the [RS Audience and Quality Standard](../devices/rotom/runbooks/00-Rotom-Change-Log.md#rs-audience-and-quality-standard).
+This directory contains RS internals documentation staged in HIS. The publisher implementation is now active and documented in [`publisher/`](publisher/README.md). The other linked tooling sections are documentation references; their supporting RS implementations have not been transferred by this publisher cutover.
 
 ## Contents
 
 - [`agents/`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/agents/README.md) stores agent-support reference material.
-- [`tooling/`](tooling/README.md) provides the guarded repository helper and validation scripts.
-- [`publisher/`](publisher/README.md) contains the repository mirror implementation and its checks.
+- [`tooling/`](tooling/README.md) documents RS's guarded repository helper and validation scripts; the implementation remains in RS.
+- [`publisher/`](publisher/README.md) documents the active HIS support-site publisher and its checks.
 
 For repository commands and checks, start with [tooling](tooling/README.md). For the support-site implementation, start with [publisher](publisher/README.md).
 
 ## Validation and maintenance
 
-Use the root [repository instructions](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/AGENTS.md) before changing internal repository material. If an internal change alters an RS-owned procedure, fact, publication contract, or source map, also follow the [canonical maintenance contract](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules). Validate the affected area with the scripts described in the tooling README.
+Follow HIS's current repository instructions for edits to these staged documents. For Rotom operations, use the current RS instructions and procedures until operational authority is separately accepted. Do not assume an RS helper or script is present in HIS because its documentation appears here.
