@@ -1,9 +1,18 @@
 # 09 - RS Change History
 
-> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d`, `a5a286bc5b7bb00ee237472a87b711b194587a6a`, `fde9c8fc8734eb816802ff63753a04e7a52df252`, `14e3e5ddc9650c1eabaca15e48493869a90f352f`, and `77309e108443357fd63e2ef4fd5a33eac18b0899` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d`, `a5a286bc5b7bb00ee237472a87b711b194587a6a`, `fde9c8fc8734eb816802ff63753a04e7a52df252`, `14e3e5ddc9650c1eabaca15e48493869a90f352f`, `77309e108443357fd63e2ef4fd5a33eac18b0899`, and `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
 **Document role:** Protected dated RS change history; current maintenance rules remain in [00 - RS Governance and Change Control](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules).
 
 ## Change History
+
+## 2026-12-30 — Keep public Semaphore access password-only
+
+- **Files changed:** `runbook/01-Rotom-Server-Inventory.md`, `runbook/02-Docker-Services.md`, `runbook/03-Network-and-Domains.md`, `runbook/07-Users-and-Permissions.md`, and this history.
+- **Status:** Implemented and verified.
+- **Changes:** At Jared's direction, disabled Semaphore TOTP and TOTP recovery in RC (`SEMAPHORE_TOTP_ENABLED=false` and `SEMAPHORE_TOTP_ALLOW_RECOVERY=false`) while retaining the public HTTPS route and required password authentication. RC commit `574dd0a29e0e25e9f63135028c1b8e2399c31c72` was pushed to canonical HIC `main`; only `ansible-semaphore-1` was recreated. The Homepage link and Caddy route were already in place.
+- **Evidence:** Effective container environment reports both flags `false`; SQLite `user__totp` has zero rows; the container is running with zero restarts. Semaphore returned HTTP `200`, the Caddy HTTPS route returned `200` and HTTP redirected with `308`, and the Homepage services API returned `200` with the expected link. A fresh Check-Host probe after the container change returned HTTPS `200` from Germany, India, and Poland via `68.8.40.225` ([report](https://check-host.net/check-report/64f9f34fkb14)).
+- **Cross-repository impact:** HIC's RC deployment state is reflected here. HIA's stage-only draft remains inactive and was not changed; no downstream repository was modified.
+- **Outstanding:** None.
 
 ## 2026-12-30 — Publish Semaphore through the Caddy CLI route source
 
