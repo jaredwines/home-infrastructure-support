@@ -1,10 +1,20 @@
 # 09 - RS Change History
 
-> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commit `eb5f3748b00a4027345d54387a4775265d270c6d` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d` and `a5a286bc5b7bb00ee237472a87b711b194587a6a` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
 
 **Document role:** Protected dated RS change history; current maintenance rules remain in [00 - RS Governance and Change Control](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules).
 
 ## Change History
+
+## 2026-12-30 — Switch the public support site source to HIS
+
+- **Files changed:** `README.md`, `internals/publisher/README.md`, `runbook/00-Rotom-Change-Log.md`, `runbook/01-Rotom-Server-Inventory.md`, `runbook/06-Maintenance-and-Automation.md`, and this history.
+- **Status:** Implemented and verified. The public support site now publishes from HIS `main`; RS remains the operating reference for Rotom, Gateway, NAS, and PVE until the migrated documentation is separately reviewed and accepted as operational authority.
+- **Changes:** Switched the deployment clone and installed publisher to the HIS repository while retaining the previous RS deployment clone and site. Kept the existing service/timer names, loopback site listener, Caddy route, and previous RS page/raw compatibility paths. No Caddy or Compose configuration changed.
+- **Verified:** HIS `main` at `95fbbe101addb8d39cf9064da3090a046582d6b3`; the publisher tests and isolated preview passed from that revision. The host `--validate-only` build passed before publishing. The installed publisher, builder, and systemd unit files match HIS sources. The site marker and clean deployment clone are both at the HIS revision. Local `127.0.0.1:8082` and public `https://support.rotom.casa/` returned HTTP 200. New HIS pages, previous RS page aliases, PVE Bootstrap aliases, `/AGENTS/`, and `/raw/AGENTS.md` returned HTTP 200. Old/new raw Docker and PVE recovery command paths were byte-identical. The enabled timer is active and a systemd one-shot completed successfully.
+- **Rollback:** The pre-cutover RS clone remains at `/srv/rotom/appdata/platform/mkdocs-rr/repository.rs-before-his-20261230`. `/root/rollback/his-publisher-cutover-20261230` is root-only and retains byte-verified copies of the previous site, publisher, builder, and units. The HIS publisher's isolated test checks its rollback ordering. No live failure was injected and no rollback was needed.
+- **Cross-repository impact:** Reviewed CRIF workflow `a1382810571cd9df9ca607e20ba2e5e21201c213` and relationship record `325f718a33d88e9e82b61606c9dab89a43f13c2b`. RS-to-HIS still represents RS operational authority; changing the public site build source does not change that relationship or the authority boundary. HIS PRs #9 and #10 supply the site publisher and current RS links. HIA, HIC, SS, and CRIF were not changed.
+- **Outstanding:** Review and accept migrated HIS procedures separately before transferring operational authority. Keep RS and the rollback copies available while remaining RS tooling and recovery responsibilities are assessed.
 
 ## 2026-12-30 — Validate draft HIC staging syntax
 
