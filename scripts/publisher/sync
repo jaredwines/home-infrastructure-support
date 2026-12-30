@@ -1,0 +1,229 @@
+#!/bin/sh
+set -eu
+exec 9>/run/lock/rotom-support-sync.lock
+flock -n 9 || exit 0
+base=/srv/rotom/appdata/platform/mkdocs-rr
+mode=${1:-}
+repo=$base/repository
+remote=https://github.com/jaredwines/home-infrastructure-support.git
+compose=/srv/rotom/stacks/platform/mkdocs-rr/compose.yaml
+[ "$(git -C "$repo" remote get-url origin)" = "$remote" ]
+[ "$(git -C "$repo" branch --show-current)" = main ]
+[ -z "$(git -C "$repo" status --porcelain)" ]
+git -C "$repo" fetch --prune origin
+set -- $(git -C "$repo" rev-list --left-right --count origin/main...HEAD)
+[ "$2" -eq 0 ]
+if [ "$1" -gt 0 ]; then git -C "$repo" merge --ff-only origin/main; fi
+rev=$(git -C "$repo" rev-parse HEAD)
+if [ "$mode" = '--if-changed' ] && [ -f "$base/site/.repository-commit" ] && [ "$(cat "$base/site/.repository-commit")" = "$rev" ]; then exit 0; fi
+stage=$(mktemp -d "$base/mirror-source.tmp.XXXXXX")
+site=$(mktemp -d "$base/mirror-site.tmp.XXXXXX")
+chmod 755 "$stage" "$site"
+cleanup() { rm -rf "$stage" "$site"; }
+trap cleanup EXIT HUP INT TERM
+python3 /usr/local/lib/rotom-support/build-input.py "$repo" "$stage"
+docker run --rm --network none --security-opt no-new-privileges --cap-drop ALL \
+  -v "$stage/docs:/docs:ro" -v "$stage/mkdocs.yml:/mkdocs.yml:ro" -v "$site:/site" \
+  squidfunk/mkdocs-material@sha256:1a4e939cfd62b90943b6a829eb8544933e4e94eab18b8ca1d0f912fa9a532c37 build --clean --config-file /mkdocs.yml
+mkdir -p "$site/raw"
+python3 - "$repo" "$stage/mkdocs.yml" "$site" <<'PY'
+import hashlib, json, pathlib, shutil, subprocess, sys, tarfile
+repo, config, site = map(pathlib.Path, sys.argv[1:])
+records = subprocess.check_output(['git','-C',str(repo),'ls-files','--stage','-z']).split(b'\0')
+tracked = []
+tracked_modes = {}
+for record in records:
+    if not record:
+        continue
+    metadata, raw_name = record.split(b'\t', 1)
+    mode, _object_id, stage_number = metadata.split()
+    if stage_number != b'0':
+        raise ValueError('Unmerged tracked path')
+    name = raw_name.decode()
+    tracked.append(name)
+    tracked_modes[name] = int(mode, 8)
+source_suffixes = {'.sh', '.bash', '.zsh', '.py', '.js', '.mjs', '.cjs', '.ts', '.tsx',
+                   '.jsx', '.c', '.cc', '.cpp', '.h', '.hpp', '.go', '.rs', '.rb',
+                   '.pl', '.php', '.java', '.sql', '.ps1', '.lua',
+                   '.service', '.timer', '.socket', '.target', '.path', '.mount',
+                   '.automount', '.swap', '.device', '.slice', '.scope'}
+def excluded(name):
+    path = pathlib.PurePosixPath(name)
+    source = repo.joinpath(*path.parts)
+    assert not path.is_absolute() and '..' not in path.parts and '\n' not in name
+    assert not source.is_symlink() and source.is_file(), name
+    with source.open('rb') as f:
+        shebang = f.read(2) == b'#!'
+    return (any(part.startswith('.git') for part in path.parts) or
+            path.suffix.lower() in source_suffixes or shebang or bool(tracked_modes[name] & 0o111))
+allowed = [name for name in tracked if not excluded(name)]
+nav = json.loads(config.read_text())['nav']
+manifest = json.loads((config.parent / 'manifest.json').read_text())
+assert set(manifest) == set(allowed)
+proc = subprocess.Popen(['git', '-C', str(repo), 'archive', 'HEAD'], stdout=subprocess.PIPE)
+with tarfile.open(fileobj=proc.stdout, mode='r|') as archive:
+    for member in archive:
+        if member.name not in manifest:
+            continue
+        assert member.isfile(), member.name
+        target = site / 'raw' / member.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source = archive.extractfile(member)
+        assert source is not None
+        with target.open('wb') as dest:
+            import shutil
+            shutil.copyfileobj(source, dest)
+assert proc.wait() == 0
+for name in set(tracked) - set(allowed):
+    assert not (site / 'raw' / name).exists(), name
+tracked = allowed
+def nav_pages(items):
+    for item in items:
+        for value in item.values():
+            if isinstance(value, list):
+                yield from nav_pages(value)
+            else:
+                yield value
+assert set(manifest) == set(tracked)
+assert sorted(nav_pages(nav)) == sorted(manifest.values())
+for name in tracked:
+    original, published = repo / name, site / 'raw' / name
+    assert published.is_file() and hashlib.sha256(original.read_bytes()).digest() == hashlib.sha256(published.read_bytes()).digest(), name
+for name, page in manifest.items():
+    path = pathlib.PurePosixPath(page)
+    if path.name in ('index.md', 'README.md'):
+        output = site / path.parent / 'index.html'
+    else:
+        output = site / path.with_suffix('') / 'index.html'
+    assert output.is_file(), (name, str(output))
+legacy_paths = {
+ 'README.md': 'README.md',
+ 'architecture/README.md': 'architecture/README.md',
+ 'architecture/Rotom-Architecture-Diagram.md': 'architecture/Rotom-Architecture-Diagram.md',
+ 'architecture/Rotom-Architecture-System.md': 'architecture/Rotom-Architecture-System.md',
+ 'guide/README.md': 'devices/rotom/guide/README.md',
+ 'guide/Editing-Docker-Compose.md': 'devices/rotom/guide/Editing-Docker-Compose.md',
+ 'guide/PVE-Recovery-Online-and-USB-Methods.md': 'devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md',
+ 'guide/PVE-and-Rotom-Total-Loss-Recovery.md': 'runbooks/disaster-recovery.md',
+ 'runbook/README.md': 'devices/rotom/runbooks/README.md',
+ 'runbook/00-Rotom-Change-Log.md': 'devices/rotom/runbooks/00-Rotom-Change-Log.md',
+ 'runbook/01-Rotom-Server-Inventory.md': 'devices/README.md',
+ 'runbook/02-Docker-Services.md': 'devices/rotom/runbooks/02-Docker-Services.md',
+ 'runbook/03-Network-and-Domains.md': 'runbooks/networking.md',
+ 'runbook/04-NAS-and-Storage.md': 'devices/nas/runbooks/storage-and-mounts.md',
+ 'runbook/05-Backup-and-Restore.md': 'runbooks/backup-and-restore.md',
+ 'runbook/06-Maintenance-and-Automation.md': 'runbooks/maintenance.md',
+ 'runbook/07-Users-and-Permissions.md': 'runbooks/users-and-permissions.md',
+ 'runbook/08-Rotom-Directory-Tree.txt': 'devices/rotom/directory-tree.txt',
+ 'runbook/09-RS-Change-History.md': 'history/rs-change-history.md',
+ 'internals/README.md': 'scripts/README.md',
+ 'internals/publisher/README.md': 'scripts/publisher/README.md',
+ 'internals/tooling/README.md': 'scripts/tooling/README.md',
+ 'internals/tooling/pve-recovery/README.md': 'scripts/pve-recovery/README.md',
+ 'internals/tooling/repository/README.md': 'scripts/repository/README.md',
+ 'internals/tooling/rotom-compose/README.md': 'scripts/rotom-compose/README.md',
+}
+if len(legacy_paths) != 25 or len(set(legacy_paths.values())) != 25:
+    raise ValueError('Legacy route map must contain all 25 unique transferred documents')
+archived_paths = {
+ 'internals/agents/README.md': 'history/rs-published-pages/internals/agents/README.md',
+ 'internals/agents/rotom-global-AGENTS.md': 'history/rs-published-pages/internals/agents/rotom-global-AGENTS.md',
+ 'internals/tooling/pve-recovery/tests/README.md': 'history/rs-published-pages/internals/tooling/pve-recovery/tests/README.md',
+}
+if len(archived_paths) != 3:
+    raise ValueError('Expected the three additional RS pages published during migration')
+staged_resources = {
+ 'internals/tooling/pve-recovery/ONLINE-COMMAND.txt': 'devices/pve/runbooks/ONLINE-COMMAND.txt',
+ 'internals/tooling/pve-recovery/START-HERE.txt': 'devices/pve/runbooks/START-HERE.txt',
+}
+if len(staged_resources) != 2:
+    raise ValueError('Expected the two additional staged PVE recovery resources')
+all_legacy_paths = dict(legacy_paths)
+all_legacy_paths.update(archived_paths)
+all_legacy_paths.update(staged_resources)
+for old, new in all_legacy_paths.items():
+    if new not in manifest:
+        raise ValueError('Transferred document missing from HIS manifest: ' + new)
+    if old != new:
+        if old in manifest:
+            raise ValueError('Legacy raw path conflicts with a current HIS source: ' + old)
+        original = site / 'raw' / new
+        alias = site / 'raw' / old
+        if not original.is_file() or alias.exists():
+            raise ValueError('Cannot preserve legacy raw path: ' + old)
+        alias.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(original, alias)
+
+def route_for_page(page):
+    if page == 'index.md':
+        return '/'
+    path = pathlib.PurePosixPath(page)
+    if path.name in ('README.md', 'index.md'):
+        parent = '' if str(path.parent) == '.' else path.parent.as_posix().strip('/') + '/'
+        return '/' + parent
+    return '/' + path.with_suffix('').as_posix().strip('/') + '/'
+
+def old_page_for_source(name):
+    if name == 'README.md':
+        return 'index.md'
+    if name.endswith('.md'):
+        return name
+    return '__repository_files__/' + name.encode().hex() + '.md'
+
+redirects = {}
+for old, new in all_legacy_paths.items():
+    old_page = old_page_for_source(old)
+    new_page = manifest[new]
+    old_route = route_for_page(old_page)
+    new_route = route_for_page(new_page)
+    if old_route != new_route:
+        redirects[old_route.strip('/')] = new_route
+
+legacy_aliases = {
+ 'architecture/rotom-architecture-system': 'architecture/Rotom-Architecture-System.md',
+ 'guides': 'devices/rotom/guide/README.md',
+ 'guide/PVE-Bootstrap': 'devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md',
+ 'guide/pve-bootstrap': 'devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md',
+ 'guides/pve-and-rotom-total-loss-recovery': 'runbooks/disaster-recovery.md',
+}
+for old, new in legacy_aliases.items():
+    if new not in manifest:
+        raise ValueError('Legacy redirect target missing from HIS manifest: ' + new)
+    redirects[old] = route_for_page(manifest[new])
+
+for old, new in redirects.items():
+    target = site / old / 'index.html'
+    assert not target.exists(), old
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text('<!doctype html><meta http-equiv="refresh" content="0; url=' + new + '">')
+PY
+printf '%s\n' "$rev" > "$site/.repository-commit"
+if [ "$mode" = '--validate-only' ]; then
+    echo "Validated repository $rev without publication"
+    exit 0
+fi
+backup=$(mktemp -d "$base/site.before-mirror.XXXXXX")
+rmdir "$backup"
+mv "$base/site" "$backup"
+if ! mv "$site" "$base/site"; then
+    mv "$backup" "$base/site"
+    exit 1
+fi
+ready=0
+if docker compose -f "$compose" up -d --no-deps --force-recreate docs; then
+    for attempt in 1 2 3 4 5; do
+        if curl -fsS --max-time 5 http://127.0.0.1:8082/ >/dev/null 2>&1; then
+            ready=1
+            break
+        fi
+        sleep 1
+    done
+fi
+if [ "$ready" -ne 1 ]; then
+    mv "$base/site" "$site"
+    mv "$backup" "$base/site"
+    docker compose -f "$compose" up -d --no-deps --force-recreate docs || true
+    exit 1
+fi
+rm -rf -- "$backup"
+echo "Published repository $rev; temporary previous-site copy removed after readiness check"

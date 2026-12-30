@@ -1,19 +1,23 @@
-# Rotom Publisher Overview
+# HIS Publisher Tooling
 
-> **Staged migration copy:** Source `internals/publisher/README.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
-
-This directory contains the implementation and checks for the public Rotom Support repository mirror. It is an RS component supporting publication; the runbook remains the primary authority for Rotom operations and current state.
+This directory contains the candidate tooling for building the public Home Infrastructure Support documentation site from this repository. Rotom's active publisher still reads Rotom Support (RS); these files do not install or activate a publisher, change the site, or change operational authority.
 
 ## Contents
 
-- [`build-input.py`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/publisher/build-input.py) prepares the site input, Mermaid rendering configuration, and navigation from tracked repository files, excluding Git-related paths, source code, scripts, systemd unit files, and files whose Git index mode is executable. The same paths are excluded from raw downloads. Git's tracked mode is authoritative so POSIX ACL masks cannot accidentally reclassify ordinary documents.
-- [`diagram-expand.js`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/publisher/diagram-expand.js) and [`diagram-expand.css.js`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/publisher/diagram-expand.css.js) provide the site-only expand controls for Mermaid diagrams; the builder includes them as assets while excluding source files from repository navigation and raw downloads.
-- [`sync`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/publisher/sync) synchronizes the deployment checkout, builds and validates the site, and publishes it. It keeps the previous site available for rollback until the new site passes its readiness check, then removes that run's temporary copy.
-- [`publish-source`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/publisher/publish-source) is the compatibility entry point for the updater.
-- [`rotom-support-sync.service`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/publisher/rotom-support-sync.service) and [`rotom-support-sync.timer`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/publisher/rotom-support-sync.timer) define the scheduled update.
-- [`test-publisher.py`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/publisher/test-publisher.py) checks successful rollback-copy cleanup ordering, source selection, navigation, and rejection of symlinks in an isolated fixture.
-- [`preview-site.py`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/publisher/preview-site.py) builds the current checkout in disposable staging with the pinned image from `sync`. It checks core rendered pages and can assert text on affected pages with `--contains SITE_PAGE TEXT`; it does not publish. Use `--sudo-docker` only when authorized Docker access requires it.
+- `build-input.py` stages tracked, regular repository files and generates navigation, Markdown link rewrites, and the pinned MkDocs configuration.
+- `sync` synchronizes a clean `main` checkout of HIS, builds in isolated staging with the pinned MkDocs image, preserves the prior site until the new container passes its readiness check, and supports a non-publishing `--validate-only` run.
+- `publish-source` remains a compatibility entry point for the installed sync command.
+- `diagram-expand.js` and `diagram-expand.css.js` add expand controls for Mermaid diagrams.
+- `test-publisher.py` checks source selection, navigation, rollback cleanup ordering, and refusal of symlinks using an isolated fixture.
+- `preview-site.py` builds a disposable local preview without publishing it.
+- `rotom-support-sync.service` and `rotom-support-sync.timer` retain the existing unit names for a future reviewed service update.
 
-## Validation and maintenance
+## Migration compatibility
 
-For the documented publication workflow, verification, and recovery guidance, see [Documentation and Synchronization Workflow](../../runbooks/maintenance.md#6-documentation-and-synchronization-workflow). Follow the [RS maintenance contract](../../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules) when changing this implementation; installed copies and live publication are separate from repository edits.
+The publisher maps the 25 transferred RS documents to their HIS locations, retains three additional RS pages under clearly marked history paths, and stages the two published PVE recovery text resources under `devices/pve/runbooks/`. It keeps their old published page paths and `/raw/` paths available, and preserves the existing PVE Bootstrap redirect aliases. The former RS root `AGENTS.md` URL now serves the active HIS file; its RS snapshot is archived under `history/rs-published-pages/`. Do not remove these mappings until inbound links and client behavior have been reviewed.
+
+The source tree must contain only material approved for the public HIS repository. The publisher does not inspect document contents for secrets.
+
+## Candidate validation
+
+From this repository, run `python3 scripts/publisher/test-publisher.py` and `python3 scripts/publisher/preview-site.py`. The preview uses the pinned image from `sync` and does not publish. On Rotom, a future separately authorized installation must run `/usr/local/sbin/rotom-support-sync --validate-only` before any source switch. Follow current RS publication and recovery procedures until a cutover is reviewed and accepted.
