@@ -24,6 +24,8 @@ This inventory routes work and summarizes cross-system state. The detailed accou
 
 Choose the row that best matches the work. In the destination, read the current-state inputs, read-only preflight, and stop conditions before using a procedure.
 
+**Repository ownership while staged:** RS remains the operating-procedure authority until a separate transition is accepted. This HIS task router is a review copy; for live operations, use current RS [runbook 01](https://github.com/jaredwines/rotom-support/blob/main/runbook/01-Rotom-Server-Inventory.md) and its canonical links. HIA owns Ansible inventories, playbooks, roles, and its future recovery implementation; its recovery and Compose deployment entry points remain fail-closed. HIC owns the reviewed non-secret Compose source. Use current RS [runbook 02](https://github.com/jaredwines/rotom-support/blob/main/runbook/02-Docker-Services.md) for Ansible checks and Compose operations. These repository boundaries do not authorize deployment or change live paths.
+
 | Task or symptom | Canonical destination |
 |---|---|
 | Docker-backed website unavailable | [02 — scoped website diagnosis and recovery](rotom/runbooks/02-Docker-Services.md#diagnose-and-recover-a-docker-backed-website) |
