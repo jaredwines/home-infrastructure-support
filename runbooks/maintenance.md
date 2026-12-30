@@ -1,7 +1,6 @@
 # 06 - Rotom Operations, Monitoring, and Automation
 
-> **Staged migration copy:** Source `runbook/06-Maintenance-and-Automation.md` at RS commit `2b8d4d4`, refreshed for the RS changes in commit `a5a286bc5b7bb00ee237472a87b711b194587a6a` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
-
+> **Staged migration copy:** Source `runbook/06-Maintenance-and-Automation.md` at RS commit `77309e108443357fd63e2ef4fd5a33eac18b0899` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
 <a id="06---maintenance-and-automation"></a>
 <a id="8-outstanding--needs-verification"></a>
 
@@ -9,7 +8,7 @@
 **Document role:** Canonical source for scheduled/routine maintenance, automation, monitoring behavior, and operational administration workflow
 **Hosts:** PVE hypervisor `pve` and Debian VM `rotom`\
 **Baseline verified:** Current state reconciled through 2026-10-17; Fran's PVE SSH access verified 2026-10-24; see outstanding items for remaining verification
-**Documentation updated:** 2026-12-29 — Record the Semaphore Homepage card
+**Documentation updated:** 2026-12-30 — Link the Semaphore Homepage card to its public route
 **Related canonical sources:** `01-Rotom-Server-Inventory.md`, `02-Docker-Services.md`, `04-NAS-and-Storage.md`, `05-Backup-and-Restore.md`, `07-Users-and-Permissions.md`
 **Index:** [01-Rotom-Server-Inventory.md](../devices/README.md)\
 **Maintenance rules:** [00 — RS maintenance contract](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules)
@@ -89,7 +88,7 @@ The live card configuration is `/srv/rotom/appdata/platform/homepage/config/serv
 5. **Add card details.** Choose an appropriate icon. Add a link only when an operator-facing page exists. Each independently operated application card must have exactly one supported availability indicator when one is available: use `siteMonitor` for an authorized, supported operator-facing HTTP(S) endpoint, otherwise use Docker status for a Docker application. Preserve documented service-specific choices between supported indicators, including Seerr's Docker-only check below. For a non-Docker application without a supported HTTP(S) endpoint, document the exception with that card's configuration and omit the indicator; do not imply that the service is healthy. Never configure both indicators or invent an endpoint. Purpose-built monitoring widgets retain their widget behavior.
 6. **Review the result.** For a one-time audit, check every card against the placement, ordering, title, description, icon, link, and applicable availability rules. For a new or revised card, verify those details in the rendered Homepage and confirm unrelated cards and sections remain unchanged. A Homepage card change does not itself authorize a service deployment, lifecycle action, listener, route, DNS, certificate, or firewall change.
 
-**Semaphore UI, verified 2026-12-29:** The Platform card is named `Semaphore UI`, uses icon `mdi-console`, and has no `href`; its description says `Ansible task runner, local access only`. Its single `my-docker` indicator tracks container `ansible-semaphore-1` only. The card does not expose the loopback UI or establish task success, authentication, target reachability, or a public route. The retained `ansible-offline` status remains a separate CLI container indicator. Use document 02 for the [Semaphore task procedure](../devices/rotom/runbooks/02-Docker-Services.md#use-semaphore-ui-for-the-ansible-information-check) and [CLI procedure](../devices/rotom/runbooks/02-Docker-Services.md#run-the-ansible-information-check).
+**Semaphore UI, verified 2026-12-30:** The Platform card is named `Semaphore UI`, uses icon `mdi-console`, links to `https://ansible.rotom.casa`, and describes the Ansible task runner. Its single `my-docker` indicator tracks container `ansible-semaphore-1` only; it does not establish task success, authentication, or target reachability. The retained `ansible-offline` status remains a separate CLI container indicator. The Homepage `/api/services` response returned HTTP `200` and contained the new card title and href. Use document 02 for the [Semaphore task procedure](../devices/rotom/runbooks/02-Docker-Services.md#use-semaphore-ui-for-the-ansible-information-check) and [CLI procedure](../devices/rotom/runbooks/02-Docker-Services.md#run-the-ansible-information-check).
 
 ## Verify or Recover Repository Publication
 
