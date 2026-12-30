@@ -80,4 +80,9 @@ The remaining owner assignments are proposals. The publisher port and resource c
 - `python3 scripts/publisher/test-publisher.py` passed, including the embedded raw-path and redirect checks. `python3 scripts/publisher/preview-site.py --sudo-docker` passed without MkDocs warnings. `sh -n` passed for the publisher scripts and `git diff --check` passed.
 - The candidate has not been installed on Rotom. A host `--validate-only` run, rollback exercise, public HTTPS route and representative live page/raw checks remain outstanding before a separately reviewed source switch. No service, timer, site, client or authority changed.
 
+### HIS authority references synchronized after publisher port
+
+- On 2026-12-30, corrected the HIS root instructions, project system, governance and README to identify `2b8d4d454794e8cf024d74c4cab092cefb4177cd` as the initial transfer baseline, record the later refresh of RS runbooks 02 and 09 from `eb5f3748b00a4027345d54387a4775265d270c6d`, and route current server operations to RS `main`.
+- Merging publisher candidate PR #9 did not install it or change the live site, clients, or operational authority. The live source-switch gates remain outstanding.
+
 Until the transition is accepted, the staged copies are review material and current RS/SS sources retain operational authority. HIA remains the implementation repository; its current recovery and Compose deployment entry points remain fail-closed.
