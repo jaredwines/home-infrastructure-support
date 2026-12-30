@@ -52,7 +52,7 @@ The RS root `AGENTS.md`, `internals/agents/README.md` and `internals/agents/roto
 
 ### Remaining tracked RS implementation and support files
 
-The original 25-document transfer left 52 RS implementation, test, asset, or metadata files outside that stage. The inventory below was rechecked against RS `main` at `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Ported files and remaining gates are identified per area; a source copy alone does not replace or verify an installed tool.
+The original 25-document transfer left 52 RS implementation, test, asset, or metadata files outside that stage. The inventory below was rechecked against RS `main` at `c5de58b15f46858d34c7ed0a369a912f6dd77574` on 2026-12-30. Ported files and remaining gates are identified per area; a source copy alone does not replace or verify an installed tool.
 
 | RS area | Files outside the 25-document transfer | Assigned destination and completion gate |
 | --- | ---: | --- |
@@ -124,3 +124,11 @@ Until the transition is accepted, the staged copies are review material and curr
 - **Source port:** Copied the non-secret root wrapper and isolated rejection test into `scripts/rotom-compose/` from RS `main` commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1`. The wrapper SHA-256 is `704e6a6f1c936611b184486119aa1c8cd8fd129f05fef1ebc664ea07690151e2`; the test remains a source-only copy. No credential was read or displayed.
 - **Read-only host review:** The installed `/usr/local/sbin/ai-rotom-rc-credential` is `root:root` mode `0755` and matches the tracked RS source hash. `/etc/sudoers.d/ai-rotom-rc` is `root:root` mode `0440`, and `visudo -cf` passed; its no-argument rule permits the exact installed wrapper. The active `/srv/rotom/stacks` checkout's local `credential.helper` invokes that wrapper through `sudo -n`. The separate `/home/jared/home-infrastructure-compose` checkout has no local helper configured. The existing bridge is still needed by the active RC Git credential workflow.
 - **Validation and boundary:** The installed helper and sudoers rule were not changed, and no token request, RC Git operation, or service action was run. The copied rejection test rejects malformed requests without obtaining a credential. It does not install the wrapper or transfer operational authority from RS.
+
+
+### RS documentation refresh at `c5de58b` on 2026-12-30
+
+- **Verified source:** RS `main` is `c5de58b15f46858d34c7ed0a369a912f6dd77574`; post-push `rs check` passed with a clean checkout matching GitHub. HIC `main` is `574dd0a29e0e25e9f63135028c1b8e2399c31c72`, HIC PR #1 is open/draft at `1944f6277c355fb44ab61772a5fc92d86cb0d999`, and HIA PR #3 is open/draft at `4611c24cbfa0868e719068c51eea48d03f6ddaaa`. Both drafts are reported mergeable.
+- **Refreshed copies:** Updated HIS's staged RS runbook 02 and directory tree from the current RS source, added the current RS change-history entry, and advanced README and project-system source pins. HIA PR #3's map is aligned to the 28-file HIC draft head. The HIC and HIA PR bodies were refreshed to the current source revisions; neither default branch was changed.
+- **Validation:** The RS runbook, document, and lint checks passed. The HIA draft's 15 standard-library tests passed, and its 28 mapped source files were verified against the HIC candidate. HIS's five repository-helper tests and publisher source-selection test passed. The isolated MkDocs preview passed with the pinned image and no warnings or publication; rendered text checks confirmed the new source pins on the root, Docker runbook, and history pages. `git diff --check` passed.
+- **Authority and gates:** The staged copies remain non-authoritative; current RS remains the operating reference. HIA recovery remains fail-closed. The PVE recovery USB is not attached, fresh-hardware recovery is untested, and the exact HIC source checkout and installed 27-file map remain unchanged. No live Compose, account, service, or publisher change occurred.

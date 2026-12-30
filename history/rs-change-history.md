@@ -1,9 +1,18 @@
 # 09 - RS Change History
 
-> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d`, `a5a286bc5b7bb00ee237472a87b711b194587a6a`, `fde9c8fc8734eb816802ff63753a04e7a52df252`, `14e3e5ddc9650c1eabaca15e48493869a90f352f`, `77309e108443357fd63e2ef4fd5a33eac18b0899`, and `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d`, `a5a286bc5b7bb00ee237472a87b711b194587a6a`, `fde9c8fc8734eb816802ff63753a04e7a52df252`, `14e3e5ddc9650c1eabaca15e48493869a90f352f`, `77309e108443357fd63e2ef4fd5a33eac18b0899`, `eef117d5e6d2b92dfd113776ac00cc0b521797a1`, `aecef1275da1a50149757b3c1074600ee29b26b4`, and `c5de58b15f46858d34c7ed0a369a912f6dd77574` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
 **Document role:** Protected dated RS change history; current maintenance rules remain in [00 - RS Governance and Change Control](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules).
 
 ## Change History
+
+## 2026-12-30 — Refresh HIC and HIA draft source pins
+
+- **Files changed:** `runbook/02-Docker-Services.md` and this history.
+- **Status:** Documentation only; source and draft-status checks verified. No live RC change.
+- **Changes:** Updated the current HIC `main` pin to `574dd0a29e0e25e9f63135028c1b8e2399c31c72`, HIC PR #1 to head `1944f6277c355fb44ab61772a5fc92d86cb0d999`, and HIA PR #3 to head `4611c24cbfa0868e719068c51eea48d03f6ddaaa`. HIA's draft manifest now maps 28 paths to the current HIC draft head. The earlier same-day draft-status entry remains preserved as historical evidence.
+- **Verified:** GitHub reports HIC PR #1 and HIA PR #3 open, draft, and mergeable. The HIA branch's 15 standard-library tests passed; `git diff --check` passed, and all 28 mapped source paths exist as regular files in HIC candidate `1944f6277c355fb44ab61772a5fc92d86cb0d999`. Comparing `9dff7fc7cf0a99c20effce9d17cb214e5e5107f9` to that HIC head showed only the two Semaphore TOTP environment values changed in the Ansible Compose file; the Caddy Compose and JSON inputs used by the prior staging check are unchanged. The HIA draft description now records the current source pins and boundaries.
+- **Cross-repository impact:** Reviewed CRIF `main` at `eecebaace40c75449a76c94e540c263871103126` (workflow blob `a1382810571cd9df9ca607e20ba2e5e21201c213`; relationship blob `325f718a33d88e9e82b61606c9dab89a43f13c2b`) and HIS `main` at `c8864645f80daf72924af1618bc8c6ca0dbd9eba` (project-system blob `cac08def10013f4a3bceb9b4ff342f5d8cd1749f`). The HIC-to-RS and planned HIC-to-HIA edges remain applicable. Both PR descriptions were refreshed; neither default branch was changed. HIS `main` still pins the earlier RS source and remains staged for a separate source refresh and procedure-acceptance review.
+- **Outstanding:** The host HIC source checkout remains pinned at trial head `5fe06b4250e09b0c029953b570f99da1c3f8d29b`; the installed host map remains the 27-file revision from `d42f261232f4428edfceaa4472c61c5922b10668`. Candidate source and persistent mounts remain inactive; neither draft was merged. The recovery USB is not attached, and fresh-hardware recovery remains untested.
 
 ## 2026-12-30 — Keep public Semaphore access password-only
 
