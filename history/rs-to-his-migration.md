@@ -55,13 +55,13 @@ The 25-file transfer copied documentation READMEs for these areas but not their 
 
 | RS area | Files not transferred | Candidate owner and gate |
 | --- | ---: | --- |
-| `internals/publisher/` | 9 | **Proposed HIS publisher tooling.** Review the builder, sync logic, checks and service units. RS currently documents the site as publishing from an RS deployment clone; verify the live source, build, readiness, rollback and timer before changing it. |
-| `internals/tooling/pve-recovery/` | 30 | **Proposed HIA recovery implementation; HIS retains the recovery procedures.** Preserve independently available offline resources and verify bundle assembly, restore, and recovery tests before any RS retirement. |
+| `internals/publisher/` | 9 | **Candidate HIS publisher port is included in this change.** Its isolated source checks and site preview pass; it is not installed. Preserve the live RS source until candidate validation, rollback, public route and client checks are complete. |
+| `internals/tooling/pve-recovery/` | 30 | **Proposed HIA recovery implementation; HIS retains the recovery procedures.** Two published text resources are staged under `devices/pve/runbooks/`, and the tests README is archived. Preserve independently available offline resources and verify bundle assembly, restore and recovery tests before any RS retirement. |
 | `internals/tooling/repository/` | 7 | **Proposed HIS repository maintenance tooling.** Review the `rs` helper and validation contracts, then decide which remain, are renamed, or are replaced; do not assume the current installed helper follows HIS. |
 | `internals/tooling/rotom-compose/` | 2 | **Owner unresolved; HIC is a candidate** if the credential helper remains necessary for HIC access. Review its access boundary and installed copy; keep credentials outside Git. |
-| RS root and agent metadata | 4 | HIS already owns its own `AGENTS.md` and governance. Compare the two RS internal agent documents for unique safeguards and review `.gitignore` separately; do not copy RS instructions into active HIS policy without reconciliation. |
+| RS root and agent metadata | 4 | HIS owns the active `AGENTS.md` and governance. Historical RS instruction snapshots are retained under `history/rs-published-pages/`; `.gitignore` remains to be reviewed separately. Do not use the archived RS instructions as active HIS policy. |
 
-These owner assignments are proposals, not accepted migrations. The associated source files, service units, installed helpers and current deployments remain with their existing owners until their replacements are reviewed and verified. The support-site transition and client/tooling updates need their owning procedures and separate live verification.
+The remaining owner assignments are proposals. The publisher port and resource copies in this HIS change are candidates only; RS source files, installed units, the live site and operational authority remain with RS until replacements are reviewed and accepted. The support-site transition and client/tooling updates need their owning procedures and separate live verification.
 
 ### Live publisher baseline checked 2026-12-30
 
@@ -71,5 +71,13 @@ These owner assignments are proposals, not accepted migrations. The associated s
 - The installed `build-input.py` and both systemd unit files match the tracked RS sources. The installed `/usr/local/sbin/rotom-support-sync` differs only by omission of the two PVE Bootstrap redirect entries. RS records this live difference in [document 06](https://github.com/jaredwines/rotom-support/blob/eb5f3748b00a4027345d54387a4775265d270c6d/runbook/06-Maintenance-and-Automation.md); any publisher port must preserve those redirects.
 - This read-only pass did not run a candidate `--validate-only` build or exercise rollback; the successful one-shot exit does not prove either. Verify the HIS candidate build, rollback path, public HTTPS route, and representative links before a source switch.
 - These read-only checks establish the current RS publisher baseline. They do not establish an HIS publisher, verify the public HTTPS route or client behavior, or authorize a source switch. No publisher, site, unit, timer, or client was changed.
+
+### HIS publisher candidate prepared 2026-12-30
+
+- Ported the nine remaining publisher implementation/support files from RS `eb5f3748b00a4027345d54387a4775265d270c6d` into `scripts/publisher/`. The candidate sync source points to HIS `main`; the installed Rotom publisher and source selection are unchanged.
+- The current RS publisher exposes 31 tracked files. The candidate maps the 25 transferred documents, preserves three additional published RS pages as marked history, stages `ONLINE-COMMAND.txt` and `START-HERE.txt` as PVE runbook resources, and serves the new HIS `AGENTS.md` at the matching root route. It preserves the old page and raw paths for moved files and the PVE Bootstrap aliases.
+- Archived RS instruction pages carry the pinned source revision and a notice that they are not active HIS policy. The two PVE text resources remain byte-for-byte copies; their generated site pages identify them as staged RS material. The PVE runbook README records the authority and rehearsal limits.
+- `python3 scripts/publisher/test-publisher.py` passed, including the embedded raw-path and redirect checks. `python3 scripts/publisher/preview-site.py --sudo-docker` passed without MkDocs warnings. `sh -n` passed for the publisher scripts and `git diff --check` passed.
+- The candidate has not been installed on Rotom. A host `--validate-only` run, rollback exercise, public HTTPS route and representative live page/raw checks remain outstanding before a separately reviewed source switch. No service, timer, site, client or authority changed.
 
 Until the transition is accepted, the staged copies are review material and current RS/SS sources retain operational authority. HIA remains the implementation repository; its current recovery and Compose deployment entry points remain fail-closed.
