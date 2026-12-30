@@ -1,9 +1,18 @@
 # 09 - RS Change History
 
-> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d`, `a5a286bc5b7bb00ee237472a87b711b194587a6a`, `fde9c8fc8734eb816802ff63753a04e7a52df252`, `14e3e5ddc9650c1eabaca15e48493869a90f352f`, `77309e108443357fd63e2ef4fd5a33eac18b0899`, `eef117d5e6d2b92dfd113776ac00cc0b521797a1`, `aecef1275da1a50149757b3c1074600ee29b26b4`, and `c5de58b15f46858d34c7ed0a369a912f6dd77574` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d`, `a5a286bc5b7bb00ee237472a87b711b194587a6a`, `fde9c8fc8734eb816802ff63753a04e7a52df252`, `14e3e5ddc9650c1eabaca15e48493869a90f352f`, `77309e108443357fd63e2ef4fd5a33eac18b0899`, `eef117d5e6d2b92dfd113776ac00cc0b521797a1`, `aecef1275da1a50149757b3c1074600ee29b26b4`, `c5de58b15f46858d34c7ed0a369a912f6dd77574`, and `f8415eda9f36c4a2e04baa4a4229f16671739a68` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
 **Document role:** Protected dated RS change history; current maintenance rules remain in [00 - RS Governance and Change Control](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules).
 
 ## Change History
+
+## 2026-12-30 — Verify Semaphore information checks after disabling TOTP
+
+- **Files changed:** `runbook/02-Docker-Services.md` and this history.
+- **Status:** Implemented and verified.
+- **Changes:** Ran the three saved public Semaphore templates after disabling server-side TOTP and recovery. Each task was started with only its saved template ID and fixed one-host `--limit`; no repository, inventory, playbook, arguments, or template settings were changed.
+- **Evidence:** Password login through the public Semaphore API succeeded (HTTP `204`). The templates used HIA `main` at `3b3c29ab256117fd32031008b025b4457fac620c`, the `HIA Production Inventory` resource referencing `inventories/production.yml`, and `playbooks/collect-system-information.yml` (SHA-256 `d772404fab9bf37ff0735cfcdd562ea6aabe903c81c89dbd1b8d23a375cb3e3a`). Semaphore task 5 (PVE), 6 (Gateway), and 7 (NAS) each reported six successful tasks, `changed=0`, `unreachable=0`, and `failed=0`. The selected hosts were `pve-host`, `gateway-host`, and `nas-host`; strict service SSH checks found no remaining Ansible temporary entries on any target.
+- **Cross-repository impact:** HIA and HIC sources were not changed; HIA `main` was verified at the recorded revision before the runs. No downstream repository was modified.
+- **Outstanding:** None.
 
 ## 2026-12-30 — Refresh HIC and HIA draft source pins
 

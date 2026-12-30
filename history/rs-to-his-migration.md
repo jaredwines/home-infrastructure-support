@@ -52,7 +52,7 @@ The RS root `AGENTS.md`, `internals/agents/README.md` and `internals/agents/roto
 
 ### Remaining tracked RS implementation and support files
 
-The original 25-document transfer left 52 RS implementation, test, asset, or metadata files outside that stage. The inventory below was rechecked against RS `main` at `c5de58b15f46858d34c7ed0a369a912f6dd77574` on 2026-12-30. Ported files and remaining gates are identified per area; a source copy alone does not replace or verify an installed tool.
+The original 25-document transfer left 52 RS implementation, test, asset, or metadata files outside that stage. The inventory below was rechecked against RS `main` at `f8415eda9f36c4a2e04baa4a4229f16671739a68` on 2026-12-30. Ported files and remaining gates are identified per area; a source copy alone does not replace or verify an installed tool.
 
 | RS area | Files outside the 25-document transfer | Assigned destination and completion gate |
 | --- | ---: | --- |
@@ -132,3 +132,11 @@ Until the transition is accepted, the staged copies are review material and curr
 - **Refreshed copies:** Updated HIS's staged RS runbook 02 and directory tree from the current RS source, added the current RS change-history entry, and advanced README and project-system source pins. HIA PR #3's map is aligned to the 28-file HIC draft head. The HIC and HIA PR bodies were refreshed to the current source revisions; neither default branch was changed.
 - **Validation:** The RS runbook, document, and lint checks passed. The HIA draft's 15 standard-library tests passed, and its 28 mapped source files were verified against the HIC candidate. HIS's five repository-helper tests and publisher source-selection test passed. The isolated MkDocs preview passed with the pinned image and no warnings or publication; rendered text checks confirmed the new source pins on the root, Docker runbook, and history pages. `git diff --check` passed.
 - **Authority and gates:** The staged copies remain non-authoritative; current RS remains the operating reference. HIA recovery remains fail-closed. The PVE recovery USB is not attached, fresh-hardware recovery is untested, and the exact HIC source checkout and installed 27-file map remain unchanged. No live Compose, account, service, or publisher change occurred.
+
+
+### RS documentation refresh at `f8415ed` on 2026-12-30
+
+- **Verified source:** RS `main` is `f8415eda9f36c4a2e04baa4a4229f16671739a68`; `rs check` passed with a clean checkout matching GitHub. The commit changes RS runbooks 02 and 09 only.
+- **Refreshed copies:** Updated HIS's staged Semaphore task evidence in runbook 02 and the current history entry in runbook 09. Advanced the RS provenance pins in README, project-system, both staged source notices, and this migration record. The runbook 08 directory tree remains current at RS `c5de58b15f46858d34c7ed0a369a912f6dd77574` because RS document 08 did not change in `f8415ed`.
+- **Evidence:** Public Semaphore password login succeeded after TOTP and recovery were disabled. Tasks 5 (PVE), 6 (Gateway), and 7 (NAS) each completed six successful tasks with `changed=0`, `unreachable=0`, and `failed=0`; strict checks found no remaining target-side Ansible temporary entries. All three used HIA `main` at `3b3c29ab256117fd32031008b025b4457fac620c`, the production inventory, the reviewed information playbook, and their fixed one-host limits. No HIA or HIC source or configuration was changed.
+- **Authority and gates:** HIS remains staged documentation; RS remains the operating authority. HIA recovery and Compose deployment remain fail-closed. The recovery USB is absent, fresh-hardware recovery is untested, and the live HIC source checkout and installed 27-file map remain unchanged.
