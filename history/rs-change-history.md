@@ -1,10 +1,52 @@
 # 09 - RS Change History
 
-> **Staged migration copy:** Source `runbook/09-RS-Change-History.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/09-RS-Change-History.md` at RS commit `eb5f3748b00a4027345d54387a4775265d270c6d` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
 
 **Document role:** Protected dated RS change history; current maintenance rules remain in [00 - RS Governance and Change Control](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules).
 
 ## Change History
+
+## 2026-12-30 — Validate draft HIC staging syntax
+
+- **Files changed:** `runbook/02-Docker-Services.md` and this history.
+- **Status:** RS documentation only; HIA PR #3 and HIC PR #1 remain drafts.
+- **Changes:** Refresh the two draft PR revisions and record the final syntax result. Correct a malformed source-tree code fence in HIC PR #1's README. An initial syntax check exposed malformed YAML in the HIA proposal; the draft playbook was corrected before the final check.
+- **Verified:** HIC `main` remains `d8e711cd96ce7d4612e764c6f7df91c39c2776b1`; PR #1 remains open/draft at `d42f261232f4428edfceaa4472c61c5922b10668`. HIA `main` remains `92c6c1262f3748450f43f00fdb1d2ddfe0b55ced`; PR #3 remains open/draft at `73caa6e6a5aa69fb5e63f8cd85775f14026b8b11`. Four HIA manifest tests passed, its JSON manifest parsed, and `git diff --check` passed. The syntax check passed with the pinned community EE image using a network-isolated temporary container and read-only source bind; no playbook tasks ran.
+- **Cross-repository impact:** Reviewed CRIF `main` at `eecebaace40c75449a76c94e540c263871103126`. HIC-to-RS, HIC-to-HIA, HIA-to-HIS, and RS-to-HIC relationships remain unchanged. No HIS or CRIF change was made. No active Compose file, mount, permission, container, Semaphore template, or service changed. Pre-existing local HIA and HIC review work was preserved; validation used temporary copies.
+- **Outstanding:** The source checkout/ref, read-only HIC mount, staging mount and cleanup, host-side exact-path installer, metadata preservation, Compose validation, file-level rollback, and task/runtime checks remain unimplemented or unverified. Keep both PRs draft and do not sync HIC into `/srv/rotom/stacks`.
+
+## 2026-12-30 — Propose a stage-only HIC bundle workflow
+
+- **Files changed:** `runbook/02-Docker-Services.md` and this history.
+- **Status:** RS documentation only; HIA PR #3 and HIC PR #1 remain drafts.
+- **Changes:** Distinguish the existing `jared`-owned review checkout from the proposed, not-created read-only HIC source checkout. Record the HIA one-unit staging bundle design and a future manually invoked host-side installer boundary. HIA staging does not write live destinations, and no container lifecycle operation is part of the proposal.
+- **Verified:** HIC public `main` remains `d8e711cd96ce7d4612e764c6f7df91c39c2776b1`; PR #1 remains open/draft at `f6d8a7f2bbfdb9ca98378d726ca60d8aadf5f062`. HIA public `main` is `92c6c1262f3748450f43f00fdb1d2ddfe0b55ced`; PR #3 is open/draft at `00d6ea7bce5443cd1350f92d82d4dd562705035c`. The exact 27-file manifest matches the HIC PR #1 source layout at `26f6937300d3aa3caa71c20715786bbc41fd3043`; all four manifest unit tests passed on the reviewed branch head and `git diff --check` passed. The proposed runtime source path `/home/ai/projects/home-infrastructure-compose` does not exist. The existing local HIA checkout and the HIC review checkout were left untouched.
+- **Cross-repository impact:** Reviewed CRIF `main` at `eecebaace40c75449a76c94e540c263871103126`; the existing HIC-to-RS, HIC-to-HIA, HIA-to-HIS, and RS-to-HIC relationships remain accurate. No CRIF or HIS change was made. Neither HIA nor HIC draft was merged, and no host permissions, Compose files, mounts, containers, Semaphore templates, or services changed. The current Ansible information playbook hash remains `d772404fab9bf37ff0735cfcdd562ea6aabe903c81c89dbd1b8d23a375cb3e3a`.
+- **Outstanding:** The HIC runtime source/ref and read-only mount, staging bind ownership and cleanup, host-side exact-path installer, metadata preservation, Compose validation, file-level rollback, and all implementation/runtime checks remain unimplemented or unverified. Keep both PRs draft; do not sync the HIC proposal into `/srv/rotom/stacks` or activate the HIA staging playbook.
+
+## 2026-12-30 — Check HIC destination directory access
+
+- **Files changed:** `runbook/02-Docker-Services.md` and this history.
+- **Verified:** A read-only parent-directory permission check for all 27 proposed Rotom destination files found that `ansible` could write none and `jared` could write 2 parent directories, but not the other 25. Destination ownership is mixed; neither identity is a uniform direct writer for the full map.
+- **Documentation only:** Record the exact destination access result. No permission, ownership, credential, HIC checkout, Compose file, or service changed.
+- **Cross-repository impact:** The existing CRIF relationships and HIC PR #1 status remain unchanged; the PR is still open and draft. No HIC or HIA repository was modified.
+- **Outstanding:** Choose and authorize a source-access and destination-writer design, then verify the exact mounts, ownership and mode handling, validation, and rollback before any cutover.
+
+## 2026-12-29 — Verify HIC source and writer access boundaries
+
+- **Files changed:** `runbook/02-Docker-Services.md` and this history.
+- **Verified:** Read-only checks found the staged HIC candidate checkout under `/home/jared/home-infrastructure-compose`, owned by `jared` with mode `0700`, and no configured Git credential helper. The host `ansible` identity (UID `1100`) cannot traverse `/home/jared` or read the candidate README. `/srv/rotom/stacks` is `root:root` mode `0755`, and its Ansible Compose file is `root:root` mode `0644`; neither `ansible` nor `jared` can write those exact targets directly as that account. A metadata scan found mixed ownership below the tree root, so per-destination permissions remain to be reviewed. The current Ansible Compose definition does not mount the candidate checkout or the Docker socket. No authentication attempt or write was made.
+- **Documentation only:** Record the independent source-access and deployment-writer blockers. Preserve the candidate checkout's staged work, existing live ownership, and the inactive status of HIC PR #1. No permissions, credentials, Compose files, or services changed.
+- **Cross-repository impact:** Reviewed CRIF `main` at `eecebaace40c75449a76c94e540c263871103126`; HIC-to-RS, HIC-to-HIA, and RS-to-HIC remain the relevant relationships. HIC PR #1 remains open and draft. No HIC, HIA, or other downstream repository was modified.
+- **Outstanding:** Select and authorize source authentication and a deployment writer, then review the precise source and destination mounts, ownership and mode handling, validation, and rollback. No cutover or service lifecycle action is authorized by the draft.
+
+## 2026-12-29 — Record the proposed HIC source layout
+
+- **Files changed:** `runbook/02-Docker-Services.md` and this history.
+- **Documentation only:** Correct the stale statement that HIC was empty. HIC is public repository ID `1427692148`, with `main` at `d8e711cd96ce7d4612e764c6f7df91c39c2776b1`. Record draft PR #1's proposed separate `hosts/rotom/` source and mapping to the existing `/srv/rotom/stacks/` destinations. The proposal is inactive; current paths and the existing Update RC procedure remain in force.
+- **Verified:** GitHub reports PR #1 open and draft at head `26f6937300d3aa3caa71c20715786bbc41fd3043`, based on HIC `main`. Its README and AGENTS.md identify `/home/jared/home-infrastructure-compose` as a separate candidate checkout and require RS review before use. The PR reports 27 unchanged renames; the prior local preflight recorded byte-for-byte parity for the five Rotom domain trees. No live Compose file or service changed. Runtime Compose validation was not run against the candidate paths because they are not deployed paths.
+- **Cross-repository impact:** Reviewed CRIF `main` at `eecebaace40c75449a76c94e540c263871103126`; its current relationship record covers HIC-to-RS, HIC-to-HIA, and RS-to-HIC. HIA's Compose deployment remains fail-closed, with no documented HIA writer to the live Rotom tree. No HIC, HIA, or other downstream repository was modified.
+- **Outstanding:** The HIC PR remains draft. Before cutover, the source checkout and authentication, authorized writer, path mapping, ownership and mode handling, validation, rollback, and adoption of the HIC source contract remain to be reviewed. No live sync or container lifecycle action is authorized by this proposal.
 
 ## 2026-12-29 — Refresh HIA source and HIC status
 
