@@ -1,6 +1,6 @@
 # Rotom Support Overview
 
-> **Staged migration copy:** Source `README.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Source `README.md` at RS commit `2b8d4d4`, refreshed for the RS changes in commit `a5a286bc5b7bb00ee237472a87b711b194587a6a` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
 
 This repository is the Git working copy for **Rotom Support** (**RS**). RS is all intentionally tracked repository content; local untracked files, ignored files, temporary artifacts, generated output, and Git's internal metadata are not RS merely because they exist inside the checkout.
 
@@ -51,7 +51,7 @@ All intentionally tracked files in these areas are RS components. Membership doe
 
 ## Supplementary guides
 
-Every tracked file under `guide/` is an RS component but remains outside the Core Numbered Reference Set and is validated separately. Use [PVE and Rotom Total-Loss Recovery](../../runbooks/disaster-recovery.md) for blank-hardware disaster-recovery orchestration and acceptance. The repository mirror publishes the guide without making it a canonical operational fact owner.
+Every tracked file under `guide/` is an RS component but remains outside the Core Numbered Reference Set and is validated separately. Use [PVE and Rotom Total-Loss Recovery](../../runbooks/disaster-recovery.md) for blank-hardware disaster-recovery orchestration and acceptance. HIS currently publishes a staged copy of this guide without making it a canonical operational fact owner in either repository; RS remains the operating authority until the migrated documentation is separately accepted.
 
 The [Rotom Architecture System](../../architecture/Rotom-Architecture-System.md) is an explanatory RS component. It helps readers understand the system but does not override current runbook facts or procedures.
 
