@@ -143,9 +143,17 @@ Until the transition is accepted, the staged copies are review material and curr
 - **Authority and gates:** HIS remains staged documentation; RS remains the operating authority. HIA recovery and Compose deployment remain fail-closed. The recovery USB is absent, fresh-hardware recovery is untested, and the live HIC source checkout and installed 27-file map remain unchanged.
 
 
+### HIS mapped-document source audit and refresh 2026-12-30
+
+- Compared mapped RS sources from the original transfer baseline through RS `main` `383206014d30f65c27d73e668dc1061bf2973182` and checked the staged source notices.
+- Found three items to correct: `devices/README.md` already carried the HIC URL change but its source notice stopped at RS `eef117d`; refreshed the notice through RS `02611daacfd349d5b83077caaa1d3f72dff34c3e`. `runbooks/backup-and-restore.md` still named `rotom-compose`; updated that repository name and its source notice from the same RS commit. `devices/rotom/directory-tree.txt` still said the installed HIC manifest had 27 entries; updated it from RS `8d94ea84b1547db1234a3453e45f43ffb25f0a6e` to the verified 28-file map.
+- The other mapped documents were checked against the source-change history through RS `3832060`; no additional mapped source delta was found beyond their recorded refreshes.
+- Five HIS repository-helper tests and the publisher source-selection tests passed. The pinned MkDocs preview passed without publishing, including rendered checks for the HIC repository name and 28-file map. `git diff --check` passed.
+- These are staged documentation corrections only. They do not verify a new live state or transfer authority. RS remains the operating reference until the procedure set is reviewed and accepted.
+
 ### RS documentation refresh at `3832060` on 2026-12-30
 
 - **Verified source:** RS `main` is `383206014d30f65c27d73e668dc1061bf2973182`; `rs check` passed with a clean checkout matching GitHub. This commit changes RS runbooks 02 and 09 only.
-- **Refreshed copies:** Replaced HIS's staged HIC/HIA section with the current RS section, copied the new RS history entry, and advanced README, project-system, staged provenance, and migration inventory pins. RS runbook 08 did not change, so its HIS copy remains at `c5de58b15f46858d34c7ed0a369a912f6dd77574`.
+- **Refreshed copies:** Replaced HIS's staged HIC/HIA section with the current RS section, copied the new RS history entry, and advanced README, project-system, staged provenance, and migration inventory pins. A later source-pin audit found RS runbook 08 had one subsequent map update in `8d94ea84b1547db1234a3453e45f43ffb25f0a6e`; that specific line is refreshed in the audit section below.
 - **Current HIC/HIA status:** HIC `main` is `afae761a5c77ecf773f16d75834e612009bc2a31`; the live RC Ansible definition matches the reviewed one-unit `tools` profile, and default and profile Compose validation pass. HIC PR #1 remains open/draft at `1944f6277c355fb44ab61772a5fc92d86cb0d999` and is no longer mergeable after `main` advanced. HIA PR #3 remains open/draft at `4611c24cbfa0868e719068c51eea48d03f6ddaaa`. Its local mounted playbook and manifest remain untracked in the HIA checkout; their Git blob IDs match PR #3, while the pre-existing `AGENTS.md` modification was left untouched.
 - **Boundary and remaining gates:** The staging profile prepares one bundle but does not install it or manage service lifecycle. One `platform/ansible` file is already installed in RC as recorded by RS; no further stage or install ran during this refresh. HIA recovery and full Compose deployment remain fail-closed. The recovery USB is absent and fresh-hardware recovery is untested. RS remains the operating authority until a separately reviewed cutover is accepted.
