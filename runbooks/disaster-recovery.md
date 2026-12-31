@@ -1,3 +1,5 @@
+> **Status:** RS has been deprecated as an operating authority. Existing PVE recovery material is unverified historical source material for future HIA Ansible work. HIA recovery playbooks are not implemented; this document does not authorize recovery or claim that the current PVE recovery path has been verified. PVE recovery verification is not required to retire RS.
+
 # PVE and Rotom Total-Loss Recovery
 
 > **Staged migration copy:** Source `guide/PVE-and-Rotom-Total-Loss-Recovery.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
