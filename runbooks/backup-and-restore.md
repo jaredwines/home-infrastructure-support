@@ -1,6 +1,6 @@
 # 05 - Backup and Restore
 
-> **Staged migration copy:** Source `runbook/05-Backup-and-Restore.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Source `runbook/05-Backup-and-Restore.md` at RS commit `2b8d4d4`, refreshed for the HIC repository transition at RS commit `02611daacfd349d5b83077caaa1d3f72dff34c3e` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
 
 **Documentation set:** Rotom Support
 **Document role:** Canonical source for Restic backup architecture, scope, retention, verification, restore evidence, and recovery boundaries
@@ -564,7 +564,7 @@ Rotom recovery is layered. No single layer replaces another:
 3. Rotom VM Backup creates whole-VM Proxmox VZDump archives.
 4. NAS snapshot/restore protects authoritative NAS payload excluded from guest Restic.
 5. Historical application-aware artifacts and the pre-virtualization raw image provide additional dated recovery evidence.
-6. The public `jaredwines/rotom-compose` repository preserves reviewed non-secret Compose configuration history and an off-site copy; it is supplementary only and cannot restore secrets, application state, Docker state, NAS payload, or a complete VM.
+6. The public `jaredwines/home-infrastructure-compose` repository preserves reviewed non-secret Compose configuration history and an off-site copy; it is supplementary only and cannot restore secrets, application state, Docker state, NAS payload, or a complete VM.
 
 Select and verify an incident-appropriate recovery point before use. A successful scheduled job, repository check, archive decompression, or file listing is not by itself a complete restore rehearsal.
 

@@ -1,4 +1,4 @@
-# Staged migration copy from RS commit 2b8d4d4, refreshed from RS commit c5de58b15f46858d34c7ed0a369a912f6dd77574 on 2026-12-30: runbook/08-Rotom-Directory-Tree.txt
+# Staged migration copy from RS commit 2b8d4d4, refreshed from RS commits c5de58b15f46858d34c7ed0a369a912f6dd77574 and 8d94ea84b1547db1234a3453e45f43ffb25f0a6e on 2026-12-30: runbook/08-Rotom-Directory-Tree.txt
 # Current RS source remains authoritative until migration acceptance.
 # 08 - Rotom Directory Tree
 # Documentation set: Rotom Support
@@ -139,7 +139,7 @@
 #     rotom-restic-backup
 #     rotom-restic-backup-status-api
 #     rotom-seafile-nas-guard
-#   lib/hic-compose-deploy/compose-deployment-manifest.json  root:root mode 0644; installed 27-file map at d42f261; excludes current draft Caddy JSON
+#   lib/hic-compose-deploy/compose-deployment-manifest.json  root:root mode 0644; installed 28-file map from HIC PR head 1944f627; includes Caddy JSON
 #     rotom-seafile-mariadb-dump
 #     weekly-host-maintenance
 #
