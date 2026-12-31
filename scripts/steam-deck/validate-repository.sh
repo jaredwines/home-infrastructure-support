@@ -54,6 +54,7 @@ required_files=(
   scripts/steam-deck/validate-artwork.py
   scripts/steam-deck/validate-markdown-links.py
   scripts/steam-deck/validate-repository.sh
+  scripts/steam-deck/README.md
   devices/steam-deck/steam/README.md
   devices/steam-deck/steam/add-non-steam-game-and-artwork-guide.md
   devices/steam-deck/steam/artworks/README.md
