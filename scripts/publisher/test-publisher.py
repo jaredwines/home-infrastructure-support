@@ -117,6 +117,11 @@ with tempfile.TemporaryDirectory() as directory:
                 'tools/update.service', 'tools/update.timer', 'tools/update.socket'}
     assert set(views) == set(files) - excluded
     assert all(not (stage / 'docs' / name).exists() for name in excluded)
+    conflict_readme = 'devices/rotom/runbooks/README.md'
+    conflict_readme_view = stage / 'docs' / views[conflict_readme]
+    assert not (stage / 'docs' / conflict_readme).exists()
+    assert conflict_readme_view.is_file()
+    assert 'Device Docs' in conflict_readme_view.read_text(encoding='utf-8')
 
     def leaves(items):
         for entry in items:

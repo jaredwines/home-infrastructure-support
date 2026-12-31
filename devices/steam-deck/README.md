@@ -17,8 +17,8 @@ independently verify device behavior. See the
 - [runbooks/](runbooks/README.md) — device procedures, safeguards, and evidence.
 - [steam/](steam/README.md) — Steam, non-Steam game, and artwork guidance.
 - [AGENTS.md](AGENTS.md) — instructions for work in this device area.
-- [scripts/steam-deck/](../../scripts/steam-deck/) — supporting checks and
-  read-only diagnostic tools.
+- [Steam Deck support scripts](../../scripts/steam-deck/README.md) — supporting
+  checks and read-only diagnostic tools.
 - [Steam Deck assistant notes](../../skills/steam-deck/README.md) — Codex-facing
   routing notes; the root HIS skill remains the active entry point.
 - [readiness scorecard](runbooks/readiness-scorecard.md) — release gates and
