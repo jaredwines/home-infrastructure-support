@@ -14,8 +14,7 @@ SS remains the Steam Deck authority until migration review and acceptance. Each 
 devices/steam-deck/
 ├── README.md
 ├── runbooks/
-├── steam/
-└── scripts/
+└── steam/
 skills/
 └── steam-deck/
 history/
@@ -26,7 +25,7 @@ tests/
 └── fixtures/steam-deck/
 ```
 
-Repository-wide HIS navigation and validation remain at the HIS root. HIA keeps Ansible definitions; HIC keeps Compose source. The Steam Deck Codex entry point is separate from its operating procedures.
+Repository-wide HIS navigation and validation remain at the HIS root. Steam Deck support helpers are grouped under `scripts/steam-deck/`; HIA keeps Ansible definitions and HIC keeps Compose source. The Steam Deck Codex entry point is separate from its operating procedures.
 
 ## Complete tracked-file inventory
 
