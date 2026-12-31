@@ -118,6 +118,7 @@ for name in paths:
         page = name
         target.write_text(markdown(data, name, page), encoding='utf-8')
     elif conflicts:
+        target.unlink()
         page = str(path.parent / ('repository-readme-' + name.encode().hex() + '.md'))
         view = docs / page
         view.parent.mkdir(parents=True, exist_ok=True)
