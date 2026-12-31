@@ -14,6 +14,7 @@
 - **Cross-repository impact:** Read-only CRIF review found its HIC-to-HIA relationship still describes the deployment mapping as unimplemented and fail-closed. That record needs a scoped update to reflect the merged stage-only map while preserving the full-deployment boundary. No CRIF files were changed.
 - **Outstanding:** No post-merge Semaphore task run was performed. The CRIF relationship entry still needs its scoped update; no CRIF files were changed.
 
+
 ## 2026-12-30 — Activate the HIC one-unit staging profile
 
 - **Files changed:** `runbook/02-Docker-Services.md` and this history.
