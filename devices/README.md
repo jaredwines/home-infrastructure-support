@@ -1,6 +1,6 @@
 # 01 - Rotom Server Inventory
 
-> **Staged migration copy:** Source `runbook/01-Rotom-Server-Inventory.md` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Source `runbook/01-Rotom-Server-Inventory.md` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1`, refreshed for the HIC repository transition at RS commit `02611daacfd349d5b83077caaa1d3f72dff34c3e` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
 **Documentation set:** Rotom Support
 **Document role:** Task-first starting page, symptom router, architecture overview, and source map
 **Hosts:** PVE hypervisor `pve` and portable Debian VM `rotom`\
