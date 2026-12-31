@@ -1,3 +1,5 @@
+> **Historical, unverified source only.** RS is deprecated as an operating authority. This staged PVE recovery material is not a current validated procedure and is not an RS-retirement gate. It may be reviewed as source material for future HIA Ansible recovery playbooks. HIA recovery capability is not yet implemented.
+
 # PVE Recovery: Online and USB Methods
 
 > **Staged migration copy:** Source `guide/PVE-Recovery-Online-and-USB-Methods.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
