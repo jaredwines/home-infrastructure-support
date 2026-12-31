@@ -2,7 +2,7 @@ bash -c 'set -euo pipefail
 umask 077
 work=$(mktemp -d)
 trap '"'"'rm -rf -- "$work"'"'"' EXIT
-curl -fsSL --proto =https --proto-redir =https -o "$work/launcher.sh" https://raw.githubusercontent.com/jaredwines/home-infrastructure-automation/d01996b626c967783b73198ac07ffa5b9595ebc0/recovery/pve-recovery/online-recovery-launcher.sh
+curl -fsSL --proto =https --proto-redir =https -o "$work/launcher.sh" https://raw.githubusercontent.com/jaredwines/home-infrastructure-automation/5c96d024fee6e4ecbb86b993902eff296944754b/recovery/pve-recovery/online-recovery-launcher.sh
 printf '"'"'%s  %s\n'"'"' fdb014c5761d19343bf6de54f28892f94913393f9b08e418e92fbad77a6d76b5 "$work/launcher.sh" | sha256sum -c --status || { echo "Launcher checksum mismatch" >&2; exit 1; }
 bash "$work/launcher.sh"
 '
