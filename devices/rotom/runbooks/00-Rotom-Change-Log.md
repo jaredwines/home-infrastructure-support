@@ -11,3 +11,15 @@ This legacy path preserves links from the staged RS documentation. The former RS
 - [Recover an RS Branch Divergence](https://github.com/jaredwines/rotom-support/blob/main/runbook/00-Rotom-Change-Log.md#recover-an-rs-branch-divergence)
 
 Use current HIS procedures and HIA automation under their own authority. RS is deprecated; its PVE recovery material is unverified historical input for future HIA Ansible work.
+
+## Historical link anchors
+
+These anchors preserve links in staged RS material. They point readers to historical RS text and do not restore its authority.
+
+<a id="runbook-first-maintenance-standard"></a>
+<a id="current-documentation-maintenance-rules"></a>
+<a id="required-rs-validation"></a>
+<a id="rs-audience-and-quality-standard"></a>
+<a id="content-placement-and-document-layout"></a>
+<a id="linear-ticket-activation-contract"></a>
+<a id="recover-an-rs-branch-divergence"></a>
