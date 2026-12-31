@@ -88,6 +88,25 @@ python3 /path/to/home-infrastructure-automation/recovery/pve-recovery/build-usb-
 
 This path does not authorize media preparation or a recovery run by itself. The exact replacement target, production-network isolation, backup-source access and write protection, service and schedule activation, and media cleanup boundaries still need a reviewed rehearsal procedure and separate operator authorization. Until that procedure and candidate PR review are complete, do not create real rehearsal media or boot candidate recovery code. Keep using the current RS procedure for recovery and rollback.
 
+<a id="pve-rehearsal-readiness-record"></a>
+
+##### Rehearsal readiness record — required before real media
+
+The rehearsal must exercise the replacement flow without creating a second production PVE or Rotom. Fill and review every row with exact identifiers and evidence before using real recovery credentials. A blank or unverified row means stop. This record does not authorize shutdowns, backup changes, schedule activation, or recovery; the owner must separately accept any required outage and the authorized operator performs PVE recovery actions.
+
+| Gate | Required record and pass condition | Current status |
+|---|---|---|
+| Replacement target | Exact hardware model and serial, intended blank disk model/serial/capacity, and independently verified PVE installer/version/checksum. Confirm the target contains no data to preserve. | Needs Verification |
+| Original-system fencing | Approved maintenance window and proof that original PVE and Rotom are powered off and cannot rejoin the rehearsal network while the restored VM reuses their identities. Do not power off or isolate production systems without separate approval. | Needs Verification |
+| Network isolation | Recorded switch/VLAN and port mapping. Keep the replacement PVE and restored VM disconnected during initial checks; if later boot is required, prove there is no route to the production LAN, DNS, Caddy, or other identity consumers. Record the temporary test identity and how it is removed. | Needs Verification |
+| Restore inputs | Exact PVE Restic snapshot, VM VZDump archive, source locations, and read-only access method. Prove no writer can run against a Restic source while it is read. Use an independently verified copy if the production source cannot be kept read-only. | Needs Verification |
+| Fresh-backup phase | Phase 20 requires a separate disposable writable test repository and test credentials. Never point rehearsal backup jobs at production repositories or change surviving production schedules for this test. If no safe test repository is available, record the rehearsal as incomplete rather than claiming the full release gate passed. | Needs Verification |
+| Activation | Record which phases and checks will run. Keep autostart off and schedules deferred until each owning gate passes. Do not enter `ENABLE-SCHEDULES` for production paths during rehearsal. Any guest start must use the reviewed isolated network and temporary identity. | Needs Verification |
+| Cleanup and custody | Record how the test VM and replacement disks are left, how temporary copies and credentials are handled, where the unencrypted rehearsal USB is stored, and how its later return or destruction is verified. Preserve all original backups and recovery sources. | Needs Verification |
+| Acceptance | Retain sanitized source-manifest checks, phase results through the final reboot and separate test-repository backup verification, failed/deferred checks, cleanup evidence, and the owner's acceptance. | Needs Verification |
+
+Use the [total-loss guide's isolation gate](../../../runbooks/disaster-recovery.md#isolation-and-activation-gate), [Phase 20](../../../runbooks/disaster-recovery.md#phase-20---create-and-verify-fresh-backups), and the current RS procedure as the governing recovery constraints. Update this record from verified evidence before proceeding; do not fill values by inference.
+
 Both recovery methods run the same bootstrap and share the same checkpoints.
 
 ## Recovery checklist
