@@ -1,6 +1,6 @@
 # Rotom Support Overview
 
-> **Staged migration copy:** Source `README.md` at RS commit `2b8d4d4`, refreshed for the RS changes in commit `a5a286bc5b7bb00ee237472a87b711b194587a6a` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `README.md` at RS commit `2b8d4d4`, refreshed for the RS changes in commit `a5a286bc5b7bb00ee237472a87b711b194587a6a` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
 
 This repository is the Git working copy for **Rotom Support** (**RS**). RS is all intentionally tracked repository content; local untracked files, ignored files, temporary artifacts, generated output, and Git's internal metadata are not RS merely because they exist inside the checkout.
 
@@ -37,13 +37,13 @@ The primary operational authority within RS is the Core Numbered Reference Set i
 | [08 - Rotom Directory Tree](directory-tree.txt) | Current filesystem reference with historical paths clearly separated |
 | [09 - RS Change History](../../history/rs-change-history.md) | Protected dated documentation and system-change history |
 
-The runbook is RS's primary authority for Rotom's documented current state, operation, troubleshooting, configuration, maintenance, migration, recovery, Docker, networking, storage, backups, permissions, and services. It is optimized for AI assistants, with human readability supporting oversight. Every other RS area, including areas and document types added in the future, is optimized for both AI assistants and humans. All RS optimization preserves accuracy, completeness, safety requirements, evidence, useful context, and authority boundaries. The current repository-area model and source map live in [01 - Rotom Server Inventory](../README.md).
+Within RS, the numbered runbook remains its documented-state and recovery/rollback reference. Since 2026-12-30, HIS owns routine procedures for Rotom, Gateway, NAS and PVE. This page describes RS repository structure and does not replace HIS routine guidance. The current HIS routing and source map live in [01 - Rotom Server Inventory](../README.md).
 
 ## Repository map
 
-- [`runbook/`](runbooks/README.md) contains the authoritative Core Numbered Reference Set and primary operational documentation.
+- [`runbook/`](runbooks/README.md) contains the retained RS reference set for recovery, rollback, and dated operational evidence.
 - [`architecture/`](../../architecture/README.md) contains explanatory system architecture and orientation.
-- [`guide/`](guide/README.md) contains supplementary task and recovery guides that do not replace runbook authority.
+- [`guide/`](guide/README.md) contains supplementary RS task and recovery references; HIS governs routine server procedures.
 - [`internals/`](../../scripts/README.md) contains agent support, repository tooling, validation, and publication implementation.
 - Root-level tracked files provide repository governance, navigation, and Git configuration or metadata according to each file's purpose.
 

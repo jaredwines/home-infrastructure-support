@@ -1,6 +1,6 @@
 # 01 - Rotom Server Inventory
 
-> **Staged migration copy:** Source `runbook/01-Rotom-Server-Inventory.md` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1`, refreshed for the HIC repository transition at RS commit `02611daacfd349d5b83077caaa1d3f72dff34c3e` on 2026-12-30; refreshed from RS commit `9fd68b04b19b88f6a9ca2c6f690c0157dd349def` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/01-Rotom-Server-Inventory.md` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1`, refreshed for the HIC repository transition at RS commit `02611daacfd349d5b83077caaa1d3f72dff34c3e` on 2026-12-30; refreshed from RS commit `9fd68b04b19b88f6a9ca2c6f690c0157dd349def` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
 **Documentation set:** Rotom Support
 **Document role:** Task-first starting page, symptom router, architecture overview, and source map
 **Hosts:** PVE hypervisor `pve` and portable Debian VM `rotom`\
@@ -23,7 +23,7 @@ This inventory routes work and summarizes cross-system state. The detailed accou
 
 Choose the row that best matches the work. In the destination, read the current-state inputs, read-only preflight, and stop conditions before using a procedure.
 
-**Repository ownership while staged:** RS remains the operating-procedure authority until a separate transition is accepted. This HIS task router is a review copy; for live operations, use current RS [runbook 01](https://github.com/jaredwines/rotom-support/blob/main/runbook/01-Rotom-Server-Inventory.md) and its canonical links. HIA owns Ansible inventories, playbooks, roles, and its future recovery implementation; its recovery and Compose deployment entry points remain fail-closed. HIC owns the reviewed non-secret Compose source. Use current RS [runbook 02](https://github.com/jaredwines/rotom-support/blob/main/runbook/02-Docker-Services.md) for Ansible checks and Compose operations. These repository boundaries do not authorize deployment or change live paths.
+**Routine procedure authority:** This HIS task router and the linked HIS runbooks are the accepted routine procedure source for Rotom, Gateway, NAS and PVE. Use RS only for recovery and rollback. Confirm live state and follow the approvals in each HIS procedure. HIA owns Ansible inventories, playbooks, roles, and its future recovery implementation; its recovery and full Compose deployment entry points remain fail-closed. HIC owns the reviewed non-secret Compose source. Use the accepted HIS [Docker runbook](rotom/runbooks/02-Docker-Services.md) for Ansible checks and exact-unit Compose operations. These repository boundaries do not authorize deployment or change live paths.
 
 | Task or symptom | Canonical destination |
 |---|---|
@@ -61,9 +61,9 @@ Choose the row that best matches the work. In the destination, read the current-
 | Inspect or recover personal SSH files using Bitwarden or the separate Infisical project | [07 — personal SSH file recovery](../runbooks/users-and-permissions.md#personal-ssh-file-recovery) |
 | Plan or verify recovery of everything hosted at `secrets.rotom.casa` | [05 — complete Infisical recovery plan](../runbooks/backup-and-restore.md#complete-infisical-recovery-plan); use the [total-loss guide](../runbooks/disaster-recovery.md#emergency-recovery-path) if PVE and Rotom are lost |
 | SSH alias, target account, authentication method, or access-policy lookup | [07 — current SSH client and access register](../runbooks/users-and-permissions.md#rotom-side-ssh-client-and-access-register) |
-| Name a new SSH key managed under RS | [07 — new SSH key naming](../runbooks/users-and-permissions.md#new-ssh-key-naming) |
+| Name a new SSH key managed under HIS | [07 — new SSH key naming](../runbooks/users-and-permissions.md#new-ssh-key-naming) |
 | Filesystem-path lookup | [08 — current and historical filesystem topology](rotom/directory-tree.txt) |
-| RS website synchronization or publication failure | [06 — verify or recover repository publication](../runbooks/maintenance.md#verify-or-recover-repository-publication) |
+| HIS website synchronization or publication failure | [06 — verify or recover repository publication](../runbooks/maintenance.md#verify-or-recover-repository-publication) |
 | Review or update tracked RC (Rotom Compose) configuration | [02 — Update Rotom Compose Configuration](rotom/runbooks/02-Docker-Services.md#update-rotom-compose-configuration); [Edit Docker Compose step by step](rotom/guide/Editing-Docker-Compose.md#edit-docker-compose-step-by-step) |
 | Start or resume work from a Linear ticket | [00 — Linear Ticket Activation Contract](rotom/runbooks/00-Rotom-Change-Log.md#linear-ticket-activation-contract) |
 | RS maintenance or publication | [00 — documentation maintenance rules](rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules) |
@@ -206,7 +206,7 @@ Since 2026-12-30, the public **Rotom Support** portal publishes tracked files fr
 | `internals/` | Agent support, guarded tooling, tests, and publication implementation; not an operational runbook collection | AI assistants and humans |
 | Root-level tracked files and future non-runbook areas | Repository governance, navigation, and other purposes according to each component's defined role | AI assistants and humans |
 
-If another RS component conflicts with the applicable current runbook about Rotom's operation or documented current state, preserve and report the discrepancy, investigate the evidence, and resolve current guidance in favor of the runbook authority rather than silently rewriting either source.
+If an HIS source conflicts with live evidence or another HIS source, preserve and report the discrepancy, investigate it, and resolve routine guidance in the HIS procedure owner. Use RS only to resolve recovery or rollback guidance.
 
 ### Core Numbered Reference Set
 

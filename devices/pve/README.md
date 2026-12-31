@@ -1,5 +1,5 @@
 # Proxmox VE (PVE)
 
-The current RS source remains authoritative for PVE state and recovery procedures. The staged operator guidance is [Online and USB recovery](runbooks/PVE-Recovery-Online-and-USB-Methods.md), together with shared [disaster recovery](../../runbooks/disaster-recovery.md) and [backup and restore](../../runbooks/backup-and-restore.md).
+HIS is the accepted routine support and procedure source for PVE. The [online and USB recovery](runbooks/PVE-Recovery-Online-and-USB-Methods.md) and shared [disaster recovery](../../runbooks/disaster-recovery.md) documents remain RS recovery references; use them only for recovery and rollback. Preserve Jared-executed PVE administration and appliance-console restrictions.
 
 PVE administration restrictions remain in effect. HIA's current PVE operation is the one-host information check; this documentation transfer adds no PVE automation or access.

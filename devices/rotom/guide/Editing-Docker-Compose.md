@@ -1,6 +1,6 @@
 # Editing Docker Compose on Rotom
 
-> **Staged migration copy:** Source `guide/Editing-Docker-Compose.md` at RS commit `2b8d4d4`; refreshed from RS commit `9fd68b04b19b88f6a9ca2c6f690c0157dd349def` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `guide/Editing-Docker-Compose.md` at RS commit `2b8d4d4`; refreshed from RS commit `9fd68b04b19b88f6a9ca2c6f690c0157dd349def` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
 **Artifact class:** Supplementary RS guide; outside the Core Numbered Reference Set
 
 A Compose file describes how Docker runs an application. Use this map and walkthrough to plan a focused change; the [Docker runbook](../runbooks/02-Docker-Services.md) and live state remain authoritative. Commands below are examples, not authorization to change a service.
@@ -14,7 +14,7 @@ Use these steps to change a specific setting in an existing Compose project. HIC
 1. **Find the project and confirm what you’re changing.** Use [Where things live](#where-things-live) and the [current service contracts](../runbooks/02-Docker-Services.md#2-current-service-contracts) to identify the mapped HIC source and live destination. [Inspect the live project](#2-inspect-and-compare) to confirm the file, inputs, and mounts. Pause if live state differs from the runbook or authorization is unclear.
 2. **Check what you can restore.** [Verify a recovery point](#3-prepare-recovery) for the configuration and any persistent data the change could affect. Keep secret values private. If a NAS mount’s source is missing, stop and investigate before editing or applying. Never create a local directory in its place.
 3. **Edit the HIC source and validate the change.** Edit only the mapped HIC file in an authorized HIC working checkout. Preserve the project’s ownership and storage settings. Follow the [editing walkthrough](#editing-walkthrough) and the exact-revision staging procedure in RS. Do not edit the live destination as the source change.
-4. **Review and publish the HIC source change.** Complete HIC’s reviewed Git workflow. A HIC commit does not update Rotom. Use the RS procedure to stage and install the one exact mapped unit through Ansible and the host helper; the installed map and source checkout must agree on the full HIC revision.
+4. **Review and publish the HIC source change.** Complete HIC’s reviewed Git workflow. A HIC commit does not update Rotom. Use the HIS procedure to stage and install the one exact mapped unit through Ansible and the host helper; the installed map and source checkout must agree on the full HIC revision.
 5. **Verify the installed file and stop before service changes.** Confirm hashes, preserved ownership and permissions, and successful Compose validation. A container lifecycle action remains separately authorized. If validation fails, preserve evidence and roll back only the recorded file transaction.
 
 ## Where things live
@@ -112,7 +112,7 @@ A successful exit validates the configuration; it does not prove the application
 
 ### 6. Complete the HIC and Ansible gates, then apply only the authorized service change
 
-Complete HIC source review and publication, then use the exact one-unit Ansible stage and host-helper installation in the RS procedure. Do not Git-push or pull the live `/srv/rotom/stacks` checkout. Stop on any map, source pin, mount, helper, ownership, or Compose validation failure. A successful file installation does not authorize a service lifecycle action. If separately authorized, select the precise service and an appropriate application method after assessing dependencies and downtime. Compose can recreate containers; do not assume applying a service change is interruption-free. Avoid `down`, volume removal, image cleanup or broad restarts as routine editing steps.
+Complete HIC source review and publication, then use the exact one-unit Ansible stage and host-helper installation in the HIS procedure. Do not Git-push or pull the live `/srv/rotom/stacks` checkout. Stop on any map, source pin, mount, helper, ownership, or Compose validation failure. A successful file installation does not authorize a service lifecycle action. If separately authorized, select the precise service and an appropriate application method after assessing dependencies and downtime. Compose can recreate containers; do not assume applying a service change is interruption-free. Avoid `down`, volume removal, image cleanup or broad restarts as routine editing steps.
 
 ### 7. Verify and recover if needed
 

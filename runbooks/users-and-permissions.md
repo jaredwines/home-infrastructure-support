@@ -1,6 +1,6 @@
 # 07 - Users and Permissions
 
-> **Staged migration copy:** Originally imported from RS `runbook/07-Users-and-Permissions.md` at `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed at RS commits `14e3e5ddc9650c1eabaca15e48493869a90f352f` and `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Originally imported from RS `runbook/07-Users-and-Permissions.md` at `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed at RS commits `14e3e5ddc9650c1eabaca15e48493869a90f352f` and `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
 
 <a id="8-outstanding--needs-verification"></a>
 

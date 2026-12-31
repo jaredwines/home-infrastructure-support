@@ -1,6 +1,6 @@
 # 03 - Rotom Network and Domains
 
-> **Staged migration copy:** Source `runbook/03-Network-and-Domains.md` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/03-Network-and-Domains.md` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
 <a id="9-known-gaps--needs-verification"></a>
 
 **Documentation set:** Rotom Support

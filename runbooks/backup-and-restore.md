@@ -1,6 +1,6 @@
 # 05 - Backup and Restore
 
-> **Staged migration copy:** Source `runbook/05-Backup-and-Restore.md` at RS commit `2b8d4d4`, refreshed for the HIC repository transition at RS commit `02611daacfd349d5b83077caaa1d3f72dff34c3e` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/05-Backup-and-Restore.md` at RS commit `2b8d4d4`, refreshed for the HIC repository transition at RS commit `02611daacfd349d5b83077caaa1d3f72dff34c3e` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
 
 **Documentation set:** Rotom Support
 **Document role:** Canonical source for Restic backup architecture, scope, retention, verification, restore evidence, and recovery boundaries

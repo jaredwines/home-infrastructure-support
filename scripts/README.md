@@ -1,8 +1,8 @@
-# Staged RS Internals Documentation
+# RS Tooling References and HIS Publisher
 
-> **Staged migration copy:** This overview was transferred from RS `internals/README.md` at commit `2b8d4d4`. It describes RS repository documentation and does not make RS tooling part of HIS. RS remains the operational authority for Rotom, Gateway, NAS and PVE until the procedure migration is separately reviewed and accepted.
+> This overview was transferred from RS `internals/README.md` at commit `2b8d4d4` and describes historical RS repository tooling. It does not make RS tooling part of HIS. HIS owns routine procedures; RS remains retained for recovery and rollback.
 
-This directory contains RS internals documentation staged in HIS. The publisher implementation is now active and documented in [`publisher/`](publisher/README.md). The other linked tooling sections are documentation references; their supporting RS implementations have not been transferred by this publisher cutover.
+This directory contains RS internals documentation retained as references in HIS. The publisher implementation is now active and documented in [`publisher/`](publisher/README.md). The other linked tooling sections are documentation references; their supporting RS implementations have not been transferred by this publisher cutover.
 
 ## Contents
 
@@ -14,4 +14,4 @@ For repository commands and checks, start with [tooling](tooling/README.md). For
 
 ## Validation and maintenance
 
-Follow HIS's current repository instructions for edits to these staged documents. For Rotom operations, use the current RS instructions and procedures until operational authority is separately accepted. Do not assume an RS helper or script is present in HIS because its documentation appears here.
+Follow HIS's current repository instructions for edits to these staged documents. For routine Rotom operations, use HIS procedures. Use RS references only for recovery and rollback. Do not assume an RS helper or script is present in HIS because its documentation appears here.
