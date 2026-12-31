@@ -1,4 +1,4 @@
-# 02 - Docker Deployment and Application Operations
+# Rotom Docker Services and Compose
 
 > **RS source provenance; routine HIS guidance accepted 2026-12-30:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/02-Docker-Services.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d`, `a5a286bc5b7bb00ee237472a87b711b194587a6a`, `fde9c8fc8734eb816802ff63753a04e7a52df252`, `14e3e5ddc9650c1eabaca15e48493869a90f352f`, `77309e108443357fd63e2ef4fd5a33eac18b0899`, `eef117d5e6d2b92dfd113776ac00cc0b521797a1`, `aecef1275da1a50149757b3c1074600ee29b26b4`, `c5de58b15f46858d34c7ed0a369a912f6dd77574`, and `f8415eda9f36c4a2e04baa4a4229f16671739a68`, and `383206014d30f65c27d73e668dc1061bf2973182` on 2026-12-30; refreshed from RS commit `9fd68b04b19b88f6a9ca2c6f690c0157dd349def` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
 <a id="7-outstanding--needs-verification"></a>
