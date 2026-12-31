@@ -1,6 +1,6 @@
 # SS-to-HIS File Inventory and Destination Map
 
-**Status:** Implemented and owner-accepted in HIS PR #31. HIS owns current Steam Deck procedures. The SS source repository remains public as historical provenance pending its GitHub archive action.
+**Status:** Implemented and owner-accepted in HIS PR #31. HIS owns current Steam Deck procedures. The SS source repository was archived by the owner on 2026-12-31; GitHub metadata confirms its archived state.
 
 **Source:** [Steam Deck Support](https://github.com/jaredwines/steamdeck-support), repository ID `1435062198`, `main` at `cd54509c749413fa09d0ab5348e40ea3a6d90f23`.
 
@@ -102,11 +102,11 @@ The following 61 paths were enumerated from the source commit above.
 - HIS main accepted the transfer. The table above records the final disposition of all 61 tracked SS paths.
 - 48 source files were moved or adapted into HIS. Twelve PNG artwork files were withheld because redistribution rights are not established or remain unverified. One identical SS agent file was deduplicated into the single HIS device instruction file.
 - The transferred Steam Deck validation suite passes in the HIS checkout. Its artwork checker reports a clear skip because no PNG assets were transferred.
-- At the initial non-file inventory check, SS had no open issues or pull requests, no releases, and only the `main` branch. Its tag listing endpoint was unavailable, so no tags were confirmed. The later deprecation PR #1 was merged; its branch `codex/deprecate-steamdeck-support-20261231` remains as a merged branch. SS currently has no open issues or pull requests and remains unarchived pending its GitHub archive action.
+- At the initial non-file inventory check, SS had no open issues or pull requests, no releases, and only the `main` branch. Its tag listing endpoint was unavailable, so no tags were confirmed. The later deprecation PR #1 was merged, and its branch `codex/deprecate-steamdeck-support-20261231` remained at archive time. GitHub metadata now confirms SS is archived; no open issues or pull requests remained.
 - The owner accepted HIS as Steam Deck procedure authority on 2026-12-31. No Steam Deck connection, access provisioning, or device verification was performed. Existing status and evidence limits remain unchanged.
 - HIA guidance now names HIS as procedure authority. HIA automation remains limited to its current Gateway, NAS, and PVE tasks; Steam Deck directories remain placeholders.
 - APR and CRIF routing records reflect HIS ownership and SS's historical migration role. No saved account-level ChatGPT settings were inspected or changed.
 
 ## Current result
 
-The repository migration is complete and the authority transfer is accepted. The only remaining SS retirement action is to archive the source repository in GitHub. The connected GitHub tools do not expose repository archival. After archiving, APR's status can be changed from “archive pending” to “archived.” The retained SS Git history preserves the original files, including the twelve artwork assets not copied into HIS.
+The repository migration and authority transfer are complete. The owner archived SS on 2026-12-31, and GitHub metadata confirms `archived=true`. The retained SS Git history preserves the original files, including the twelve artwork assets not copied into HIS. APR and CRIF are being updated to show the confirmed archived state.
