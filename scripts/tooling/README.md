@@ -1,6 +1,6 @@
 # Rotom Repository Tooling Overview
 
-> **Staged migration copy:** Source `internals/tooling/README.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **RS source provenance:** This tooling overview was copied from RS at commit `2b8d4d4`. RS-specific tooling remains for RS repository maintenance and retained recovery/rollback; routine server operations follow HIS.
 
 This directory contains RS tooling: the guarded repository helper, compatibility entry points, and offline validation scripts. These files support repository maintenance and do not become operational runbooks.
 

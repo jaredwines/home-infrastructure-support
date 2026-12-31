@@ -1,6 +1,6 @@
 # Rotom Compose Credential Tooling
 
-> **Staged migration copy:** Source `internals/tooling/rotom-compose/` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Current RS instructions remain authoritative until the migration is accepted. This source copy is not installed and does not change live authentication.
+> **RS source provenance:** Source `internals/tooling/rotom-compose/` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. HIS owns routine Compose procedure guidance; this source copy is not installed and does not change live authentication. RS remains retained for recovery and rollback.
 
 This folder contains the source and isolated rejection test for the Rotom Compose Git credential bridge. The two scripts were copied without content changes from RS at the pinned commit above. [Document 02](../../devices/rotom/runbooks/02-Docker-Services.md) owns the installed helper, access contract, and Compose workflow.
 
@@ -21,4 +21,4 @@ From this HIS checkout, run:
 bash internals/tooling/rotom-compose/test-ai-rotom-rc-credential
 ```
 
-The rejection test exercises invalid requests only; it does not request, display, or verify a credential. Preserve the installed ownership, sudo and credential boundaries. A HIS repository edit does not install or change the live helper. RS remains the operational authority until the migration is separately accepted.
+The rejection test exercises invalid requests only; it does not request, display, or verify a credential. Preserve the installed ownership, sudo and credential boundaries. A HIS repository edit does not install or change the live helper. HIS owns the routine Compose procedure; RS remains retained for recovery and rollback.

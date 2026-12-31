@@ -1,8 +1,8 @@
 # Rotom Runbook Overview
 
-> **Staged migration copy:** Source `runbook/README.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **RS source provenance:** This runbook index was copied from RS at commit `2b8d4d4`. Its procedure boundaries remain adapted: HIS governs routine server work, and RS remains the recovery/rollback reference.
 
-The numbered `00`–`09` files in this directory are the ten-file **Core Numbered Reference Set** within Rotom Support. Start with [01 — Rotom Server Inventory](../../README.md) to choose the correct subject owner; use [00 — RS Governance and Change Control](00-Rotom-Change-Log.md) for the canonical maintenance contract and [09 — RS Change History](../../../history/rs-change-history.md) for protected dated entries.
+The numbered `00`–`09` files preserve the RS Core Numbered Reference Set as source and recovery history. For routine operations, start with the HIS [server inventory](../../README.md) and applicable HIS runbook. Use [00 — RS Governance and Change Control](00-Rotom-Change-Log.md) only when maintaining RS or following retained recovery/rollback records, and [09 — RS Change History](../../../history/rs-change-history.md) as protected dated evidence.
 
 The runbook is optimized for AI assistants to retrieve and follow current facts and procedures accurately and safely. Human readability supports oversight. The [RS Audience and Quality Standard](00-Rotom-Change-Log.md#rs-audience-and-quality-standard) governs this approach and requires preservation of accuracy, completeness, safety, evidence, context, and authority boundaries.
 

@@ -1,6 +1,6 @@
 # HIS Repository Maintenance Tooling
 
-> **Staged migration support:** RS remains the operating authority for Rotom, Gateway, NAS, and PVE until procedures are separately reviewed and accepted. This helper does not replace RS's installed commands.
+> **Repository boundary:** HIS owns routine support procedures for Rotom, Gateway, NAS and PVE. RS remains the recovery and rollback reference. This read-only helper supports HIS repository inspection and does not replace RS's guarded repository commands.
 
 This folder contains a HIS-specific, read-only repository helper. HIS source changes use the authorized branch and pull-request workflow, so this helper intentionally has no pull, commit, or push command.
 

@@ -22,4 +22,4 @@ The source tree must contain only material approved for the public HIS repositor
 
 From this repository, run `python3 scripts/publisher/test-publisher.py` and `python3 scripts/publisher/preview-site.py`. The preview uses the pinned image from `sync` and does not publish. The cutover's host `/usr/local/sbin/rotom-support-sync --validate-only` check passed before publication; the timer's one-shot run and public route checks are recorded in the migration history.
 
-For Rotom host-level publisher operations, follow current RS maintenance and recovery safeguards while RS remains the operating reference. The site publisher cutover does not transfer authority for other infrastructure procedures.
+For routine publisher source maintenance, follow HIS. Use RS only for publisher recovery or rollback. The site publisher cutover and this authority change do not authorize host service or infrastructure changes.

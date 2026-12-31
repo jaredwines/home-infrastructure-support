@@ -1,6 +1,6 @@
 # 04 - Rotom NAS and Storage Architecture
 
-> **Staged migration copy:** Source `runbook/04-NAS-and-Storage.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/04-NAS-and-Storage.md` at RS commit `2b8d4d4`. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
 
 <a id="8-outstanding--needs-verification"></a>
 
