@@ -88,6 +88,10 @@ python3 /path/to/home-infrastructure-automation/recovery/pve-recovery/build-usb-
 
 This path does not authorize media preparation or a recovery run by itself. The exact replacement target, production-network isolation, backup-source access and write protection, service and schedule activation, and media cleanup boundaries still need a reviewed rehearsal procedure and separate operator authorization. Until that procedure and candidate PR review are complete, do not create real rehearsal media or boot candidate recovery code. Keep using the current RS procedure for recovery and rollback.
 
+#### Future Ansible recovery phase — planned
+
+The current script-backed migration and USB bundle are the planned interim successor to the RS recovery procedure; RS remains current until this candidate passes its release gates. The owner's long-term direction is for HIA Ansible recovery playbooks to replace USB-led recovery. That capability is not implemented: `recover-infrastructure.yml` remains fail-closed and the recovery inventory is empty. Because the total-loss scenario includes Rotom, the future playbooks need a verified Ansible control node independent of Rotom and PVE, along with trusted access to the source, credentials, host keys, and restore inputs. Determine which PVE install and first-boot steps still need physical boot media. After HIA's interim path is accepted, retain it until the Ansible workflow passes equivalent isolated fresh-hardware validation and is accepted.
+
 <a id="pve-rehearsal-readiness-record"></a>
 
 ##### Rehearsal readiness record — required before real media
