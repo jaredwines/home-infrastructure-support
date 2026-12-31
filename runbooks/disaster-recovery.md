@@ -1,6 +1,8 @@
 # PVE and Rotom Total-Loss Recovery
 
-> **Staged migration copy:** Source `guide/PVE-and-Rotom-Total-Loss-Recovery.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Derived from `guide/PVE-and-Rotom-Total-Loss-Recovery.md` at RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`. The source text was checked and found unchanged through RS `main` commit `35cb589924c9d30d79c71082ab086c927d88fd3b`; HIS-specific links and file locations remain mapped. Current RS instructions remain the active recovery and rollback reference until the paired HIA/HIS migration is reviewed and its recovery gates pass. This copy does not establish a newer live-state check.
+
+HIA's paired PVE recovery implementation remains an unreleased candidate. The candidate's online and USB paths are fail-closed, and the current `ONLINE-COMMAND.txt` and USB instructions still describe the retained RS workflow. The HIA USB builder also rejects an online command that does not pin the exact HIA launcher. Keep using the current RS recovery procedure until the HIA-aligned operator materials are reviewed and the media and fresh-hardware gates pass.
 
 **Artifact class:** Supplementary RS guide; outside the Core Numbered Reference Set
 **Document role:** Orchestration guide for rebuilding PVE and Rotom after complete loss of the original computer

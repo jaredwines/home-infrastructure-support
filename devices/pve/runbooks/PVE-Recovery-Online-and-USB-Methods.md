@@ -1,6 +1,6 @@
 # PVE Recovery: Online and USB Methods
 
-> **Staged migration copy:** Source `guide/PVE-Recovery-Online-and-USB-Methods.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Staged migration copy:** Derived from `guide/PVE-Recovery-Online-and-USB-Methods.md` at RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`. The source text was checked and found unchanged through RS `main` commit `35cb589924c9d30d79c71082ab086c927d88fd3b`; HIS-specific links and file locations remain mapped. Current RS instructions remain the active recovery and rollback reference until the paired HIA/HIS migration is reviewed and its recovery gates pass. This copy does not establish a newer live-state check.
 
 <a id="pve-recovery-usb-and-online-methods"></a>
 
@@ -60,6 +60,19 @@ Complete the [Phase 17 service checks](../../../runbooks/disaster-recovery.md#ph
 **Status:** Candidate operator-run recovery aid. On 2026-12-18 its synthetic archive restore path and a separate real-archive restore plus isolated Rotom-to-PVE SSH connection were rehearsed. The unmodified expanded script completed one isolated synthetic first run on 2026-12-20. Direct real-archive restore and SSH were rehearsed separately on 2026-12-22. On 2026-12-27 the recovery source's synthetic tests passed for pinned Zsh and Oh My Zsh provisioning for all four PVE administrator accounts, including the `username@pve` terminal title hook. Neither the current Online Recovery flow nor the USB bootstrap has completed a full first run on fresh replacement hardware, so this setup remains untested on a fresh PVE install. The canonical backup and identity boundaries remain in [05](../../../runbooks/backup-and-restore.md#backup-preservation-rule) and [07](../../../runbooks/users-and-permissions.md#personal-ssh-file-recovery); the [total-loss guide](../../../runbooks/disaster-recovery.md#emergency-recovery-path) owns recovery orchestration. This aid does not replace its incident gates.
 
 **Candidate scope:** The bootstrap restores selected SSH identity and trust, stages 15 host files, verifies access to the PVE Restic repository and restores Rotom VM 100. It starts Rotom after the isolation and hardware gates and offers a separate confirmation for backup and maintenance schedules after Rotom services are verified. Pinned Zsh and Oh My Zsh setup for PVE administrators is optional afterward. System SSH configuration and PVE node trust remain review material. Verify the saved [ONLINE-COMMAND.txt](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/internals/tooling/pve-recovery/ONLINE-COMMAND.txt) and the USB's offline copy against the reviewed revision before use. Publishing RS does not refresh saved copies. If either route shows the old combined `START-AND-ACTIVATE` prompt, stop before confirming and use the refreshed materials or the manual procedure.
+
+### HIA replacement boundary — candidate only
+
+The proposed replacement stores recovery implementation in HIA `recovery/pve-recovery/` and operator material in HIS. The current HIA candidate is explicitly unreleased: its online launcher exits before network access, its source verifier rejects the candidate marker, and its USB builder refuses to create a bundle. Do not use candidate files for recovery or media preparation. RS remains the active recovery and rollback source.
+
+When a separately reviewed HIA release is ready, the HIS `ONLINE-COMMAND.txt` must be generated from that exact HIA commit and the independently checked launcher SHA-256 with HIA's `render-online-command.py`; do not hand-edit or reuse the RS-pinned command. The current file is still the RS command, and HIA's candidate USB builder rejects it until it exactly matches the verified HIA launcher. The USB builder also requires clean HIA and HIS `main` checkouts matching their published GitHub refs and records both source commits and archive hashes. Its intended invocation is:
+
+```bash
+python3 /path/to/home-infrastructure-automation/recovery/pve-recovery/build-usb-bundle.py \
+    /media/EXACT-USB-MOUNT /path/to/home-infrastructure-support
+```
+
+The current candidate intentionally rejects that operation until the HIA release marker is changed as part of a separately reviewed release. Do not flip the marker to perform a production build before the recovery-media and fresh-hardware gates pass. The USB will contain unencrypted SSH and recovery credentials; follow the exact media handling and verification requirements in this guide.
 
 Both recovery methods run the same bootstrap and share the same checkpoints.
 
