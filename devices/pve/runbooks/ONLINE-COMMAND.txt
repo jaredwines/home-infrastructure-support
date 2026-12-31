@@ -1,38 +1,6 @@
-PVE RECOVERY — ONLINE RECOVERY COMMAND (SHORT LAUNCHER)
+PVE RECOVERY SOURCE POINTER
 
-Save this complete file and the shared START-HERE.txt checklist on a trusted
-device before the outage. The command verifies the launcher SHA-256 before
-running it. The launcher then verifies the pinned recovery-source archive.
-Keep these saved copies independent of the download source.
+This path is retained for compatibility. The original command text is preserved at:
+https://github.com/jaredwines/home-infrastructure-support/blob/d09b508d008186875dc85a2ee4925cf6f0a843cb/history/pve-recovery-source/ONLINE-COMMAND.txt
 
-Launcher commit: e85e8d36faa9104a804662b59e70c0065c2cc280
-Launcher SHA-256: c84d8cd3bf42b26e5ccd7f3faad81c3713ba0b7308995205b725ccbdbf902cd5
-Recovery-source commit: 245579d7809d539c76671860dc7c05d64a528f2a
-Recovery-source SHA-256: ee6a6ecc3943f473658acca061072b51bb6325d4831cdc7697354d02e999d918
-
-Use only on the fresh, empty PVE 9.2 replacement after the original PVE and
-Rotom are offline and cannot conflict. Configure networking first and keep the
-physical console open. Use Online Recovery when internet and private Bitwarden
-access are available. The verified USB bundle is the offline fallback.
-
-Run the entire command below as root. Follow START-HERE.txt and the recovery
-guides. START-ROTOM follows the isolation and hardware checks. After verifying
-Rotom applications and SSH, ENABLE-SCHEDULES separately enables the reviewed
-backup and maintenance schedules. PVE administrator Zsh setup is optional
-after service verification.
-
-The published launcher and source archive passed checksum and source checks.
-Synthetic tests exercised the new confirmations and the optional shell step.
-The earlier real-archive and SSH rehearsals used a prior release. A full run of
-this release with real inputs on fresh replacement hardware remains unverified.
-
-COMMAND (copy the whole block, including the opening and closing quote):
-
-bash -c 'set -euo pipefail
-umask 077
-work=$(mktemp -d)
-trap '"'"'rm -rf -- "$work"'"'"' EXIT
-curl -fsSL --proto =https --proto-redir =https -o "$work/launcher.sh" https://raw.githubusercontent.com/jaredwines/rotom-support/e85e8d36faa9104a804662b59e70c0065c2cc280/internals/tooling/pve-recovery/online-recovery-launcher.sh
-printf '"'"'%s  %s\n'"'"' c84d8cd3bf42b26e5ccd7f3faad81c3713ba0b7308995205b725ccbdbf902cd5 "$work/launcher.sh" | sha256sum -c --status || { echo "Launcher checksum mismatch" >&2; exit 1; }
-bash "$work/launcher.sh"
-'
+The source is unverified historical material for future HIA Ansible recovery design. It is not a current command or recovery procedure. Do not execute it as current guidance.

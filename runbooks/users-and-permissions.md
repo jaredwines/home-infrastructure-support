@@ -1,17 +1,17 @@
 # 07 - Users and Permissions
 
-> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Originally imported from RS `runbook/07-Users-and-Permissions.md` at `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed at RS commits `14e3e5ddc9650c1eabaca15e48493869a90f352f` and `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Originally imported from RS `runbook/07-Users-and-Permissions.md` at `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed at RS commits `14e3e5ddc9650c1eabaca15e48493869a90f352f` and `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance. RS is deprecated; PVE recovery material is unverified historical input for future HIA Ansible work, not current recovery or rollback guidance. This copy does not establish a newer live-state check.
 
 <a id="8-outstanding--needs-verification"></a>
 
-**Documentation set:** Rotom Support
+**Documentation set:** Home Infrastructure Support
 **Document role:** Canonical source for Linux accounts, UID/GID identities, groups, privileges, ACLs, and access policy
 **Hosts:** PVE hypervisor `pve`, Debian VM `rotom`, Cloud Gateway Ultra, and UNAS 2
 **Baseline verified:** Current state reconciled through 2026-10-15; SSH client and access evidence updated through 2026-10-24; Command Center exception verified 2026-10-24; Sambee ownership boundary verified 2026-11-09; see outstanding items for remaining verification
 **Documentation updated:** 2026-12-30 — Record Semaphore's public password-only access
 **Related canonical sources:** `01-Rotom-Server-Inventory.md`, `02-Docker-Services.md`, `04-NAS-and-Storage.md`, `06-Maintenance-and-Automation.md`\
 **Index:** [01-Rotom-Server-Inventory.md](../devices/README.md)\
-**Maintenance rules:** [00 — RS maintenance contract](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules)
+**Maintenance rules:** [HIS project system](../project-system.md) and [governance](../governance.md)
 
 **Protected dated history:** [09 — RS change history](../history/rs-change-history.md#change-history)
 
@@ -42,35 +42,9 @@
 
 ## Enable SSH on a fresh PVE install
 
-The authorized recovery operator signs in as `root` at the physical console of the verified standalone replacement PVE 9.2 host, using the password set during installation. The bootstrap creates or verifies `jared`, `fran`, and `ai` later, at `REBUILD`. Confirm the original PVE and Rotom cannot return with conflicting identities and limit SSH reachability to the trusted management network. Record the previous unit state before changing it. The procedure brings up the installed SSH daemon using the existing configuration. Restore keys and test client access separately at the [bootstrap SSH checkpoint](../devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md#verify-recovery-ssh).
+> **Historical source pointer — not an active procedure.** The former replacement-PVE SSH bootstrap steps are unverified design input for future HIA Ansible recovery. This page does not authorize or describe a current recovery action.
 
-**Read-only**
-
-```bash
-systemctl status ssh.service ssh.socket --no-pager
-systemctl is-enabled ssh.service
-systemctl is-enabled ssh.socket
-ss -ltnp '( sport = :22 )'
-```
-
-Stop on a missing, masked, or failed service unit, active or enabled `ssh.socket`, or an unexpected listener. Use `journalctl -u ssh.service -b --no-pager` and inspect locally. Resolve a missing package using the reviewed fresh PVE installation path. Keep the current authentication directives, key files, and firewall policy intact. If the preflight passes and `ssh.service` is already active and enabled, go straight to verification. Otherwise start and enable the installed service.
-
-**PVE — authorized operator**
-
-```bash
-systemctl enable --now ssh.service
-```
-
-**Read-only**
-
-```bash
-systemctl is-active ssh.service
-systemctl is-enabled ssh.service
-/usr/sbin/sshd -t
-ss -ltnp '( sport = :22 )'
-```
-
-Expect `active`, `enabled`, a clean daemon configuration check, and an SSH listener reachable only as intended by the management network policy. A listener check alone does not establish client authentication or firewall reachability. Keep the console open for recovery. On failure, stop before restoring accounts or host keys. If reverting this procedure, disable the service only if this procedure enabled it and stop it only if this procedure started it. Check the unit and listener against their recorded initial state and record the result. Review this procedure when the PVE version, SSH unit layout, management network, or bootstrap identity checks change. [Debian OpenSSH server files](https://packages.debian.org/trixie/amd64/openssh-server/filelist) · [sshd configuration check](https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html) · [systemctl options](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html).
+See [the archived SSH bootstrap source](../history/pve-recovery-source/Enable-SSH-on-fresh-PVE.md). HIA recovery playbooks are not implemented.
 
 ## Diagnose an Identity, Ownership, or Access Failure
 

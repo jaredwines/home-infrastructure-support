@@ -1,29 +1,29 @@
-# 01 - Rotom Server Inventory
+# Home Infrastructure Inventory and Task Router
 
-> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/01-Rotom-Server-Inventory.md` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1`, refreshed for the HIC repository transition at RS commit `02611daacfd349d5b83077caaa1d3f72dff34c3e` on 2026-12-30; refreshed from RS commit `9fd68b04b19b88f6a9ca2c6f690c0157dd349def` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
-**Documentation set:** Rotom Support
-**Document role:** Task-first starting page, symptom router, architecture overview, and source map
-**Hosts:** PVE hypervisor `pve` and portable Debian VM `rotom`\
+> **Source provenance:** Adapted from RS `runbook/01-Rotom-Server-Inventory.md`, with source revisions recorded in `history/rs-to-his-migration.md`. HIS owns this cross-device task router and routine procedure routing. RS is deprecated; its PVE recovery material is unverified historical input for future HIA Ansible work, not current recovery or rollback guidance. This document does not establish a newer live-state check.
+**Documentation set:** Home Infrastructure Support
+**Document role:** Cross-device task router and high-level infrastructure inventory
+**Hosts:** Rotom, PVE, Gateway, NAS, and Steam Deck\
 **Baseline verified:** Mixed evidence dates; see section-level evidence notes\
-**Documentation updated:** 2026-12-30 — Record Semaphore's public password-only access
-**Related canonical sources:** `02-Docker-Services.md`, `03-Network-and-Domains.md`, `04-NAS-and-Storage.md`, `05-Backup-and-Restore.md`, `06-Maintenance-and-Automation.md`, `07-Users-and-Permissions.md`, `08-Rotom-Directory-Tree.txt`, `09-RS-Change-History.md`
-**Maintenance rules:** [00 — RS maintenance contract](rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules)
+**Documentation updated:** 2026-12-31 — Align device routing and PVE recovery history boundaries
+**Related canonical sources:** [HIS project system](../project-system.md), [shared runbooks](../runbooks/README.md), and the device indexes under `devices/`
+**Maintenance rules:** [HIS governance](../governance.md) and [project system](../project-system.md)
 
-**Protected dated history:** [09 — RS change history](../history/rs-change-history.md#change-history)
+**Historical evidence:** [RS change history](../history/rs-change-history.md#change-history)
 
 ## 1. Purpose and Scope
 
-This is the starting page for anyone administering, troubleshooting, maintaining, or recovering Rotom. Use it to choose the canonical procedure, understand the current system at a glance, and identify recorded uncertainty before acting.
+This is the starting page for anyone administering, troubleshooting, maintaining, or recovering the home infrastructure. Use it to choose the applicable HIS device or shared procedure and identify recorded uncertainty before acting.
 
 This inventory routes work and summarizes cross-system state. The detailed account, container, network, mount, backup, automation, and filesystem registers remain in their numbered subject owners.
 
-**RS state labels:** **Current** means the latest supported recorded state; **Historical** preserves dated evidence that may no longer apply; **Retired** means intentionally no longer active; **Proposed** is not implemented; **Needs Verification** means the RS lacks enough current evidence and should not be treated as settled.
+**Evidence labels in inherited material:** **Current** described the latest supported recorded state at its evidence date; **Historical** preserves dated evidence that may no longer apply; **Retired** means intentionally no longer active; **Proposed** is not implemented; **Needs Verification** means the source lacks enough current evidence and should not be treated as settled.
 
 ## Start by Task or Symptom
 
 Choose the row that best matches the work. In the destination, read the current-state inputs, read-only preflight, and stop conditions before using a procedure.
 
-**Routine procedure authority:** This HIS task router and the linked HIS runbooks are the accepted routine procedure source for Rotom, Gateway, NAS, PVE, and Steam Deck. Use RS only as unverified historical recovery and rollback source material. Confirm live state and follow the approvals in each HIS procedure. HIA owns Ansible inventories, playbooks, roles, and its future recovery implementation; its recovery and full Compose deployment entry points remain fail-closed. HIC owns the reviewed non-secret Compose source. Use the accepted HIS [Docker runbook](rotom/runbooks/02-Docker-Services.md) for Ansible checks and exact-unit Compose operations. These repository boundaries do not authorize deployment or change live paths.
+**Routine procedure authority:** This HIS task router and the linked HIS runbooks are the accepted routine procedure source for Rotom, Gateway, NAS, PVE, and Steam Deck. RS is deprecated; its PVE recovery content is unverified historical input for future HIA Ansible work, not current recovery or rollback guidance. Confirm live state and follow the approvals in each HIS procedure. HIA owns Ansible inventories, playbooks, roles, and its future recovery implementation; its recovery and full Compose deployment entry points remain fail-closed. HIC owns the reviewed non-secret Compose source. Use the accepted HIS [Docker runbook](rotom/runbooks/02-Docker-Services.md) for Ansible checks and exact-unit Compose operations. These repository boundaries do not authorize deployment or change live paths.
 
 | Task or symptom | Canonical destination |
 |---|---|
@@ -46,9 +46,9 @@ Choose the row that best matches the work. In the destination, read the current-
 | Failed scheduled backup timer or service | Read the [05 — Backup Preservation Rule](../runbooks/backup-and-restore.md#backup-preservation-rule), then use [06 — failed timer diagnosis](../runbooks/maintenance.md#investigate-a-failed-timer-or-automation) |
 | Select backup recovery evidence or plan backup work for an authorized operator | [05 — backup and restore task router](../runbooks/backup-and-restore.md#start-by-task-or-symptom) |
 | Store or restore an approved nonsecret local change rollback copy | [05 — local change rollback bundles](../runbooks/backup-and-restore.md#local-change-rollback-bundles) |
-| Prepare or use PVE Recovery by USB or online | [05 — backup and restore task router](../runbooks/backup-and-restore.md#start-by-task-or-symptom); [Recover PVE step by step](pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md#recover-pve-step-by-step); [07 — PVE SSH recovery boundary](../runbooks/users-and-permissions.md#personal-ssh-file-recovery) |
-| Start the SSH service on a fresh replacement PVE host | [07 — Enable SSH on a fresh PVE install](../runbooks/users-and-permissions.md#enable-ssh-on-a-fresh-pve-install) |
-| Rebuild PVE and Rotom after losing the original host | [05 — backup and restore task router](../runbooks/backup-and-restore.md#start-by-task-or-symptom); [Rebuild PVE and Rotom with a surviving NAS](../runbooks/disaster-recovery.md#rebuild-pve-and-rotom-with-a-surviving-nas) |
+| Review the former PVE USB and online recovery design as future HIA input | [PVE Recovery Source Archive](../history/pve-recovery-source/README.md); source is unverified and not current recovery guidance |
+| Review former fresh-PVE SSH bootstrap notes | [Unverified PVE recovery source archive](../history/pve-recovery-source/README.md); not a current procedure |
+| Review the former PVE and Rotom total-loss design as future HIA input | [PVE Recovery Source Archive](../history/pve-recovery-source/README.md); no current recovery procedure is claimed |
 | Timer, scheduled automation, update, or maintenance problem | [06 — automation and maintenance task router](../runbooks/maintenance.md#start-by-task-or-symptom) |
 | Permission, ownership, user, group, identity, or access problem | [07 — identity and access task router](../runbooks/users-and-permissions.md#start-by-task-or-symptom) |
 | Use or repair Wartortle's or Blastoise's dedicated `ai-*` SSH aliases | [07 — Wartortle AI SSH administration](../runbooks/users-and-permissions.md#wartortle-ai-ssh-administration) and [Blastoise AI SSH administration](../runbooks/users-and-permissions.md#blastoise-ai-ssh-administration) |
@@ -57,24 +57,24 @@ Choose the row that best matches the work. In the destination, read the current-
 | Use or repair Rotom `ai` SSH access to Gateway, NAS, or PVE | [07 — Rotom AI outbound SSH administration](../runbooks/users-and-permissions.md#rotom-ai-outbound-ssh-administration) |
 | Add or verify Rotom AI's `ai-*` SSH client aliases to Gateway, NAS, and PVE | [07 — Rotom AI outbound SSH administration](../runbooks/users-and-permissions.md#rotom-ai-outbound-ssh-administration) |
 | Review retired Desktop Commander diagnostics and remaining cleanup | [07 — retired Desktop Commander](../runbooks/users-and-permissions.md#remote-desktop-commander-restricted-ssh-diagnostics) |
-| Configure or recover Rotom `ai` or PVE administrator login shells and Oh My Zsh (including PVE `root`) | [07 — AI identity and access](../runbooks/users-and-permissions.md#ai-interactive-shell-configuration) and the [PVE Recovery bootstrap](../scripts/pve-recovery/README.md) |
+| Configure Rotom or PVE administrator login shells | [Users and Permissions](../runbooks/users-and-permissions.md#ai-interactive-shell-configuration); historical PVE bootstrap notes are in the [PVE Recovery Source Archive](../history/pve-recovery-source/README.md) |
 | Choose Infisical or a local secret file; add or retrieve a Rotom credential | [07 — credential source decision and Infisical workflow](../runbooks/users-and-permissions.md#choose-infisical-or-a-local-secret-file) |
 | Inspect or recover personal SSH files using Bitwarden or the separate Infisical project | [07 — personal SSH file recovery](../runbooks/users-and-permissions.md#personal-ssh-file-recovery) |
-| Plan or verify recovery of everything hosted at `secrets.rotom.casa` | [05 — complete Infisical recovery plan](../runbooks/backup-and-restore.md#complete-infisical-recovery-plan); use the [total-loss guide](../runbooks/disaster-recovery.md#emergency-recovery-path) if PVE and Rotom are lost |
+| Plan or verify recovery of everything hosted at `secrets.rotom.casa` | [Complete Infisical recovery plan](../runbooks/backup-and-restore.md#complete-infisical-recovery-plan); former total-loss notes are unverified [historical source](../history/pve-recovery-source/README.md) |
 | SSH alias, target account, authentication method, or access-policy lookup | [07 — current SSH client and access register](../runbooks/users-and-permissions.md#rotom-side-ssh-client-and-access-register) |
 | Name a new SSH key managed under HIS | [07 — new SSH key naming](../runbooks/users-and-permissions.md#new-ssh-key-naming) |
 | Filesystem-path lookup | [08 — current and historical filesystem topology](rotom/directory-tree.txt) |
 | HIS website synchronization or publication failure | [06 — verify or recover repository publication](../runbooks/maintenance.md#verify-or-recover-repository-publication) |
 | Review or update tracked RC (Rotom Compose) configuration | [02 — Update Rotom Compose Configuration](rotom/runbooks/02-Docker-Services.md#update-rotom-compose-configuration); [Edit Docker Compose step by step](rotom/guide/Editing-Docker-Compose.md#edit-docker-compose-step-by-step) |
 | Start or resume work from a Linear ticket | [00 — Linear Ticket Activation Contract](rotom/runbooks/00-Rotom-Change-Log.md#linear-ticket-activation-contract) |
-| RS maintenance or publication | [00 — documentation maintenance rules](rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules) |
+| HIS repository maintenance | [HIS governance](../governance.md) and [project system](../project-system.md) |
 | Review dated RS changes | [09 — protected change history](../history/rs-change-history.md#change-history) |
 
-Procedures answer **what to do**; current-state sections answer **what exists**. Reconstruction material supports disaster recovery. Historical and retired sections are evidence, not current instructions. Document `00` is the sole RS maintenance authority.
+Procedures answer **what to do**; current-state sections answer **what exists**. The `devices/` tree holds device-specific routing and guidance, `runbooks/` holds shared procedures, and `history/` holds migration records and unverified source material. History is evidence, not current instructions. HIS maintenance follows the repository project system and governance.
 
 ### Maintaining the Runbook-First Model
 
-Follow the canonical [Runbook-First Maintenance Standard](rotom/runbooks/00-Rotom-Change-Log.md#runbook-first-maintenance-standard). Supported tasks must remain reachable from this router within one or two links. Update this table whenever a procedure, heading, filename, destination, or canonical owner changes. This document routes tasks; it does not duplicate complete procedures.
+Keep supported tasks reachable from this router within one or two links. Update this table whenever a procedure, heading, filename, destination, or canonical owner changes. This document routes tasks; it does not duplicate complete procedures.
 
 ### Recommended reading path
 
@@ -82,7 +82,7 @@ Follow the canonical [Runbook-First Maintenance Standard](rotom/runbooks/00-Roto
 2. Use the task router above or **Choose by Subject** below to select the canonical document.
 3. In that document, read its navigation/authority block and current-state sections before any procedure.
 4. Review **Outstanding and Needs Verification** for uncertainty that must not be guessed through.
-5. Consult preserved history only for provenance, rollback context, or reconstruction, and reconcile it with current sections plus read-only live evidence first.
+5. Consult preserved history for provenance or future design only. It is not current recovery or rollback guidance.
 
 The inventory summarizes cross-system facts but does not replace the detailed subject owners listed below. When a summary and a detailed owner appear inconsistent, preserve both, investigate the evidence dates, and record the discrepancy rather than silently choosing one.
 
@@ -106,7 +106,7 @@ Start here, then follow the canonical subject document instead of relying on dup
 | Accounts, UID/GID contracts, ACLs, sudo, and access policy | [07 — identities, permissions, and administrative access](../runbooks/users-and-permissions.md) |
 | Filesystem topology and important paths | [08 — current topology and retained historical paths](rotom/directory-tree.txt) |
 
-Within each subject document, choose the applicable procedure and read its current-state inputs first. Use historical or pre-migration evidence only for provenance, reconstruction, or recovery; do not replay it as current instruction without reconciling it against live read-only state.
+Within each subject document, choose the applicable procedure and read its current-state inputs first. Use historical or pre-migration evidence only for provenance and future design; it is not current recovery or rollback guidance.
 
 ## 2. Current Rotom Summary
 
@@ -166,7 +166,7 @@ Historical guest paths such as `/mnt/nas-media`, `/mnt/nas-library`, `/mnt/nas-d
 
 On 2026-10-20, Jared intentionally cleared the Rotom Restic repository, PVE Restic repository, and every retained VMID 100 VMA archive. Final checks then showed two new Rotom Restic snapshots (latest `f6cae3c8`, 14.165 GiB), two new PVE Restic snapshots (latest `00600860`, 232.049 KiB), and one VMID 100 VMA archive, `vzdump-qemu-100-2026_10_20-19_01_20.vma.zst` (34,853,099,624 bytes). The existing timers and `rotom-vm-daily` job were retained throughout; select and verify an appropriate current recovery point before relying on protection.
 
-Current recovery procedures and limitations are owned by [05 — Backup and Restore](../runbooks/backup-and-restore.md). Backup layers are complementary and must not be treated as interchangeable.
+Routine backup and restore guidance and its evidence are owned by [Backup and Restore](../runbooks/backup-and-restore.md). The archived PVE recovery source is unverified and is not a current procedure.
 
 On 2026-10-17 Jared confirmed that the router/WAN, PVE, NAS control plane, and NAS snapshot protection are working and asked that further authenticated inspection be waived. This resolves them as active audit gaps; exact control-plane exports were not captured and must still be rechecked during a relevant incident or configuration change.
 
@@ -185,49 +185,32 @@ The alerting worker, units, timers, scripts, Homepage integration, and delivery 
 - Continue normal monitoring of the historical PVE NIC/reset and non-fatal iGPU option-ROM warning. Do not infer a single cause without new evidence.
 - Select and verify an incident-appropriate recovery point at recovery time; retention changes available snapshot and archive sets.
 
-## 7. Rotom Support Model
+<a id="7-rotom-support-model"></a>
 
-Rotom Support is all intentionally tracked content in the Rotom-Support repository. Local untracked files, ignored files, temporary artifacts, generated output, and Git's internal metadata are not part of RS merely because they exist inside the checkout. The numbered files `00`–`09` in `runbook/` are the current ten-file Core Numbered Reference Set, and the runbook is RS's primary authority for Rotom's documented current state, operation, troubleshooting, configuration, maintenance, migration, recovery, Docker, networking, storage, backups, permissions, and services.
+## 7. HIS Support Model
 
-Other tracked areas are RS components with narrower purposes: `architecture/` explains system relationships and orientation; `guide/` supplies supplementary task and recovery guidance; `internals/` supports agents, tooling, validation, and publication; and root-level files govern or navigate the repository and provide Git configuration or metadata according to their individual purpose. Optimize the runbook for AI assistants; optimize these and all other non-runbook RS components, including future areas and document types, for both AI assistants and humans. RS membership does not make these areas canonical operational procedure or allow them to override the runbook.
+HIS is the current procedure and support repository for Rotom, Gateway, NAS, PVE, and Steam Deck. Its folders separate cross-device procedures from device-specific guidance. HIA implements authorized Ansible automation; HIC stores reviewed non-secret Compose source. Repository membership does not grant host access or authorize an operation.
 
-The active RS checkout is `/home/ai/projects/rotom-support` for Rotom's `ai` account and `/Users/jared/Documents/ChatGPT/rotom-support` on the Mac. Rotom's `ai` profile resolves it through `~/.config/rs/repository`; append `runbook/` to locate the numbered files. The Mac resolver configuration points to its checkout; `/usr/local/bin/rs` was independently installed and verified there. Its `/usr/local/bin/rr` is a verified compatibility wrapper for `rs`.
-
-**Verified 2026-12-24:** Rotom, Gateway, NAS, and PVE now use account `ai` at their preserved UIDs/GIDs `1003:1003`, `1000:1000`, `1005:1005`, and `1002:1002`. No account under the previous username remains on those hosts. Remote homes are `/home/ai`; the existing authorized-key bytes, passwords, sudo access, and intended supplementary groups were preserved. Wartortle and Blastoise verified the strict `ai-*` SSH aliases to all four hosts; Rotom verified its three outbound aliases and sudo. NAS's active SSH Match file is now `21-ai-auth.conf`; its full `AllowGroups` policy and restricted rsync command passed validation after the rename. Wartortle and Blastoise report their four client key pairs and config identity paths migrated to `to_ai`, with all four post-migration key-only checks passing on each client. Jared later reported deleting the Seafile SSH recovery copies because he no longer needs them. On Rotom, the synchronized `shared-folder` is empty and `seaf-cli` reports `synchronized`; Seafile is no longer a current SSH recovery source. All 16 `to_ai` private/public key entries in the personal Infisical project decode as valid files and match their retained `to_former-ai` source bytes. Jared supplied updated Wartortle and Blastoise configs after removing all obsolete `former-ai-*` blocks. Their Infisical config recovery entries match the supplied files byte for byte, and read-only `ssh -G -F` checks resolve all eight `ai-*` aliases to the expected `ai` users, hosts, keys, and strict host checking. The 16 corresponding Wartortle and Blastoise Bitwarden key recovery notes and two config notes were updated in place and privately read back against Infisical and the supplied configs; Bitwarden was locked and its temporary session bridge removed afterward. Old-name Infisical entries remain as rollback copies. Rotom's three outbound key pairs, local `authorized_keys`, `known_hosts`, and current SSH config have byte-verified AI-named Infisical recovery copies. The separate GitHub recovery key and AI Rotom App PEM have AI-named local and Infisical copies; the config and App helper use the new paths, and App credential issuance passed with output suppressed. Prior local files were moved to dated AI-named rollback filenames after their Bitwarden notes were reconciled. The PVE recovery builders now select the byte-verified `/ssh/pve/users/ai/authorized_keys/authorized_keys` source; its Bitwarden note was reconciled and privately read back. Eleven matched authorized-key labels on the four hosts were updated to AI names without changing key bytes, and the retired Rotom control key was removed with its old file retained as rollback. A follow-up fingerprint audit mapped seven Rotom-local Jared/Fran keys and changed their comments to AI without changing key blobs; it also removed one stale Wartortle-to-AI assistant authorization on each host while preserving the current Wartortle-to-AI key. The mistaken Blastoise key was removed from PVE root; only the retained root@proxmox key remains there. Rotom's missed SSH user match was corrected to `ai`; syntax validation and effective-policy comparisons passed before reload. The follow-up audit refreshed the 128GB USB AI and PVE-root authorized-key files from live PVE and byte-compared them, retaining previous copies. Its offline RS archive was refreshed from the committed audit tree and checksum-verified; the previous archive remains on the USB; see `runbook/07-Users-and-Permissions.md`. On Rotom, `/home/ai/projects/rotom-support` is the active checkout, `/home/ai/.config/rs/repository` points to it, and `rs path` resolves it. `/home/ai/projects/rotom-compose` remains a navigation symlink to `/srv/rotom/stacks`; RC remains in its operational location with existing ownership and RS procedures. Resolve symlinks before inventorying repositories to avoid duplicate processing.
-
-Since 2026-12-30, the public **Rotom Support** portal publishes tracked files from `jaredwines/home-infrastructure-support` (HIS) `main` through the root-owned deployment clone `/srv/rotom/appdata/platform/mkdocs-rr/repository`. The site keeps its existing loopback Nginx service and public `support.rotom.casa` route. The owner later accepted HIS as the procedure authority for Rotom, Gateway, NAS, and PVE on 2026-12-30, then accepted the SS-to-HIS Steam Deck procedure transfer on 2026-12-31. RS is retained as an unverified historical recovery and rollback source; the SS source is migration provenance only. This migration did not connect to or verify the Steam Deck. Published original bytes are available under `/raw/`, and compatibility pages and raw aliases retain the previous RS paths. The publisher checks for changes every five minutes. See [06 — Documentation and Synchronization Workflow](../runbooks/maintenance.md#6-documentation-and-synchronization-workflow).
+RS is deprecated as an operating authority. Its PVE recovery material is unverified historical input for future HIA Ansible work and is not current recovery or rollback guidance. SS is archived as historical provenance. The history folders preserve those boundaries and source records.
 
 ## 8. Current Source Map
 
-| Repository area | Role and authority | Audience optimization |
-|---|---|---|
-| `runbook/` | Primary operational documentation and documented-current-state authority; numbered fact and procedure ownership is listed below | AI assistants; human readability supports oversight |
-| `architecture/` | Explanatory architecture and orientation; must defer to applicable current runbook facts and procedures | AI assistants and humans |
-| `guide/` | Supplementary task and recovery orchestration; separately validated and not a canonical operational fact owner | AI assistants and humans |
-| `internals/` | Agent support, guarded tooling, tests, and publication implementation; not an operational runbook collection | AI assistants and humans |
-| Root-level tracked files and future non-runbook areas | Repository governance, navigation, and other purposes according to each component's defined role | AI assistants and humans |
-
-If an HIS source conflicts with live evidence or another HIS source, preserve and report the discrepancy, investigate it, and resolve routine guidance in the HIS procedure owner. Use RS only to resolve recovery or rollback guidance.
-
-### Core Numbered Reference Set
-
-| File | Canonical subject |
+| Area | Responsibility |
 |---|---|
-| `00-Rotom-Change-Log.md` | Maintenance contract and history index |
-| `01-Rotom-Server-Inventory.md` | Task router and current high-level inventory |
-| `02-Docker-Services.md` | Applications, containers, Compose, and service recovery |
-| `03-Network-and-Domains.md` | Addressing, listeners, DNS, TLS, proxying, and access |
-| `04-NAS-and-Storage.md` | NAS exports, mounts, storage identity, and mount recovery |
-| `05-Backup-and-Restore.md` | Backup systems, recovery evidence, and restore procedures |
-| `06-Maintenance-and-Automation.md` | Timers, maintenance, monitoring, and RS tooling |
-| `07-Users-and-Permissions.md` | Accounts, ownership, privilege, ACLs, and access |
-| `08-Rotom-Directory-Tree.txt` | Concise current topology and recovery-critical paths |
-| `09-RS-Change-History.md` | Protected dated RS change history |
+| `devices/rotom/` | Rotom-specific routing, Docker and Compose guidance, and topology |
+| `devices/pve/` | PVE-specific routing; the former PVE recovery guide is a pointer to historical source |
+| `devices/gateway/` | Gateway-specific support and procedure routing |
+| `devices/nas/` | NAS-specific support, storage, and mount procedures |
+| `devices/steam-deck/` | Steam Deck-specific accepted support procedures |
+| `runbooks/` | Shared networking, backup, maintenance, disaster-recovery boundaries, users, and permissions |
+| `history/` | Migration records and visibly unverified RS source material; not current instructions |
+| HIA | Ansible inventories, playbooks, roles, scripts, future recovery implementation, and automation tests |
+| HIC | Reviewed non-secret Compose configuration organized by deployment host |
+
+The PVE recovery archive is design input for future HIA playbooks. HIA recovery remains unimplemented and fail-closed.
 
 ## 9. Canonical Fact Ownership
 
-Document 01 routes tasks and summarizes current state; it does not replace the detailed owning documents. Application facts belong to document 02, transport to 03, storage and NAS contracts to 04, backup scope, retention, recovery evidence, and ordinary restores to 05, schedules, monitoring, Homepage card standards, and automation to 06, identities to 07, topology to 08, governance to 00, and dated change history to 09. The repository's supplementary total-loss guide orchestrates these subjects without becoming an RS fact owner.
+Device-specific facts and procedures live under the corresponding `devices/<device>/` area. Shared policy and procedures live under `runbooks/`; HIA owns automation implementation; HIC owns reviewed application configuration. Migration records and unverified source copies live under `history/`. Keep one active owner for each procedure and link to that owner instead of copying it.
 
-When a current fact changes, update its owner, affected runbook procedure, task-router destination if needed, revalidation triggers, structural tests, and the protected change log in the same authorized task.
-
-Place future material using [Content Placement and Document Layout](rotom/runbooks/00-Rotom-Change-Log.md#content-placement-and-document-layout). Preserve essential offline recovery inputs in the guide while linking to their canonical owners.
+When a current fact changes, update its owning HIS document and any affected router or index. Preserve dated evidence and label unresolved source material; do not promote it to current guidance without the applicable review and evidence.

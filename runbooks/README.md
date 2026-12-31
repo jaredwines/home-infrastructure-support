@@ -6,9 +6,9 @@ This directory holds cross-device support procedures accepted for routine HIS us
 | --- | --- |
 | Network, domains and access paths | [Networking](networking.md) |
 | Routine backup checks and retention | [Backup and restore](backup-and-restore.md); RS for recovery or rollback |
-| Full PVE and Rotom loss | HIS [disaster recovery procedure](disaster-recovery.md); RS material is unverified historical source context only |
+| Future PVE and Rotom recovery automation | [PVE Recovery Source Archive](../history/pve-recovery-source/README.md) is unverified historical design input for HIA; it is not a current recovery procedure |
 | Maintenance, monitoring and automation | [Maintenance](maintenance.md) |
 | Accounts, permissions and SSH | [Users and permissions](users-and-permissions.md) |
 | Device-specific procedures | [Device documentation](../devices/README.md) |
 
-For routine support of Rotom, Gateway, NAS, PVE, and Steam Deck, use the HIS procedures indexed here and the device-specific runbooks. RS is retained only as unverified historical recovery and rollback material. This index does not authorize any operation.
+For routine support of Rotom, Gateway, NAS, PVE, and Steam Deck, use the HIS procedures indexed here and the device-specific runbooks. RS is deprecated; its PVE recovery material is historical design input for future HIA Ansible work, not current recovery or rollback guidance. This index does not authorize any operation.
