@@ -1,14 +1,14 @@
 # Shared Runbooks
 
-This directory holds cross-device support procedures accepted for routine HIS use on 2026-12-30. Source revisions and refresh history are preserved in each source notice and the migration record. RS remains the recovery and rollback reference.
+This directory holds cross-device support procedures accepted for routine HIS use on 2026-12-30. Source revisions and refresh history are preserved in each source notice and the migration record. RS is deprecated and retained only as unverified historical recovery and rollback source material.
 
 | Task | HIS procedure |
 | --- | --- |
 | Network, domains and access paths | [Networking](networking.md) |
 | Routine backup checks and retention | [Backup and restore](backup-and-restore.md); RS for recovery or rollback |
-| Full PVE and Rotom loss | RS [recovery guide](disaster-recovery.md) and recovery sources |
+| Full PVE and Rotom loss | HIS [disaster recovery procedure](disaster-recovery.md); RS material is unverified historical source context only |
 | Maintenance, monitoring and automation | [Maintenance](maintenance.md) |
 | Accounts, permissions and SSH | [Users and permissions](users-and-permissions.md) |
 | Device-specific procedures | [Device documentation](../devices/README.md) |
 
-For routine support of Rotom, Gateway, NAS and PVE, use the HIS procedures indexed here. For recovery and rollback, use the retained current RS procedure. Steam Deck remains governed by SS. This index does not authorize any operation.
+For routine support of Rotom, Gateway, NAS, PVE, and Steam Deck, use the HIS procedures indexed here and the device-specific runbooks. RS is retained only as unverified historical recovery and rollback material. This index does not authorize any operation.
