@@ -63,16 +63,30 @@ Complete the [Phase 17 service checks](../../../runbooks/disaster-recovery.md#ph
 
 ### HIA replacement boundary — candidate only
 
-The proposed replacement stores recovery implementation in HIA `recovery/pve-recovery/` and operator material in HIS. The current HIA candidate is explicitly unreleased: its online launcher exits before network access, its source verifier rejects the candidate marker, and its USB builder refuses to create a bundle. Do not use candidate files for recovery or media preparation. RS remains the active recovery and rollback source.
+The proposed replacement stores recovery implementation in HIA `recovery/pve-recovery/` and operator material in HIS. The current HIA candidate remains explicitly unreleased: its online launcher exits before recovery-source access, and its source verifier and normal USB-builder mode reject the candidate marker. RS remains the active recovery and rollback source.
 
-When a separately reviewed HIA release is ready, the HIS `ONLINE-COMMAND.txt` must be generated from that exact HIA commit and the independently checked launcher SHA-256 with HIA's `render-online-command.py`; do not hand-edit or reuse the RS-pinned command. The current file is still the RS command, and HIA's candidate USB builder rejects it until it exactly matches the verified HIA launcher. The USB builder also requires clean HIA and HIS `main` checkouts matching their published GitHub refs and records both source commits and archive hashes. Its intended invocation is:
+When preparing either a rehearsal candidate or a future release, HIS `ONLINE-COMMAND.txt` must be generated from that exact HIA commit and the independently checked launcher SHA-256 with HIA's `render-online-command.py`; do not hand-edit or reuse the RS-pinned command. The candidate command remains unusable while HIA is unreleased. The normal production builder requires clean HIA and HIS `main` checkouts matching their published GitHub refs, a released HIA marker, and records both source commits and archive hashes. Its future invocation is:
 
 ```bash
 python3 /path/to/home-infrastructure-automation/recovery/pve-recovery/build-usb-bundle.py \
     /media/EXACT-USB-MOUNT /path/to/home-infrastructure-support
 ```
 
-The current candidate intentionally rejects that operation until the HIA release marker is changed as part of a separately reviewed release. Do not flip the marker to perform a production build before the recovery-media and fresh-hardware gates pass. The USB will contain unencrypted SSH and recovery credentials; follow the exact media handling and verification requirements in this guide.
+The current candidate intentionally rejects that production operation until the HIA release marker is changed as part of a separately reviewed release. Do not flip the marker to perform a production build before the recovery-media and fresh-hardware gates pass. The USB will contain unencrypted SSH and recovery credentials; follow the exact media handling and verification requirements in this guide.
+
+#### Pre-release rehearsal bundle — candidate only
+
+HIA adds a separate `--rehearsal-only` mode to break the release/rehearsal cycle without changing the release marker. It accepts only an explicitly named, matching HIA/HIS `codex/*-hia` and `codex/*-his` branch pair when each checkout is clean, tracks the matching `origin` branch, and exactly matches its published GitHub branch. It creates a distinct `pve-recovery-rehearsal/` directory, records both branch names, commits, and archive checksums, writes a candidate-only warning before any private recovery files, and requires the operator to type `REHEARSE`. The normal production path remains unchanged. The candidate online command is still fail-closed; do not run it.
+
+The proposed command is:
+
+```bash
+python3 /path/to/home-infrastructure-automation/recovery/pve-recovery/build-usb-bundle.py --rehearsal-only \
+    /media/EXACT-USB-MOUNT /path/to/home-infrastructure-support-candidate \
+    codex/retire-rs-recovery-hia codex/retire-rs-recovery-his
+```
+
+This path does not authorize media preparation or a recovery run by itself. The exact replacement target, production-network isolation, backup-source access and write protection, service and schedule activation, and media cleanup boundaries still need a reviewed rehearsal procedure and separate operator authorization. Until that procedure and candidate PR review are complete, do not create real rehearsal media or boot candidate recovery code. Keep using the current RS procedure for recovery and rollback.
 
 Both recovery methods run the same bootstrap and share the same checkpoints.
 
