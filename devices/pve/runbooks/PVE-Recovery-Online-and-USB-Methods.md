@@ -2,7 +2,7 @@
 
 # PVE Recovery: Online and USB Methods
 
-> **Staged migration copy:** Source `guide/PVE-Recovery-Online-and-USB-Methods.md` at RS commit `2b8d4d4`. Current RS instructions remain authoritative until the migration is accepted. This copy does not establish a newer live-state check.
+> **Historical staged copy:** Source `guide/PVE-Recovery-Online-and-USB-Methods.md` at RS commit `2b8d4d4`. RS is deprecated; this PVE recovery content is unverified and not current operating guidance. It may inform future HIA Ansible recovery work.
 
 <a id="pve-recovery-usb-and-online-methods"></a>
 
