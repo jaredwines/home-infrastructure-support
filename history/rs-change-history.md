@@ -3656,4 +3656,3 @@ Primary evidence is the original project files and the supplied command output a
 The permission documents also reference the upstream [nfs-utils mountd manual](https://github.com/linux-nfs/nfs-utils/blob/master/utils/mountd/mountd.man) for the distinction between supplementary and primary groups under `--manage-gids`.
 
 No fresh all-account NAS access matrix, Jellyfin/Prowlarr process identity check, post-removal Jared group listing, shared-drive mount check, restore rehearsal, or new backup run was performed for this update. GIDs 5001–5003 and their mounts remain proposals throughout the package.
-
