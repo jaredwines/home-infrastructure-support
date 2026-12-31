@@ -103,8 +103,8 @@ legacy_paths = {
  'architecture/Rotom-Architecture-System.md': 'architecture/Rotom-Architecture-System.md',
  'guide/README.md': 'devices/rotom/guide/README.md',
  'guide/Editing-Docker-Compose.md': 'devices/rotom/guide/Editing-Docker-Compose.md',
- 'guide/PVE-Recovery-Online-and-USB-Methods.md': 'devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md',
- 'guide/PVE-and-Rotom-Total-Loss-Recovery.md': 'runbooks/disaster-recovery.md',
+ 'guide/PVE-Recovery-Online-and-USB-Methods.md': 'history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods.md',
+ 'guide/PVE-and-Rotom-Total-Loss-Recovery.md': 'history/pve-recovery-source/PVE-and-Rotom-Total-Loss-Recovery.md',
  'runbook/README.md': 'devices/rotom/runbooks/README.md',
  'runbook/00-Rotom-Change-Log.md': 'devices/rotom/runbooks/00-Rotom-Change-Log.md',
  'runbook/01-Rotom-Server-Inventory.md': 'devices/README.md',
@@ -133,11 +133,11 @@ archived_paths = {
 if len(archived_paths) != 3:
     raise ValueError('Expected the three additional RS pages published during migration')
 staged_resources = {
- 'internals/tooling/pve-recovery/ONLINE-COMMAND.txt': 'devices/pve/runbooks/ONLINE-COMMAND.txt',
- 'internals/tooling/pve-recovery/START-HERE.txt': 'devices/pve/runbooks/START-HERE.txt',
+ 'internals/tooling/pve-recovery/ONLINE-COMMAND.txt': 'history/pve-recovery-source/ONLINE-COMMAND.txt',
+ 'internals/tooling/pve-recovery/START-HERE.txt': 'history/pve-recovery-source/START-HERE.txt',
 }
 if len(staged_resources) != 2:
-    raise ValueError('Expected the two additional staged PVE recovery resources')
+    raise ValueError('Expected the two archived PVE recovery text resources')
 all_legacy_paths = dict(legacy_paths)
 all_legacy_paths.update(archived_paths)
 all_legacy_paths.update(staged_resources)
@@ -182,9 +182,9 @@ for old, new in all_legacy_paths.items():
 legacy_aliases = {
  'architecture/rotom-architecture-system': 'architecture/Rotom-Architecture-System.md',
  'guides': 'devices/rotom/guide/README.md',
- 'guide/PVE-Bootstrap': 'devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md',
- 'guide/pve-bootstrap': 'devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md',
- 'guides/pve-and-rotom-total-loss-recovery': 'runbooks/disaster-recovery.md',
+ 'guide/PVE-Bootstrap': 'history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods.md',
+ 'guide/pve-bootstrap': 'history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods.md',
+ 'guides/pve-and-rotom-total-loss-recovery': 'history/pve-recovery-source/PVE-and-Rotom-Total-Loss-Recovery.md',
 }
 for old, new in legacy_aliases.items():
     if new not in manifest:

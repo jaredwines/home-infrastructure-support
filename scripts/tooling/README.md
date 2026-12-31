@@ -1,6 +1,6 @@
-# Rotom Repository Tooling Overview
+#Historical RS Tooling Overview
 
-> **RS source provenance:** This tooling overview was copied from RS at commit `2b8d4d4`. RS-specific tooling remains for RS repository maintenance and retained recovery/rollback; routine server operations follow HIS.
+> **Historical source reference — not active HIS tooling.** This overview was copied from RS at commit `2b8d4d4`. RS is deprecated. Its tooling instructions do not govern HIS maintenance or current recovery; PVE recovery content is unverified design input for future HIA Ansible work.
 
 This directory contains RS tooling: the guarded repository helper, compatibility entry points, and offline validation scripts. These files support repository maintenance and do not become operational runbooks.
 
@@ -14,4 +14,4 @@ This directory contains RS tooling: the guarded repository helper, compatibility
 
 The [Required RS Validation](../../devices/rotom/runbooks/00-Rotom-Change-Log.md#required-rs-validation) checklist determines which checks are required for a change. These checks do not prove factual accuracy or preservation of operational meaning; compare affected guidance and walk through its tasks as the contract requires.
 
-Use `rs` for routine Git operations and do not bypass a safety failure. Tooling changes must follow the root [`AGENTS.md`](https://github.com/jaredwines/rotom-support/blob/2b8d4d454794e8cf024d74c4cab092cefb4177cd/AGENTS.md), remain compatible with the [canonical maintenance contract](../../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules), and be covered by the relevant CLI or content validation. Installed copies are live-state changes and require separate authorization from repository edits.
+These instructions describe former RS tooling maintenance only. For HIS changes, follow the current [`project-system.md`](../../project-system.md) and [`governance.md`](../../governance.md). Do not use this historical RS contract for HIS work. No RS helper or installation is required to maintain this repository.

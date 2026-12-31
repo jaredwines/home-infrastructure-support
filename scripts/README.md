@@ -1,8 +1,8 @@
-# RS Tooling References and HIS Publisher
+# HIS Publisher and Historical Tooling References
 
-> This overview was transferred from RS `internals/README.md` at commit `2b8d4d4` and describes historical RS repository tooling. It does not make RS tooling part of HIS. HIS owns routine procedures; RS remains retained for recovery and rollback.
+> This overview was transferred from RS `internals/README.md` at commit `2b8d4d4`. Its RS tooling descriptions are historical documentation, not current HIS tools or recovery procedures. RS is deprecated; the PVE recovery material is preserved separately as unverified future HIA design input.
 
-This directory contains RS internals documentation retained as references in HIS. The publisher implementation is now active and documented in [`publisher/`](publisher/README.md). The other linked tooling sections are documentation references; their supporting RS implementations have not been transferred by this publisher cutover.
+This directory contains the active HIS publisher and selected historical tooling references. The publisher implementation is documented in [`publisher/`](publisher/README.md). The other links document former RS tooling; their code is not part of the current HIS automation workflow.
 
 ## Contents
 
@@ -10,8 +10,8 @@ This directory contains RS internals documentation retained as references in HIS
 - [`tooling/`](tooling/README.md) documents RS's guarded repository helper and validation scripts; the implementation remains in RS.
 - [`publisher/`](publisher/README.md) documents the active HIS support-site publisher and its checks.
 
-For repository commands and checks, start with [tooling](tooling/README.md). For the support-site implementation, start with [publisher](publisher/README.md).
+For HIS repository maintenance, follow [project-system.md](../project-system.md) and [governance.md](../governance.md). Use [publisher](publisher/README.md) for the current site implementation; tooling pages are historical references.
 
 ## Validation and maintenance
 
-Follow HIS's current repository instructions for edits to these staged documents. For routine Rotom operations, use HIS procedures. Use RS references only for recovery and rollback. Do not assume an RS helper or script is present in HIS because its documentation appears here.
+Follow HIS's current repository instructions for edits to these staged documents. For routine Rotom operations, use HIS procedures. Do not use RS-derived material as current recovery or rollback guidance. Do not assume an RS helper or script is present in HIS because its documentation appears here.

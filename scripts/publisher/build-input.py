@@ -127,11 +127,10 @@ for name in paths:
         view = docs / page
         view.parent.mkdir(parents=True, exist_ok=True)
         text = data.decode('utf-8')
-        if name in ('devices/pve/runbooks/ONLINE-COMMAND.txt',
-                    'devices/pve/runbooks/START-HERE.txt'):
-            text = ('STAGED RS COPY at commit eb5f3748b00a4027345d54387a4775265d270c6d. '
-                    'RS remains the current operating reference until the HIS replacement is reviewed and accepted. '
-                    'The source records that a full recovery run on fresh replacement hardware remains unverified.\n\n' + text)
+        if name in ('history/pve-recovery-source/ONLINE-COMMAND.txt',
+                    'history/pve-recovery-source/START-HERE.txt'):
+            text = ('UNVERIFIED HISTORICAL PVE RECOVERY SOURCE. This text is preserved for future HIA Ansible recovery design; '
+                    'it is not a current recovery or rollback procedure. Do not execute it as current guidance.\n\n' + text)
         longest = max((len(m.group(1)) for line in text.splitlines() if (m := re.match(r'^ {0,3}(`+)', line))), default=0)
         fence = '`' * max(3, longest + 1)
         view.write_text(fence + 'text\n' + text + ('\n' if not text.endswith('\n') else '') + fence + '\n', encoding='utf-8')

@@ -1,17 +1,17 @@
 # 06 - Rotom Operations, Monitoring, and Automation
 
-> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/06-Maintenance-and-Automation.md` at RS commit `77309e108443357fd63e2ef4fd5a33eac18b0899` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/06-Maintenance-and-Automation.md` at RS commit `77309e108443357fd63e2ef4fd5a33eac18b0899` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS is deprecated; PVE recovery material is unverified historical input for future HIA Ansible work, not current recovery or rollback guidance. This copy does not establish a newer live-state check.
 <a id="06---maintenance-and-automation"></a>
 <a id="8-outstanding--needs-verification"></a>
 
-**Documentation set:** Rotom Support
+**Documentation set:** Home Infrastructure Support
 **Document role:** Canonical source for scheduled/routine maintenance, automation, monitoring behavior, and operational administration workflow
 **Hosts:** PVE hypervisor `pve` and Debian VM `rotom`\
 **Baseline verified:** Current state reconciled through 2026-10-17; Fran's PVE SSH access verified 2026-10-24; see outstanding items for remaining verification
 **Documentation updated:** 2026-12-30 — Link the Semaphore Homepage card to its public route
 **Related canonical sources:** `01-Rotom-Server-Inventory.md`, `02-Docker-Services.md`, `04-NAS-and-Storage.md`, `05-Backup-and-Restore.md`, `07-Users-and-Permissions.md`
 **Index:** [01-Rotom-Server-Inventory.md](../devices/README.md)\
-**Maintenance rules:** [00 — RS maintenance contract](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules)
+**Maintenance rules:** [HIS project system](../project-system.md) and [governance](../governance.md)
 
 **Protected dated history:** [09 — RS change history](../history/rs-change-history.md#change-history)
 
@@ -19,18 +19,18 @@
 
 - This file owns timer/job scheduling and activation, routine maintenance, monitoring and Homepage presentation, and repository-publication operations. Backup scope, retention, assurance, and preservation remain in [document 05](backup-and-restore.md); storage guards in [04](../devices/nas/runbooks/storage-and-mounts.md); deployment in [02](../devices/rotom/runbooks/02-Docker-Services.md); network access in [03](networking.md); and identities in [07](users-and-permissions.md).
 - Use the task router and procedures below, then the numbered current-state references. The [Homepage Card Standard](#homepage-card-standard) covers every card type; [publication recovery](#verify-or-recover-repository-publication) covers the support site.
-- Follow [document 00](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules) for RS maintenance and required validation. This document describes the installed helper and publication service without creating a second maintenance contract.
+- Historical RS documentation maintenance is described by [document 00](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules). It does not govern HIS updates. Follow HIS `project-system.md` and `governance.md` for HIS source changes.
 - Treat retired automation and preserved historical evidence as context, not as active scheduling or execution instructions. Review **Outstanding / Needs Verification** before relying on an unverified behavior.
 - AI assistants must leave all Restic and VM backups and their settings alone. Preserve the [Backup Preservation Rule](backup-and-restore.md#backup-preservation-rule), existing schedules, and the action-point safeguards below.
 
-**Replacement PVE exception:** The operator-run [PVE Recovery bootstrap](../devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md#run-the-recovery-bootstrap-at-the-replacement-pve-console) may start reviewed PVE status services and the supported CPU governor after Rotom starts. The backup and maintenance schedules require the authorized operator to verify Rotom services and separately enter `ENABLE-SCHEDULES`. Persistent Restic and weekly maintenance timers can run immediately. This does not permit AI to change live production backup jobs; see [document 05](backup-and-restore.md#backup-preservation-rule).
+**Historical PVE recovery source:** The former RS-derived bootstrap notes included service and schedule setup for replacement PVE. The source is archived and unverified; it is not an active maintenance procedure or current authority. HIA owns future Ansible recovery implementation. Production backup jobs remain subject to the [Backup Preservation Rule](backup-and-restore.md#backup-preservation-rule).
 
 ## Start by Task or Symptom
 
 - Failed timer, missed run, failed oneshot service, or automation drift: use [Investigate a Failed Timer or Automation](#investigate-a-failed-timer-or-automation).
 - Review, arrange, or update any Homepage card: use the [Homepage Card Standard](#homepage-card-standard).
 - Stale support site or failed repository synchronization: use [Verify or Recover Repository Publication](#verify-or-recover-repository-publication).
-- Change RS documentation or choose its required checks: use [document 00](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules).
+- Review the former RS documentation workflow: see the [archived RS maintenance source](../history/rs-archive/README.md); do not use it for HIS maintenance.
 - Rotom Restic execution or repository behavior: use [document 05](backup-and-restore.md#start-by-task-or-symptom).
 - NAS recovery-helper behavior: establish storage state in [document 04](../devices/nas/runbooks/storage-and-mounts.md#diagnose-and-recover-a-configured-nas-mount), then use this document for service/timer scheduling.
 - Container lifecycle or health: use [document 02](../devices/rotom/runbooks/02-Docker-Services.md#start-by-task-or-symptom).
@@ -209,15 +209,15 @@ On both hosts, `/etc/pam.d/sshd` uses `pam_mail.so standard noenv nopen` (verifi
 
 ## Documentation and Synchronization Workflow
 
-### RS helper and checkouts
+### Historical RS helper and checkout record
 
-Resolve the active checkout with `rs path`. On Rotom, `/usr/local/bin/rs` is the canonical implementation and `/usr/local/bin/rr` delegates to it for compatibility. The Mac `rs` helper and `rr` wrapper were independently installed and verified, as recorded in [09 — RS change history](../history/rs-change-history.md#change-history). Other compatibility dependencies require separate verification. A 2026-10-16 history entry identifies a Mac `rr` recovery copy at `/usr/local/bin/rr.pre-rs-20261016`; its current availability has not been rechecked. Repository `AGENTS.md` and [document 00](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules) govern RS changes.
+Historical evidence about the former RS helper and checkout is preserved below. It does not govern HIS repository maintenance. For HIS changes, follow [project-system.md](../project-system.md) and [governance.md](../governance.md).
 
 **Verified 2026-12-13:** The installed Rotom `rs` helper matches the tracked `internals/tooling/repository/rs` implementation and checks the complete `00`–`09` Core Numbered Reference Set. Jared's Mac Terminal output shows its checkout fast-forwarded cleanly to `d553193`, the tracked helper installed at `/usr/local/bin/rs`, no reported `cmp` difference, and the installed helper's `rs check` passing with all `00`–`09` files tracked and `main` matching `origin/main`.
 
 Supported helper commands are `path`, `status`, `check`, `lint`, `pull`, `diff`, `log`, `commit`, `push`, and `help`. Do not bypass a helper safety failure with reset, clean, merge, rebase, force-push, or ad-hoc publication.
 
-The active Rotom RS checkout is `/home/ai/projects/rotom-support`; `/home/ai/.config/rs/repository` points to it. On Rotom, its origin is `https://github.com/jaredwines/rotom-support.git` and the local Git credential helper uses the AI Rotom GitHub App. `rs` accepts only this exact HTTPS URL or the existing exact SSH URL for the same repository, preserving Jared's independent Mac checkout. The former Rotom RS deploy key remains an independent recovery credential; do not switch to it automatically. The source-membership and authority model is owned by [document 01](../devices/README.md#7-rotom-support-model).
+The following dated records describe the former RS checkout, its helper, and its historical Git authentication. RS is deprecated and these details are retained as evidence only; they are not instructions for HIS source changes. The source-membership and authority model is now described by [the HIS device router](../devices/README.md#7-rotom-support-model).
 
 For App authentication failures, stop and inspect the exact checkout, helper configuration, App installation and key access without displaying credentials; do not bypass `rs` checks or silently fall back. If restoration of the former SSH path is separately authorized, verify its existing identity and host trust, restore the exact SSH origin and recheck with `rs check`. Preserve intervening work. Revalidate after changes to the App, key, helper, remote or installed `rs`.
 
@@ -227,7 +227,7 @@ For App authentication failures, stop and inspect the exact checkout, helper con
 
 ### Published site and source selection
 
-The public Rotom Support site currently publishes from the separate root-owned deployment clone `/srv/rotom/appdata/platform/mkdocs-rr/repository` using `https://github.com/jaredwines/home-infrastructure-support.git`, branch `main`. HIS `main` is the site-content source; RS `main` remains the operating reference for Rotom, Gateway, NAS, and PVE until the migrated documentation is separately reviewed and accepted as operational authority. Active publisher code is tracked under HIS [`scripts/publisher/`](../scripts/publisher/README.md). The RS [`internals/publisher/`](https://github.com/jaredwines/rotom-support/tree/a5a286bc5b7bb00ee237472a87b711b194587a6a/internals/publisher/) is the pre-cutover implementation snapshot and is not the source for the active scheduled publisher.
+The public Rotom Support site currently publishes from the separate root-owned deployment clone `/srv/rotom/appdata/platform/mkdocs-rr/repository` using `https://github.com/jaredwines/home-infrastructure-support.git`, branch `main`. HIS `main` is the site-content source and HIS owns routine procedures for all five supported devices. RS is deprecated; the PVE recovery source is preserved in HIS history as unverified design input for future HIA Ansible work. Active publisher code is tracked under HIS [`scripts/publisher/`](../scripts/publisher/README.md). The RS [`internals/publisher/`](https://github.com/jaredwines/rotom-support/tree/a5a286bc5b7bb00ee237472a87b711b194587a6a/internals/publisher/) is the pre-cutover implementation snapshot and is not the source for the active scheduled publisher.
 
 **Verified 2026-12-14:** The installed `/usr/local/lib/rotom-support/build-input.py` matches its tracked source after removal of unused mappings for retired `internals/website/` files. The installed publisher passed `--validate-only` against RS revision `5cb3e66` without replacing the live site.
 
@@ -235,13 +235,13 @@ The public Rotom Support site currently publishes from the separate root-owned d
 
 **Verified later 2026-12-27:** Under Jared's explicit instruction, the two legacy publisher directories were removed after verifying they were separate from the live site. No `site.before-mirror.*` directories remained; the live site stayed at RS revision `60706da654453bb7960f2a1f5e3a577956558b42` and returned HTTP 200, with the synchronization timer active and service inactive.
 
-**Verified 2026-12-30 — HIS site-source cutover:** HIS `main` at `95fbbe101addb8d39cf9064da3090a046582d6b3` now supplies the public site. The root-owned deployment clone is clean on `main` with the expected HIS origin. The installed sync script, builder, and systemd unit files match the HIS sources. The host `--validate-only` build passed before publication; the full publish completed and the site marker matches the HIS revision. Local `127.0.0.1:8082` and public `https://support.rotom.casa/` returned HTTP 200. The new HIS Docker and PVE recovery pages, preserved RS runbook and PVE Bootstrap page aliases, archived agent-page alias, `/AGENTS/`, and `/raw/AGENTS.md` returned HTTP 200 with expected content. The old and new RS Docker runbook raw paths are byte-identical (SHA-256 `c74c1aa9d998172d97d86451b6726d327bbba8e69e8c78b55fe85012eaf4d065`); the old and new PVE `ONLINE-COMMAND.txt` raw paths are byte-identical (SHA-256 `8f231b653d8eb9c3753e7fe66ed0ebcce6d1e22e3b0bae4f49fa27529861e0bb`). The timer is enabled and active; a systemd one-shot check completed successfully. The prior RS deployment clone is retained at `/srv/rotom/appdata/platform/mkdocs-rr/repository.rs-before-his-20261230`. A root-only rollback directory at `/root/rollback/his-publisher-cutover-20261230` retains byte-verified copies of the previous site, publisher, builder, and units. The publisher's isolated tests checked its rollback ordering; no failure was injected into the live service and no live rollback was needed. No Caddy route or Compose definition changed. The site-source change does not transfer operational authority from RS.
+**Verified 2026-12-30 — HIS site-source cutover:** HIS `main` at `95fbbe101addb8d39cf9064da3090a046582d6b3` now supplies the public site. The root-owned deployment clone is clean on `main` with the expected HIS origin. The installed sync script, builder, and systemd unit files match the HIS sources. The host `--validate-only` build passed before publication; the full publish completed and the site marker matches the HIS revision. Local `127.0.0.1:8082` and public `https://support.rotom.casa/` returned HTTP 200. The new HIS Docker and PVE recovery pages, preserved RS runbook and PVE Bootstrap page aliases, archived agent-page alias, `/AGENTS/`, and `/raw/AGENTS.md` returned HTTP 200 with expected content. The old and new RS Docker runbook raw paths are byte-identical (SHA-256 `c74c1aa9d998172d97d86451b6726d327bbba8e69e8c78b55fe85012eaf4d065`); the old and new PVE `ONLINE-COMMAND.txt` raw paths are byte-identical (SHA-256 `8f231b653d8eb9c3753e7fe66ed0ebcce6d1e22e3b0bae4f49fa27529861e0bb`). The timer is enabled and active; a systemd one-shot check completed successfully. The prior RS deployment clone is retained at `/srv/rotom/appdata/platform/mkdocs-rr/repository.rs-before-his-20261230`. A root-only rollback directory at `/root/rollback/his-publisher-cutover-20261230` retains byte-verified copies of the previous site, publisher, builder, and units. The publisher's isolated tests checked its rollback ordering; no failure was injected into the live service and no live rollback was needed. No Caddy route or Compose definition changed. The site-source cutover itself did not transfer operational authority; the owner separately accepted HIS procedure authority on 2026-12-30.
 
 `/usr/local/sbin/rotom-support-sync` verifies a clean deployment checkout and fast-forward-only upstream, builds with the pinned MkDocs image in isolated staging directories, and replaces the site only after validation. It excludes paths with any component beginning with `.git`, source-code and systemd unit extensions, files whose Git index mode is executable, and files with a script shebang from navigation and raw downloads. It validates every remaining tracked file against its raw copy and navigation entry. Using the Git-tracked executable mode prevents POSIX ACL masks on the deployment clone from reclassifying ordinary documents. Symlinks and unsupported filenames stop publication rather than being followed.
 
 ### Rendering and navigation
 
-Markdown and Mermaid diagrams are rendered, with an expand control for each diagram; other text is displayed as source. Published original bytes are available under `/raw/`. The HIS README supplies the home page. Markdown navigation labels use each file's level-one title, falling back to its filename if no title is present; repository filenames and raw copies remain unchanged. Tabs organize files into Home, Governance, Architecture, Devices, Runbooks, History, Skills, Scripts, and Repository. Nested folder labels capitalize their first letter without changing paths, and the contents panel follows document headings. The HIS publisher preserves previous RS page and raw paths for moved content and the two PVE Bootstrap aliases. Publication preserves each area's defined authority and does not change RS membership.
+Markdown and Mermaid diagrams are rendered, with an expand control for each diagram; other text is displayed as source. Published original bytes are available under `/raw/`. The HIS README supplies the home page. Markdown navigation labels use each file's level-one title, falling back to its filename if no title is present; repository filenames and raw copies remain unchanged. Tabs organize files into Home, Governance, Architecture, Devices, Runbooks, History, Skills, Scripts, and Repository. Nested folder labels capitalize their first letter without changing paths, and the contents panel follows document headings. The HIS publisher preserves previous RS page and raw paths for moved content and the two PVE Bootstrap aliases. Publication preserves each area's defined authority and does not change device or recovery state.
 
 ### Synchronization and transaction rollback
 
@@ -251,13 +251,13 @@ Site recovery candidates named `site.before-mirror.*` were present on the guest 
 
 **Verified 2026-12-27:** A 289-path Rotom backup-candidate set staged under `/tmp` included 218 then-present `site.before-mirror.*` directories. Jared later cleared `/tmp`, removing those staged copies; four additional rollback copies staged there afterward were also cleared. The original publisher directories had been removed during staging after copy verification. Before this updater change, read-only inspection found two legacy copies, `site.before-mirror.gWhBiV` (commit `0355056a9d5177c2969e69fbb47747870882a2c3`) and `site.before-mirror.x62E0W` (commit `b60cc2299cbafc64b74c1fbe9cc77cd9518ddd7f`); the live site was at `48392d1be1601d83017dd825c9d2fa5b11f8b32c`. This change leaves copies created by earlier versions untouched; existing copies remain subject to separate human-reviewed cleanup. Publishing revision `377c0feac4cebadae0063a5b676cdfbccdb3de2e` kept the count at two, logged successful removal of its new temporary copy, and left HTTP 200. Jared later explicitly authorized removal of the two legacy copies; after verifying each exact directory was separate from the live site, both were removed. No `site.before-mirror.*` directories remained, the live site at `60706da654453bb7960f2a1f5e3a577956558b42` returned HTTP 200, and the timer remained active. No attempt was made to recover removed older publisher copies from Restic; their recoverability remains unverified. Follow the recovery procedure above for any failed publication.
 
-Use the checkout resolved by `rs path` as the working source for Rotom Support. Push through `rs`; the public portal follows the GitHub `main` revision automatically.
+Those lines describe the former RS maintenance workflow. For HIS, use the current project system and authorized GitHub branch/PR workflow. The public portal follows HIS `main` after a change is merged and the scheduled publisher syncs.
 
 <a id="7-rs-validation"></a>
 
-## RS Validation
+## Historical RS Validation
 
-The tracked `internals/tooling/repository/rs` owns offline lint. The legacy test filename `test-rr-runbooks` remains in use; `test-rr-cli` delegates to `test-rs-cli`. Follow the sole required-validation checklist in the [RS maintenance contract](../devices/rotom/runbooks/00-Rotom-Change-Log.md#required-rs-validation); the [tooling overview](../scripts/tooling/README.md) explains the available checks.
+This section records the validation workflow for the deprecated RS repository. It is not the HIS maintenance workflow. Follow HIS's current repository instructions for any HIS change.
 
 `rs check` performs a network comparison and requires explicit authorization when the task withholds it.
 

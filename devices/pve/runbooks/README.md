@@ -1,9 +1,10 @@
-# PVE Recovery Materials
+# PVE Recovery Source Pointers
 
-The PVE recovery guide, `ONLINE-COMMAND.txt`, and `START-HERE.txt` are staged copies from Rotom Support (RS) at commit `eb5f3748b00a4027345d54387a4775265d270c6d`. RS remains the current operating reference until the HIS replacement is reviewed and accepted. These files do not activate or replace the fail-closed HIA recovery entry point.
+The former PVE recovery guide and operator text files have been moved to [history/pve-recovery-source](../../../history/pve-recovery-source/README.md). They are preserved as unverified historical input for future HIA Ansible recovery and are not current recovery or rollback instructions.
 
-Keep the command and checklist available independently before a recovery event. Their source text says a full run on fresh replacement hardware remains unverified; follow the current RS procedure and its stop conditions.
+- [Historical PVE Recovery: Online and USB Methods](../../../history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods.md)
+- [Historical online recovery command](../../../history/pve-recovery-source/ONLINE-COMMAND.txt)
+- [Historical start-here checklist](../../../history/pve-recovery-source/START-HERE.txt)
+- [Historical total-loss guide](../../../history/pve-recovery-source/PVE-and-Rotom-Total-Loss-Recovery.md)
 
-- [PVE Recovery: Online and USB Methods](PVE-Recovery-Online-and-USB-Methods.md)
-- [Online Recovery Command](ONLINE-COMMAND.txt)
-- [Start Here Checklist](START-HERE.txt)
+HIA recovery playbooks are not implemented. No recovery verification or fresh-hardware rehearsal was performed for this documentation change.

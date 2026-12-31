@@ -14,9 +14,9 @@ assert "'runbook/09-RS-Change-History.md': 'history/rs-change-history.md'" in sy
 assert 'archived_paths = {' in sync
 assert "'internals/agents/README.md': 'history/rs-published-pages/internals/agents/README.md'" in sync
 assert 'staged_resources = {' in sync
-assert "'internals/tooling/pve-recovery/ONLINE-COMMAND.txt': 'devices/pve/runbooks/ONLINE-COMMAND.txt'" in sync
-assert "'guide/PVE-Bootstrap': 'devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md'" in sync
-assert "'guide/pve-bootstrap': 'devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md'" in sync
+assert "'internals/tooling/pve-recovery/ONLINE-COMMAND.txt': 'history/pve-recovery-source/ONLINE-COMMAND.txt'" in sync
+assert "'guide/PVE-Bootstrap': 'history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods.md'" in sync
+assert "'guide/pve-bootstrap': 'history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods.md'" in sync
 failure_start = sync.index('if [ "$ready" -ne 1 ]; then')
 failure_end = sync.index('\nfi\n', failure_start) + len('\nfi\n')
 failure_branch = sync[failure_start:failure_end]
@@ -39,15 +39,23 @@ with tempfile.TemporaryDirectory() as directory:
         'architecture/Rotom-Architecture-System.md': '# System\n',
         'architecture/topic.md': '# Architecture Topic\n',
         'AGENTS.md': '# HIS Instructions\n',
+        'devices/rotom/README.md': '# Rotom\n',
+        'history/rs-archive/Rotom-Support-Overview.md': '# Archived Rotom Overview\n',
         'devices/rotom/runbooks/README.md': '# Device Docs\n',
         'devices/rotom/runbooks/index.md': '# Index\n',
         'devices/rotom/runbooks/topic.md': '# Topic Title\n[Script](../../../tools/script)\n',
         'devices/rotom/guide/README.md': '# Rotom Guide\n',
         'devices/rotom/guide/Editing-Docker-Compose.md': '# Compose Guide\n',
-        'devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md': '# PVE Recovery\n',
+        'devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md': '# PVE recovery pointer\n',
+        'history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods.md': '# PVE Recovery\n',
+        'history/pve-recovery-source/PVE-and-Rotom-Total-Loss-Recovery.md': '# PVE and Rotom recovery\n',
+        'history/pve-recovery-source/README.md': '# PVE Source Archive\n',
+        'history/pve-recovery-source/tooling-README.md': '# Tooling history\n',
+        'history/pve-recovery-source/ONLINE-COMMAND.txt': 'online recovery source\n',
+        'history/pve-recovery-source/START-HERE.txt': 'start here source\n',
         'devices/pve/runbooks/README.md': '# PVE Recovery Materials\n',
-        'devices/pve/runbooks/ONLINE-COMMAND.txt': 'online recovery\n',
-        'devices/pve/runbooks/START-HERE.txt': 'start here\n',
+        'devices/pve/runbooks/ONLINE-COMMAND.txt': 'pointer to historical online recovery\n',
+        'devices/pve/runbooks/START-HERE.txt': 'pointer to historical checklist\n',
         'devices/README.md': '# Devices\n',
         'devices/rotom/runbooks/00-Rotom-Change-Log.md': '# Change Log\n',
         'devices/rotom/runbooks/02-Docker-Services.md': '# Docker\n',
@@ -59,6 +67,7 @@ with tempfile.TemporaryDirectory() as directory:
         'runbooks/users-and-permissions.md': '# Users\n',
         'history/rs-change-history.md': '# History\n',
         'history/change-log.md': '# Change History\n',
+        'history/rs-archive/README.md': '# RS Archive\n',
         'history/rs-published-pages/README.md': '# Archived Pages\n',
         'history/rs-published-pages/AGENTS.md': '# Archived Root Instructions\n',
         'history/rs-published-pages/internals/agents/README.md': '# Archived Agent Notes\n',
@@ -132,8 +141,8 @@ with tempfile.TemporaryDirectory() as directory:
     topic = (stage / 'docs' / views['devices/rotom/runbooks/topic.md']).read_text()
     assert '[Script](' not in topic and 'Script' in topic
     assert '/raw/binary.bin' in (stage / 'docs' / views['binary.bin']).read_text()
-    staged_page = (stage / 'docs' / views['devices/pve/runbooks/ONLINE-COMMAND.txt']).read_text()
-    assert 'STAGED RS COPY at commit eb5f3748' in staged_page
+    staged_page = (stage / 'docs' / views['history/pve-recovery-source/ONLINE-COMMAND.txt']).read_text()
+    assert 'UNVERIFIED HISTORICAL PVE RECOVERY SOURCE' in staged_page
     features = config['theme']['features']
     assert 'navigation.tabs' in features and 'toc.follow' in features
 
@@ -159,13 +168,13 @@ with tempfile.TemporaryDirectory() as directory:
     archived_target = site / 'raw/history/rs-published-pages/internals/agents/README.md'
     assert archived_raw.read_bytes() == archived_target.read_bytes()
     staged_raw = site / 'raw/internals/tooling/pve-recovery/ONLINE-COMMAND.txt'
-    staged_target = site / 'raw/devices/pve/runbooks/ONLINE-COMMAND.txt'
+    staged_target = site / 'raw/history/pve-recovery-source/ONLINE-COMMAND.txt'
     assert staged_raw.read_bytes() == staged_target.read_bytes()
     redirect = site / 'guide/PVE-Bootstrap/index.html'
-    assert '/devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods/' in redirect.read_text()
+    assert '/history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods/' in redirect.read_text()
     old_launcher = 'internals/tooling/pve-recovery/ONLINE-COMMAND.txt'.encode().hex()
     launcher_route = site / '__repository_files__' / old_launcher / 'index.html'
-    new_launcher = views['devices/pve/runbooks/ONLINE-COMMAND.txt']
+    new_launcher = views['history/pve-recovery-source/ONLINE-COMMAND.txt']
     new_launcher_route = '/' + pathlib.PurePosixPath(new_launcher).with_suffix('').as_posix().strip('/') + '/'
     assert 'url=' + new_launcher_route in launcher_route.read_text()
     archived_page = site / 'internals/agents/index.html'

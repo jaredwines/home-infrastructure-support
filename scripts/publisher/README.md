@@ -1,6 +1,6 @@
 # HIS Publisher Tooling
 
-This directory contains the active tooling for building the public Home Infrastructure Support documentation site from this repository. Rotom's scheduled publisher was switched from RS to HIS `main` on 2026-12-30. The cutover initially deployed HIS revision `95fbbe101addb8d39cf9064da3090a046582d6b3`; the timer follows HIS `main` for later source updates. The cutover changes the site source only. RS remains the operating reference for Rotom, Gateway, NAS and PVE procedures until those procedures are separately reviewed and accepted. See the [migration record](../../history/rs-to-his-migration.md#verified-live-his-publisher-cutover-2026-12-30) for evidence and retained rollback material.
+This directory contains the active tooling for building the public Home Infrastructure Support documentation site from this repository. Rotom's scheduled publisher was switched from RS to HIS `main` on 2026-12-30. The cutover initially deployed HIS revision `95fbbe101addb8d39cf9064da3090a046582d6b3`; the timer follows HIS `main` for later source updates. The site-source cutover itself did not transfer operational authority; the owner separately accepted HIS procedure authority on 2026-12-30. RS is deprecated, and its PVE recovery content is unverified historical design input for future HIA Ansible work. See the [migration record](../../history/rs-to-his-migration.md#verified-live-his-publisher-cutover-2026-12-30) for evidence and retained rollback material.
 
 ## Contents
 
@@ -14,7 +14,7 @@ This directory contains the active tooling for building the public Home Infrastr
 
 ## Migration compatibility
 
-The publisher maps the 25 transferred RS documents to their HIS locations, retains three additional RS pages under clearly marked history paths, and stages the two published PVE recovery text resources under `devices/pve/runbooks/`. It keeps their old published page paths and `/raw/` paths available, and preserves the existing PVE Bootstrap redirect aliases. The published `/AGENTS/` route serves the active HIS instructions, and `/raw/AGENTS.md` serves the raw file; the RS snapshot is archived under `history/rs-published-pages/`. Do not remove these mappings until inbound links and client behavior have been reviewed.
+The publisher maps the 25 transferred RS documents to their HIS destinations, retains three additional RS pages under history, and keeps old published page and `/raw/` routes available. PVE recovery pages and text files now live under `history/pve-recovery-source/`; the former HIS locations are warning pointers. The PVE Bootstrap aliases route to the unverified historical source, which is not current recovery guidance. The published `/AGENTS/` route serves the active HIS instructions, and `/raw/AGENTS.md` serves the raw file; the RS snapshot remains under `history/rs-published-pages/`. Do not remove compatibility mappings until inbound links and client behavior have been reviewed.
 
 The source tree must contain only material approved for the public HIS repository. The publisher does not inspect document contents for secrets.
 
@@ -22,4 +22,4 @@ The source tree must contain only material approved for the public HIS repositor
 
 From this repository, run `python3 scripts/publisher/test-publisher.py` and `python3 scripts/publisher/preview-site.py`. The preview uses the pinned image from `sync` and does not publish. The cutover's host `/usr/local/sbin/rotom-support-sync --validate-only` check passed before publication; the timer's one-shot run and public route checks are recorded in the migration history.
 
-For routine publisher source maintenance, follow HIS. Use RS only for publisher recovery or rollback. The site publisher cutover and this authority change do not authorize host service or infrastructure changes.
+For publisher source changes, follow HIS. RS is deprecated; its publisher-era material is historical context, not an available or verified rollback procedure. The site publisher cutover and this authority change do not authorize host service or infrastructure changes.

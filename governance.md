@@ -15,6 +15,6 @@
 - Compare migrated guidance with current evidence before changing its authority label. Preserve dated evidence and mark unresolved differences for verification.
 - Keep credentials, private keys, secrets, raw sensitive diagnostics and application data out of public repositories.
 - Repository changes do not authorize changes to Rotom, PVE, Gateway, NAS, Steam Deck, running containers, accounts, permissions or external services.
-- Retain source repositories and recovery materials until replacements are verified and the transition is accepted.
+- Retain source repositories and recovery materials through the transition decision. When the owner accepts a migration with explicit verification limits, preserve unverified source material under `history/` as provenance or future-design input and mark it as non-operational. Do not require recovery rehearsal when the accepted scope does not claim a working recovery replacement.
 
 See the [staged migration record](history/rs-to-his-migration.md) for the current transfer boundary and source inventory.

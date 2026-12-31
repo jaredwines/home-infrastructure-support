@@ -1,5 +1,9 @@
 # Proxmox VE (PVE)
 
-HIS is the accepted routine support and procedure source for PVE. The [online and USB recovery](runbooks/PVE-Recovery-Online-and-USB-Methods.md) and shared [disaster recovery](../../runbooks/disaster-recovery.md) documents remain RS recovery references; use them only for recovery and rollback. Preserve Jared-executed PVE administration and appliance-console restrictions.
+HIS owns PVE routine support and procedure routing. Use the shared HIS [backup and restore](../../runbooks/backup-and-restore.md), [maintenance](../../runbooks/maintenance.md), and [users and permissions](../../runbooks/users-and-permissions.md) runbooks for their respective tasks.
 
-PVE administration restrictions remain in effect. HIA's current PVE operation is the one-host information check; this documentation transfer adds no PVE automation or access.
+## Recovery source boundary
+
+The former RS PVE recovery guide, online command, checklist, and total-loss guide are preserved under [history/pve-recovery-source](../../history/pve-recovery-source/README.md). They are unverified historical source material for future HIA Ansible recovery, not current recovery or rollback procedures.
+
+HIA's PVE recovery playbooks are future work and remain fail-closed. This documentation update does not validate the existing recovery source or change PVE.
