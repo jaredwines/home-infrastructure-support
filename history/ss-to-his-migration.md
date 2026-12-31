@@ -6,9 +6,11 @@
 
 **Destination baseline:** HIS `main` at `ae88643f83103b85e585c71dd55df445563304b0`.
 
+**Merged destination:** HIS `main` at `bc40cc03bd308cb70b1380f16326d29240415b12` (PR #31).
+
 The owner accepted the transfer on 2026-12-31. The 61 tracked source paths below have final recorded dispositions. HIS was updated without connecting to or verifying the Steam Deck. Existing verified, partial, and pending evidence labels were preserved.
 
-## Proposed structure
+## Implemented structure
 
 ```text
 devices/steam-deck/
@@ -73,22 +75,22 @@ The following 61 paths were enumerated from the source commit above.
 | `scripts/summarize-diagnostics.py` | `scripts/steam-deck/summarize-diagnostics.py` | Integrate | Keep output limited to reviewed summary fields. |
 | `scripts/test-support-tools.sh` | `scripts/steam-deck/test-support-tools.sh` | Integrate | Include in HIS validation path. |
 | `scripts/validate-artwork.py` | `scripts/steam-deck/validate-artwork.py` | Adapted | Retain the check; it reports a clear skip because no image assets were transferred. |
-| `scripts/validate-markdown-links.py` | `scripts/steam-deck/validate-markdown-links.py` | Review and integrate | Generalize only if useful to HIS; otherwise retain as Steam Deck-specific. |
+| `scripts/validate-markdown-links.py` | `scripts/steam-deck/validate-markdown-links.py` | Adapted | Keep as a device-specific check scoped to the Steam Deck tree and its skill entry point. |
 | `scripts/validate-repository.sh` | `scripts/steam-deck/validate-repository.sh` | Integrate | Decompose/reuse checks in HIS CI; avoid a second independent repository-wide validator. |
 | `steam/README.md` | `devices/steam-deck/steam/README.md` | Integrate | Device-specific Steam content index. |
 | `steam/add-non-steam-game-and-artwork-guide.md` | `devices/steam-deck/steam/add-non-steam-game-and-artwork-guide.md` | Move | Preserve workflow and verification boundaries. |
-| `steam/artworks/README.md` | `devices/steam-deck/steam/artworks/README.md` | Conditional move | Keep provenance, redistribution status, validation date, and on-device evidence fields. |
-| `steam/artworks/battle.net/README.md` | `devices/steam-deck/steam/artworks/battle.net/README.md` | Conditional move | Preserve source/creation and rights status. |
+| `steam/artworks/README.md` | `devices/steam-deck/steam/artworks/README.md` | Moved | Keep provenance, redistribution status, validation date, and on-device evidence fields. |
+| `steam/artworks/battle.net/README.md` | `devices/steam-deck/steam/artworks/battle.net/README.md` | Moved | Preserve source/creation and rights status. |
 | `steam/artworks/battle.net/hero-background.png` | Not transferred | Withheld | Redistribution rights are not established; retained in the SS source history. |
 | `steam/artworks/battle.net/portrait-cover.png` | Not transferred | Withheld | Redistribution rights are not established; retained in the SS source history. |
 | `steam/artworks/battle.net/title-logo.png` | Not transferred | Withheld | Redistribution rights are not established; retained in the SS source history. |
 | `steam/artworks/battle.net/wide-cover.png` | Not transferred | Withheld | Redistribution rights are not established; retained in the SS source history. |
-| `steam/artworks/wow-forever/README.md` | `devices/steam-deck/steam/artworks/wow-forever/README.md` | Conditional move | Preserve source/creation and rights status. |
+| `steam/artworks/wow-forever/README.md` | `devices/steam-deck/steam/artworks/wow-forever/README.md` | Moved | Preserve source/creation and rights status. |
 | `steam/artworks/wow-forever/hero-background.png` | Not transferred | Withheld | Source and redistribution rights remain unverified; retained in the SS source history. |
 | `steam/artworks/wow-forever/portrait-cover.png` | Not transferred | Withheld | Source and redistribution rights remain unverified; retained in the SS source history. |
 | `steam/artworks/wow-forever/title-logo.png` | Not transferred | Withheld | Source and redistribution rights remain unverified; retained in the SS source history. |
 | `steam/artworks/wow-forever/wide-cover.png` | Not transferred | Withheld | Source and redistribution rights remain unverified; retained in the SS source history. |
-| `steam/artworks/wowup-curseforge/README.md` | `devices/steam-deck/steam/artworks/wowup-curseforge/README.md` | Conditional move | Preserve source/creation and rights status. |
+| `steam/artworks/wowup-curseforge/README.md` | `devices/steam-deck/steam/artworks/wowup-curseforge/README.md` | Moved | Preserve source/creation and rights status. |
 | `steam/artworks/wowup-curseforge/hero-background.png` | Not transferred | Withheld | Redistribution rights are not established; retained in the SS source history. |
 | `steam/artworks/wowup-curseforge/portrait-cover.png` | Not transferred | Withheld | Redistribution rights are not established; retained in the SS source history. |
 | `steam/artworks/wowup-curseforge/title-logo.png` | Not transferred | Withheld | Redistribution rights are not established; retained in the SS source history. |
@@ -100,7 +102,7 @@ The following 61 paths were enumerated from the source commit above.
 - HIS main accepted the transfer. The table above records the final disposition of all 61 tracked SS paths.
 - 48 source files were moved or adapted into HIS. Twelve PNG artwork files were withheld because redistribution rights are not established or remain unverified. One identical SS agent file was deduplicated into the single HIS device instruction file.
 - The transferred Steam Deck validation suite passes in the HIS checkout. Its artwork checker reports a clear skip because no PNG assets were transferred.
-- The public SS repository was checked for non-file records: it had no open issues or pull requests, no releases, and only the `main` branch. The tag listing endpoint was unavailable, so no tags were confirmed. SS remains unarchived pending its GitHub archive action.
+- At the initial non-file inventory check, SS had no open issues or pull requests, no releases, and only the `main` branch. Its tag listing endpoint was unavailable, so no tags were confirmed. The later deprecation PR #1 was merged; its branch `codex/deprecate-steamdeck-support-20261231` remains as a merged branch. SS currently has no open issues or pull requests and remains unarchived pending its GitHub archive action.
 - The owner accepted HIS as Steam Deck procedure authority on 2026-12-31. No Steam Deck connection, access provisioning, or device verification was performed. Existing status and evidence limits remain unchanged.
 - HIA guidance now names HIS as procedure authority. HIA automation remains limited to its current Gateway, NAS, and PVE tasks; Steam Deck directories remain placeholders.
 - APR and CRIF routing records reflect HIS ownership and SS's historical migration role. No saved account-level ChatGPT settings were inspected or changed.
