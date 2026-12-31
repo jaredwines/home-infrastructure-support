@@ -6,4 +6,4 @@ This directory contains procedures specific to Rotom. Shared procedures live in 
 
 - [Rotom Docker Services and Compose](02-Docker-Services.md) — Docker services, Compose configuration, and application operations.
 
-The former RS `00-Rotom-Change-Log.md` file governed RS repository maintenance. It is archived under [history/rs-archive](../../../history/rs-archive/README.md); the old path remains as a compatibility pointer. RS is deprecated, and its PVE recovery material is unverified historical input for future HIA Ansible work.
+The former RS `00-Rotom-Change-Log.md` governed RS repository maintenance. Its archive note is under [history/rs-archive](../../../history/rs-archive/README.md); the full original remains in the archived RS repository. The old path remains as a compatibility pointer. RS is deprecated, and its PVE recovery material is unverified historical input for future HIA Ansible work.
