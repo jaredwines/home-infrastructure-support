@@ -12,7 +12,8 @@ The owner accepted HIS for routine server procedures and deprecated RS as an ope
 | [PVE and Rotom Total-Loss Recovery](PVE-and-Rotom-Total-Loss-Recovery.md) | Cross-device recovery orchestration guide |
 | [Online recovery command](ONLINE-COMMAND.txt) | Original online launcher text |
 | [Start here checklist](START-HERE.txt) | Original operator checklist |
-| [Fresh-PVE SSH bootstrap note](Enable-SSH-on-fresh-PVE.md) | Original replacement-PVE SSH procedure excerpt |\n| [Tooling documentation](tooling-README.md) | Original PVE recovery tool inventory and status notes |
+| [Fresh-PVE SSH bootstrap note](Enable-SSH-on-fresh-PVE.md) | Original replacement-PVE SSH procedure excerpt |
+| [Tooling documentation](tooling-README.md) | Original PVE recovery tool inventory and status notes |
 
 **HIS source revision:** `d09b508d008186875dc85a2ee4925cf6f0a843cb`  
 **Original RS transfer source:** commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; later RS refreshes are recorded in [the RS-to-HIS migration history](../rs-to-his-migration.md).

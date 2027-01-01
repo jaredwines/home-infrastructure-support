@@ -181,4 +181,4 @@ evidence and sanitization requirements.
 
 | Review date | SteamOS version/build | Scope | Result |
 | --- | --- | --- | --- |
-| 2026-10-26 | 3.9.5 / 20261023.100 | Read-only shortcut inspection and installed-file comparison | Inspector matched the stored Battle.net and WowUp shortcuts; all eight installed artwork files matched HIS byte for byte; Steam restart and visual Gaming Mode verification remain pending |
+| 2026-10-26 | 3.9.5 / 20261023.100 | Read-only shortcut inspection and installed-file comparison | Inspector matched the stored Battle.net and WowUp shortcuts; all eight installed artwork files matched the then-current SS source byte for byte; the images were not transferred to HIS (see the [migration record](../../../history/ss-to-his-migration.md)); Steam restart and visual Gaming Mode verification remain pending |
