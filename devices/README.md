@@ -50,6 +50,7 @@ Choose the row that best matches the work. In the destination, read the current-
 | Review former fresh-PVE SSH bootstrap notes | [Unverified PVE recovery source archive](../history/pve-recovery-source/README.md); not a current procedure |
 | Review the former PVE and Rotom total-loss design as future HIA input | [PVE Recovery Source Archive](../history/pve-recovery-source/README.md); no current recovery procedure is claimed |
 | Timer, scheduled automation, update, or maintenance problem | [automation and maintenance task router](../runbooks/maintenance.md#start-by-task-or-symptom) |
+| Retire a local checkout retained only for historical reference | [historical checkout retirement](../runbooks/maintenance.md#retire-a-historical-local-checkout) |
 | Permission, ownership, user, group, identity, or access problem | [identity and access task router](../runbooks/users-and-permissions.md#start-by-task-or-symptom) |
 | Use or repair Wartortle's or Blastoise's dedicated `ai-*` SSH aliases | [Wartortle AI SSH administration](../runbooks/users-and-permissions.md#wartortle-ai-ssh-administration) and [Blastoise AI SSH administration](../runbooks/users-and-permissions.md#blastoise-ai-ssh-administration) |
 | Look up Wartortle macOS SSH key filenames and live verification results | [Wartortle macOS SSH key filenames](../runbooks/users-and-permissions.md#wartortle-macos-ssh-key-filenames) |
