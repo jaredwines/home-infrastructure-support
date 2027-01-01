@@ -229,6 +229,8 @@ On both hosts, `/etc/pam.d/sshd` uses `pam_mail.so standard noenv nopen` (verifi
 
 Historical evidence about the former RS helper and checkout is preserved below. It does not govern HIS repository maintenance. For HIS changes, follow [project-system.md](../project-system.md) and [governance.md](../governance.md).
 
+**Verified 2026-12-31:** The former local RS checkout was retired from its active project path. Its original checkout, Git metadata and helper configuration were preserved privately; an independently checked local historical mirror retains the source refs and identified detached objects. The installed `rs` helper has no configured checkout and stops when asked to resolve one. The local copies share a filesystem and are not an independent disaster-recovery backup. HIS remains the operational authority, and the publisher continues to use HIS; no PVE recovery or other client-machine verification was performed.
+
 **Verified 2026-12-13:** The installed Rotom `rs` helper matches the tracked `internals/tooling/repository/rs` implementation and checks the complete `00`–`09` Core Numbered Reference Set. Jared's Mac Terminal output shows its checkout fast-forwarded cleanly to `d553193`, the tracked helper installed at `/usr/local/bin/rs`, no reported `cmp` difference, and the installed helper's `rs check` passing with all `00`–`09` files tracked and `main` matching `origin/main`.
 
 Supported helper commands are `path`, `status`, `check`, `lint`, `pull`, `diff`, `log`, `commit`, `push`, and `help`. Do not bypass a helper safety failure with reset, clean, merge, rebase, force-push, or ad-hoc publication.
