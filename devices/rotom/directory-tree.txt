@@ -1,12 +1,12 @@
-# Staged migration copy from RS commit 2b8d4d4, refreshed from RS commits c5de58b15f46858d34c7ed0a369a912f6dd77574 and 8d94ea84b1547db1234a3453e45f43ffb25f0a6e and 9fd68b04b19b88f6a9ca2c6f690c0157dd349def on 2026-12-30: runbook/08-Rotom-Directory-Tree.txt
-# Current RS source remains authoritative until migration acceptance.
+# HIS source adapted from RS commit 2b8d4d4, refreshed from RS commits c5de58b15f46858d34c7ed0a369a912f6dd77574 and 8d94ea84b1547db1234a3453e45f43ffb25f0a6e and 9fd68b04b19b88f6a9ca2c6f690c0157dd349def: runbook/08-Rotom-Directory-Tree.txt
+# HIS is the accepted routine authority; RS is deprecated historical context.
 # 08 - Rotom Directory Tree
-# Documentation set: Rotom Support
+# Documentation set: Home Infrastructure Support
 # Document role: Concise current filesystem topology and recovery-critical paths.
 # Configuration semantics remain canonical in documents 02 through 07.
-# Index: 01-Rotom-Server-Inventory.md
-# Maintenance contract: 00-Rotom-Change-Log.md; protected dated history: 09-RS-Change-History.md
-# Evidence date: mixed; Caddy cutover and legacy proxy retirement verified 2026-12-07; corrected path metadata checked 2026-12-08
+# Index: devices/README.md
+# Maintenance: project-system.md and documentation-organization.md; dated history: history/rs-change-history.md
+# Evidence date: mixed; Caddy cutover and legacy proxy retirement verified 2026-12-07; path metadata checked 2026-12-08; checkout retirement verified 2026-12-31
 #
 # CURRENT TOPOLOGY
 #
@@ -30,7 +30,7 @@
 #       homepage/compose.yaml              Homepage + Glances
 #       caddy/compose.yaml                   host-networked reverse proxy; CaddyUI on loopback
 #       infisical/compose.yaml               app loopback-only 8871; private PostgreSQL and Redis
-#       mkdocs-rr/compose.yaml              Rotom Support active stack
+#       mkdocs-rr/compose.yaml              HIS publisher stack; legacy directory name
 #       sambee/compose.yaml                  loopback-only authenticated SMB-drive service
 #       seafile/compose.yaml                 guarded Seafile, MariaDB, and Redis stack
 #     libraries/
@@ -150,10 +150,10 @@
 #   jared/                                human administrator
 #     .ccnet/                             private Seafile CLI state
 #     seafile/shared-folder/              Jared-owned local sync; AI account read/write via ACL and /home/ai/seafile/shared-folder symlink
-#   ai/                                   regular administration account; active RS checkout below
+#   ai/                                   regular administration account
 #     seafile/shared-folder -> /home/jared/seafile/shared-folder
 #     projects/
-#       rotom-support/                     active RS checkout
+#       rotom-support/                     former RS checkout path; absent as of 2026-12-31
 #       rotom-compose -> /srv/rotom/stacks  navigation shortcut; RC remains in place
 #   fran/                                 human administrator
 #
@@ -228,29 +228,27 @@
 # guest Shared Drive mount retired; separately authorized NAS access required
 #
 # RECOVERY RULES
-# Supplementary RS total-loss guide: guide/PVE-and-Rotom-Total-Loss-Recovery.md (not a canonical operational fact owner).
+# Former RS total-loss material is unverified historical input, not a recovery procedure; use HIS recovery boundaries.
 # - Verify an exact recovery point before use.
 # - Restore into an isolated target when practical.
 # - Preserve numeric identity, modes, ACLs, secret boundaries, and non-creating binds.
 # - Do not overwrite production merely to test recoverability.
 # - Do not manually alter Restic repository internals.
 # - Do not infer NAS-side deletion from a retired guest mount.
-# - Keep PVE actions Jared-executed where the RS labels them that way.
+# - Keep PVE actions Jared-executed where HIS requires them.
 #
 # RS / AI / GITHUB
 # /home/ai/projects/rotom-compose -> /srv/rotom/stacks             navigation shortcut
-# /home/ai/projects/rotom-support/                                 active RS checkout
-# /home/ai/projects/rotom-support/runbook/                         numbered RS documents 00–09
-# /home/ai/projects/rotom-support/architecture/                    supplementary RS architecture material; defers to current runbook authority
-# /srv/rotom/appdata/platform/mkdocs-rr/repository/        root-owned Rotom Support publisher clone
+# /home/ai/projects/rotom-support/                         former RS checkout path; absent as of 2026-12-31
+# /srv/rotom/appdata/platform/mkdocs-rr/repository/        root-owned HIS publisher clone
 # /srv/rotom/appdata/platform/mkdocs-rr/repository.pre-runbook-directory-20261016/  ABSENT on 2026-12-08; historical former publisher clone, not a current recovery path
-# /usr/local/bin/rs                                      canonical installed helper
+# /usr/local/bin/rs                                      historical RS helper; no checkout configured as of 2026-12-31
 # /usr/local/bin/rr                                      compatibility wrapper
 # /home/jared/.config/rr/repository                      private path configuration
 # /srv/rotom/stacks/                                        live path-preserving deployment checkout; retain Git history, but do not sync HIC's host-separated layout here
 # https://github.com/jaredwines/home-infrastructure-compose  public off-site configuration-history copy; not a recovery or secret store
-# Intentionally tracked repository content is RS; untracked/ignored/generated/Git-internal content is excluded.
-# Use the checkout resolved by rs path as the working source for all RS content.
+# RS remains archived, unverified historical context; the original local checkout and metadata were preserved privately.
+# Any separately authorized RS maintenance must follow its guarded helper workflow and resolve a configured checkout first.
 # Router/WAN, PVE, NAS control-plane, and NAS snapshot operation were owner-confirmed working on 2026-10-17;
 # exact authenticated control-plane exports were intentionally not captured in this review.
 #
@@ -260,8 +258,7 @@
 # - Incident-specific recovery-point selection.
 #
 # MAINTENANCE AND REVALIDATION TRIGGERS
-# Follow the canonical Runbook-First Maintenance Standard in
-# 00-Rotom-Change-Log.md#runbook-first-maintenance-standard.
+# Follow HIS project-system.md, governance.md, and documentation-organization.md.
 # Revalidate when an operationally important path, mount, identity, service root,
 # backup destination, recovery artifact, total-loss phase, or ownership boundary changes. Update the
 # owning subject document as well; this file records topology and must not become a
