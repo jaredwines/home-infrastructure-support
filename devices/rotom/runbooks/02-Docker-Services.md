@@ -1,18 +1,18 @@
 # Rotom Docker Services and Compose
 
-> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/02-Docker-Services.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d`, `a5a286bc5b7bb00ee237472a87b711b194587a6a`, `fde9c8fc8734eb816802ff63753a04e7a52df252`, `14e3e5ddc9650c1eabaca15e48493869a90f352f`, `77309e108443357fd63e2ef4fd5a33eac18b0899`, `eef117d5e6d2b92dfd113776ac00cc0b521797a1`, `aecef1275da1a50149757b3c1074600ee29b26b4`, `c5de58b15f46858d34c7ed0a369a912f6dd77574`, and `f8415eda9f36c4a2e04baa4a4229f16671739a68`, and `383206014d30f65c27d73e668dc1061bf2973182` on 2026-12-30; refreshed from RS commit `9fd68b04b19b88f6a9ca2c6f690c0157dd349def` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Originally imported from RS commit `2b8d4d454794e8cf024d74c4cab092cefb4177cd`; refreshed from `runbook/02-Docker-Services.md` at RS commits `eb5f3748b00a4027345d54387a4775265d270c6d`, `a5a286bc5b7bb00ee237472a87b711b194587a6a`, `fde9c8fc8734eb816802ff63753a04e7a52df252`, `14e3e5ddc9650c1eabaca15e48493869a90f352f`, `77309e108443357fd63e2ef4fd5a33eac18b0899`, `eef117d5e6d2b92dfd113776ac00cc0b521797a1`, `aecef1275da1a50149757b3c1074600ee29b26b4`, `c5de58b15f46858d34c7ed0a369a912f6dd77574`, and `f8415eda9f36c4a2e04baa4a4229f16671739a68`, and `383206014d30f65c27d73e668dc1061bf2973182` on 2026-12-30; refreshed from RS commit `9fd68b04b19b88f6a9ca2c6f690c0157dd349def` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained as unverified historical context, not current recovery or rollback guidance. This copy does not establish a newer live-state check.
 <a id="7-outstanding--needs-verification"></a>
 
 <a id="02---rotom-docker-services-inventory"></a>
 
-**Documentation set:** Rotom Support
+**Documentation set:** Home Infrastructure Support
 **Document role:** Canonical source for Docker/Compose deployment, service contracts, and application operations
 **Scope:** Rotom workload layer; the runtime reference records the current supported deployment and observed runtime discrepancy
 **Baseline verified:** Mixed evidence dates; see section-level evidence notes\
 **Documentation updated:** 2026-12-30 — Verify Semaphore tasks and HIC staging state
-**Related canonical sources:** `01-Rotom-Server-Inventory.md`, `03-Network-and-Domains.md`, `04-NAS-and-Storage.md`, `05-Backup-and-Restore.md`, `06-Maintenance-and-Automation.md`, `07-Users-and-Permissions.md`
-**Index:** [01-Rotom-Server-Inventory.md](../../README.md)\
-**Maintenance rules:** [00 — RS maintenance contract](00-Rotom-Change-Log.md#current-documentation-maintenance-rules)
+**Related canonical sources:** [Networking](../../../runbooks/networking.md), [NAS storage](../../nas/runbooks/storage-and-mounts.md), [Backup and restore](../../../runbooks/backup-and-restore.md), [Maintenance](../../../runbooks/maintenance.md), [Users and permissions](../../../runbooks/users-and-permissions.md)\
+**Index:** [Home Infrastructure Inventory and Task Router](../../README.md)\
+**Maintenance rules:** [HIS project system](../../../project-system.md) and [governance](../../../governance.md)
 
 **Protected dated history:** [09 — RS change history](../../../history/rs-change-history.md#change-history)
 
@@ -599,7 +599,7 @@ Do not recreate a missing bind source as a local directory. Stop if an expected 
 - Preserve the Caddy configuration, pre-cutover Restic recovery snapshot, Home Assistant/Homebridge state, both Palworld worlds, Paperless VM-local state, and authoritative NAS payload.
 - Preserve Sambee's loopback-only listener, local appdata/secrets boundary, consistent SQLite staging, and read-only upload-compatibility override; revalidate the override against any new Sambee image before deployment.
 - Preserve Seerr's pinned image, loopback-only listener, rootless image identity, VM-local configuration boundary, and no-NAS/no-Docker-socket/no-secret-mount contract. Preserve its Sonarr/Radarr default-server selection. Its sole owner account auto-approves requests, so a separate non-admin requester account is required before claiming manual approval.
-- Do not place secret values in Compose files or the RS.
+- Do not place secret values in Compose files, HIS, RS, or other public documentation.
 - Use a selected, verified backup or snapshot rather than reconstructing a retired service from historical prose.
 
 <a id="7-outstanding-needs-verification"></a>
@@ -641,4 +641,4 @@ The local `/srv/rotom/backup-staging` root is absent. Historical statements abou
 
 ## Maintenance and Revalidation Triggers
 
-Follow the canonical [Runbook-First Maintenance Standard](00-Rotom-Change-Log.md#runbook-first-maintenance-standard). Revalidate this document after a Compose path, container, image policy, service identity, bind source, listener, network, restart policy, healthcheck, recovery rule, qBittorrent share limit, completed-download handling rule, Homepage application section or registration contract, supported deployment, Caddy startup source, or route-ownership workflow changes. For HIC staging, also revalidate after a HIC/HIA source revision, deployment-map/helper change, profile or mount change, or change to either locally mounted HIA stage input.
+Follow the [HIS documentation organization guide](../../../documentation-organization.md) and [project system](../../../project-system.md). Revalidate this document after a Compose path, container, image policy, service identity, bind source, listener, network, restart policy, healthcheck, recovery rule, qBittorrent share limit, completed-download handling rule, Homepage application section or registration contract, supported deployment, Caddy startup source, or route-ownership workflow changes. For HIC staging, also revalidate after a HIC/HIA source revision, deployment-map/helper change, profile or mount change, or change to either locally mounted HIA stage input.

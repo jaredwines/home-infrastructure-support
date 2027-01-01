@@ -9,6 +9,10 @@
 - HIA owns Ansible implementation and the assigned future PVE recovery tooling and tests. HIS owns routine procedures and retains the operator guidance. HIA's recovery and full Compose deployment entry points remain fail-closed until separately reviewed, implemented, and verified. HIC remains the reviewed Compose source; HIS governs routine exact-unit staging and installation. RS is deprecated; future recovery automation belongs in HIA.
 - HIC at `jaredwines/home-infrastructure-compose` (repository ID `1427692148`) contains the reviewed Compose source formerly called RC. Its previous `rotom-compose` URL redirects to the same repository.
 
+## Recovery and rollback routing
+
+Use applicable HIS recovery and rollback guidance. If a procedure is missing, unclear, or conflicts with evidence, stop the affected action and record the gap. As a last resort, consult the RS repository read-only for unverified historical context; do not execute its content as current guidance or assume a recovery capability is available. Preserve the existing sources and recovery material.
+
 ## Change and verification rules
 
 - Keep one current owner for each fact and procedure. During transfer, label copied material as staged and preserve its exact source revision.

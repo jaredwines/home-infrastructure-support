@@ -2,18 +2,19 @@
 
 ## Start here
 
-This is the required entry point for remote command-line support of a Steam
-Deck running SteamOS. The expected target is `deck@192.168.1.67`, but verify
-the device, network address, and SSH host key before treating it as the Deck.
+This is the entry point for Steam Deck support. The address recorded in older
+procedures is historical evidence, not proof of the current device or address.
+Verify the device, network address, host trust, connection path, and authority
+before any remote work.
 
 Use only the runbook that matches the task. Do not use a procedure when its
 prerequisites, authorization, verification, or recovery path are unclear.
 
 ## Update the HIS
 
-HIS means **Steam Deck Support**: this repository and its documentation. After
-verified, reusable support work, follow the [Support session](support-session.md)
-runbook to update the HIS when its guidance needs to change.
+HIS means **Home Infrastructure Support**. After verified, reusable Steam Deck
+work, follow the [Support session](support-session.md) runbook to update the
+owning HIS documentation when its guidance needs to change.
 
 ## Safety rules
 
@@ -32,15 +33,13 @@ runbook to update the HIS when its guidance needs to change.
 
 ## Fast path
 
-Use this only when the Deck and its host key have already been verified and a
-valid SSH key is configured:
+For local support, use the applicable task runbook. For remote support, first
+follow [Remote access](remote-access.md) and the [device instructions](../AGENTS.md).
+The `codex-steamdeck` AI alias is deferred and unprovisioned; do not attempt it
+or substitute a personal connection. Human-managed access described in the
+remote-access runbook does not establish an authorized AI connection.
 
-```bash
-ssh -i <private-key-path> deck@192.168.1.67
-whoami
-```
-
-`whoami` must return `deck`. If the task requires `sudo`, obtain the owner's
+If the task requires `sudo`, obtain the owner's
 explicit approval before checking access with `sudo -l`, then follow
 [Sudo access](sudo-access.md). When approved sudo work is complete, run
 `sudo -k` to clear temporary authorization and then `exit`.
@@ -50,7 +49,7 @@ explicit approval before checking access with `sudo -l`, then follow
 If the cause is not yet known, start with [Symptom triage](triage.md). For a
 coverage overview, see the [Support coverage matrix](coverage-matrix.md) and
 [Compatibility status](compatibility-status.md). The
-[HIS readiness scorecard](readiness-scorecard.md) shows which 10/10 acceptance
+[Steam Deck readiness scorecard](readiness-scorecard.md) shows which 10/10 acceptance
 gates have passed and which still require evidence or approval.
 
 ### Something is broken

@@ -1,14 +1,14 @@
 # Rotom Architecture System
 
-> **Staged migration copy:** Source `architecture/Rotom-Architecture-System.md` at RS commit `2b8d4d4`. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
+> **RS source provenance:** Source `architecture/Rotom-Architecture-System.md` at RS commit `2b8d4d4`. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained as unverified historical context, not current recovery or rollback guidance. This copy does not establish a newer live-state check.
 
-**Artifact class:** Supplementary RS architecture document; not a canonical operational source
+**Artifact class:** Supplementary HIS architecture document; not a canonical operational source
 **Document role:** Newcomer-friendly map of Rotom's services, access paths, storage, and data protection
 **Evidence baseline:** Rotom Support plus dated read-only live inspections through 2026-11-13
 **Documentation updated:** 2026-12-13 — Record active Jared Wines website
-**RS index:** [01 - Rotom Server Inventory](../devices/README.md)
+**HIS index:** [Home Infrastructure Inventory and Task Router](../devices/README.md)
 
-This guide is for newcomers, administrators, and recovery operators who need to understand how Rotom's infrastructure and services fit together. Use it to learn the system and identify the right source; use the numbered Rotom Support (RS) documents for authoritative configuration, troubleshooting, and recovery procedures.
+This guide is for newcomers, administrators, and recovery operators who need to understand how Rotom's infrastructure and services fit together. Use it to learn the system and identify the right source; use applicable HIS documents for configuration, troubleshooting, and recovery procedures; stop if the required guidance is missing or unverified.
 
 **Dated inventory snapshot:** The detailed service inventory below combines read-only observations from 2026-10-17 and 2026-10-20 with later RS updates. It is an orientation aid, not a complete current inventory or health check. Later changes include Seerr, Seafile, Sambee, Audiobookshelf, the Caddy cutover, and Master Interview's retirement. Treat each **Verified live** status as evidence for its stated date; **Documented current** rows summarize RS and are not fresh live checks. Use runbooks [01](../devices/README.md), [02](../devices/rotom/runbooks/02-Docker-Services.md), and [03](../runbooks/networking.md) for current services, deployment contracts, and routes.
 
@@ -31,8 +31,8 @@ For a compact visual overview, see the [Rotom Architecture Diagram](Rotom-Archit
 
 - **Verified live** means a dated observation on Rotom. An explicit row date governs that row; undated baseline rows refer to the 2026-10-17 inspection.
 - **Owner-confirmed** means Jared confirmed the external system or policy is working, although this review did not export its authenticated configuration.
-- **Documented, not observed** means current RS describes the item, but this review did not inspect the external system that owns it.
-- **Active mismatch** means live state and the current RS differ. The guide reports both and does not silently choose one.
+- **Documented, not observed** means the cited source described the item at the evidence date, but this review did not inspect the external system that owns it.
+- **Active mismatch** means live state and the documented source differ. The guide reports both and does not silently choose one.
 - **Documented inactive** means the item is intentionally retained but not running.
 - **Retired** means it must not be treated as a current service or recreated from history without new evidence and authorization.
 - **Uncertain** or **inferred** identifies a conclusion that the available evidence does not fully prove.
@@ -84,7 +84,7 @@ Caddy's current route table and access-policy evidence are maintained canonicall
 
 ## Docker containers
 
-The table below is a compact architecture view, not a full service contract. “Verified live” labels refer to their dated observations; later services are identified as documented in the current RS. Check the linked runbooks for current state before an operational decision.
+The table below is a compact architecture view, not a full service contract. “Verified live” labels refer to their dated observations; later services are identified according to their cited documentation and evidence dates. Check the linked runbooks for current state before an operational decision.
 
 The 2026-10-17 live inspection found 23 running containers across 18 active Compose definitions; its one intentionally stopped rollback container was removed on 2026-10-18. The 2026-10-20 pre-JAR-99 running set contained 21 containers because both supported Palworld containers were absent from the running set. Later runbook evidence records both as supported but stopped; that does not authorize restarting them. Each project normally has a private Docker network; Caddy, Home Assistant, and Homebridge intentionally use host networking. Glances is reachable only by Homepage on their shared private network.
 
@@ -255,4 +255,4 @@ No active-but-undocumented container, legacy proxy hostname, or Rotom `nas-*` fs
 - [Rotom Directory Tree: current topology and recovery-critical paths](../devices/rotom/directory-tree.txt)
 - [PVE and Rotom Total-Loss Recovery: replacement-hardware orchestration](../runbooks/disaster-recovery.md)
 
-For any change or incident, begin with the relevant numbered RS document, inspect live state, and stop if the live system differs materially from the recorded contract. Never copy credentials, tokens, private keys, cookies, certificate private material, or Restic passwords into troubleshooting notes.
+For any change or incident, begin with the applicable HIS procedure, inspect live state, and stop if the live system differs materially from the recorded contract. Never copy credentials, tokens, private keys, cookies, certificate private material, or Restic passwords into troubleshooting notes.

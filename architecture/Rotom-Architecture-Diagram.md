@@ -1,6 +1,6 @@
 # Rotom Architecture Diagram
 
-> **Staged migration copy:** Source `architecture/Rotom-Architecture-Diagram.md` at RS commit `2b8d4d4`. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
+> **RS source provenance:** Source `architecture/Rotom-Architecture-Diagram.md` at RS commit `2b8d4d4`. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained as unverified historical context, not current recovery or rollback guidance. This copy does not establish a newer live-state check.
 
 Rotom is the Debian application VM running on the Proxmox host `pve`. Its applications use both VM-local storage and a separate UniFi NAS. These diagrams combine dated evidence through 2026-12-08 with later documented changes, including the Jared Wines route recorded on 2026-12-13; they are an orientation, not an operational procedure or a new live audit. The [server inventory](../devices/README.md) and numbered runbooks own current facts and procedures.
 

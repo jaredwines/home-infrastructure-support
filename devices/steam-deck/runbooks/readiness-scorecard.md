@@ -1,4 +1,6 @@
-# HIS readiness scorecard
+# Steam Deck readiness scorecard
+
+<a id="his-readiness-scorecard"></a>
 
 ## Purpose
 
@@ -24,7 +26,7 @@ produce a 10/10 practical-usefulness claim.
 
 ## Release rule
 
-Do not call HIS 10/10 while an approval-gated, partial, or pending gate remains.
+Do not call Steam Deck support 10/10 while an approval-gated, partial, or pending gate remains.
 The repository implementation can be release-ready while practical evidence is
 still incomplete. Close a gate only with the owning runbook's sanitized evidence
 and update the coverage matrix and compatibility dashboard in the same change.

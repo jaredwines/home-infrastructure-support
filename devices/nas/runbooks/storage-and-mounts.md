@@ -1,17 +1,17 @@
 # 04 - Rotom NAS and Storage Architecture
 
-> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/04-NAS-and-Storage.md` at RS commit `2b8d4d4`. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/04-NAS-and-Storage.md` at RS commit `2b8d4d4`. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained as unverified historical context, not current recovery or rollback guidance. This copy does not establish a newer live-state check.
 
 <a id="8-outstanding--needs-verification"></a>
 
-**Documentation set:** Rotom Support
+**Documentation set:** Home Infrastructure Support
 **Document role:** Canonical source for NAS exports, NFS mounts, storage layout, automount behavior, and storage contracts
 **Hosts:** PVE hypervisor `pve`, Debian VM `rotom`, and UniFi UNAS 2\
 **Baseline verified:** Mixed evidence dates; see section-level evidence notes\
 **Documentation updated:** 2026-12-18 — Record verified NFSv4.1 recovery state
-**Related canonical sources:** `01-Rotom-Server-Inventory.md`, `02-Docker-Services.md`, `05-Backup-and-Restore.md`, `07-Users-and-Permissions.md`, `08-Rotom-Directory-Tree.txt`\
-**Index:** [01-Rotom-Server-Inventory.md](../../README.md)\
-**Maintenance rules:** [00 — RS maintenance contract](../../rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules)
+**Related canonical sources:** [Docker services](../../rotom/runbooks/02-Docker-Services.md), [Backup and restore](../../../runbooks/backup-and-restore.md), [Users and permissions](../../../runbooks/users-and-permissions.md), [Rotom filesystem topology](../../rotom/directory-tree.txt)\
+**Index:** [Home Infrastructure Inventory and Task Router](../../README.md)\
+**Maintenance rules:** [HIS project system](../../../project-system.md) and [governance](../../../governance.md)
 
 **Protected dated history:** [09 — RS change history](../../../history/rs-change-history.md#change-history)
 
@@ -417,4 +417,4 @@ Historical service-root, mount, export, and directory captures remain available 
 
 ## Maintenance and Revalidation Triggers
 
-Follow the canonical [Runbook-First Maintenance Standard](../../rotom/runbooks/00-Rotom-Change-Log.md#runbook-first-maintenance-standard). Revalidate after an export, fstab entry, mount option, automount unit, ownership, ACL, sentinel, bind source, recovery-helper rule, snapshot policy, repository path, or storage dependency changes.
+Follow the [HIS documentation organization guide](../../../documentation-organization.md) and [project system](../../../project-system.md). Revalidate after an export, fstab entry, mount option, automount unit, ownership, ACL, sentinel, bind source, recovery-helper rule, snapshot policy, repository path, or storage dependency changes.

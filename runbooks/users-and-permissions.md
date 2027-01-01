@@ -9,8 +9,8 @@
 **Hosts:** PVE hypervisor `pve`, Debian VM `rotom`, Cloud Gateway Ultra, and UNAS 2
 **Baseline verified:** Current state reconciled through 2026-10-15; SSH client and access evidence updated through 2026-10-24; Command Center exception verified 2026-10-24; Sambee ownership boundary verified 2026-11-09; see outstanding items for remaining verification
 **Documentation updated:** 2026-12-30 — Record Semaphore's public password-only access
-**Related canonical sources:** `01-Rotom-Server-Inventory.md`, `02-Docker-Services.md`, `04-NAS-and-Storage.md`, `06-Maintenance-and-Automation.md`\
-**Index:** [01-Rotom-Server-Inventory.md](../devices/README.md)\
+**Related canonical sources:** [Docker services](../devices/rotom/runbooks/02-Docker-Services.md), [NAS storage](../devices/nas/runbooks/storage-and-mounts.md), [Maintenance](maintenance.md)\
+**Index:** [Home Infrastructure Inventory and Task Router](../devices/README.md)\
 **Maintenance rules:** [HIS project system](../project-system.md) and [governance](../governance.md)
 
 **Protected dated history:** [09 — RS change history](../history/rs-change-history.md#change-history)
@@ -32,8 +32,8 @@
 - Choose a credential source, retrieve a requested Rotom login, or explicitly add/update a credential: use [Choose Infisical or a local secret file](#choose-infisical-or-a-local-secret-file).
 - Install a new Docker or non-Docker application with an authenticated Web UI: use [Provision a new authenticated Web UI](#provision-a-new-authenticated-web-ui) before enabling its route.
 - Recover Jared's Blastoise or Wartortle SSH client files: use [Personal SSH file recovery](#personal-ssh-file-recovery).
-- Bring up SSH on a verified fresh replacement PVE host: use [Enable SSH on a fresh PVE install](#enable-ssh-on-a-fresh-pve-install).
-- Prepare existing PVE SSH identities for USB Recovery: see the [PVE Recovery guide's USB preparation section](../devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md#usb-recovery-prepare-the-usb-while-rotom-and-secrets-are-available). Jared authorized unencrypted host and root SSH-key recovery copies on that USB, not in RS. The expanded builder and automated restoration have separate verification and deployment status in that guide.
+- Fresh replacement PVE SSH bootstrap: [historical source pointer](#enable-ssh-on-a-fresh-pve-install); no current procedure is established there.
+- PVE USB SSH identity preparation: the former [PVE recovery source](../devices/pve/runbooks/README.md) is unverified historical material, not a current preparation procedure. The prior owner authorization for unencrypted host and root SSH-key recovery copies is historical; it does not establish a verified current method or authorize new work.
 - Recover everything hosted at `secrets.rotom.casa`: use [document 05 — Complete Infisical Recovery Plan](backup-and-restore.md#complete-infisical-recovery-plan). This document owns the separate project and credential access boundaries.
 - Use or repair dedicated SSH access from Wartortle or Blastoise: use [Wartortle AI SSH administration](#wartortle-ai-ssh-administration) and [Blastoise AI SSH administration](#blastoise-ai-ssh-administration).
 - Use or repair Rotom `ai` SSH access to Gateway, NAS, or PVE: use [Rotom AI outbound SSH administration](#rotom-ai-outbound-ssh-administration).
@@ -203,11 +203,11 @@ The NAS reset and reconstruction changed the access baseline: `former-ai` UID/GI
 
 ## AI interactive shell configuration
 
-**Current PVE state, observed 2026-12-27:** PVE administrator accounts `root`, `jared`, `fran`, and `ai` already have `/usr/bin/zsh`, an Oh My Zsh checkout, and the standard profile with automatic updates disabled. PVE package versions are `zsh 5.9-8+b25` and `zsh-common 5.9-8`. Before this recovery update, the PVE recovery bootstrap created the three named users with Bash and did not provision Oh My Zsh; it also left root's shell and profile untouched. Optional [post-recovery Zsh setup](../devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md#optional-zsh-setup-after-service-verification) applies the observed administrator shell standard after Rotom services are verified. No PVE live configuration was changed by this RS work.
+**PVE state observed 2026-12-27:** PVE administrator accounts `root`, `jared`, `fran`, and `ai` had `/usr/bin/zsh`, an Oh My Zsh checkout, and the standard profile with automatic updates disabled. PVE package versions were `zsh 5.9-8+b25` and `zsh-common 5.9-8`. The former PVE recovery bootstrap used Bash for the three named users and left root's shell and profile untouched. Its [post-recovery Zsh setup](../devices/pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md#optional-zsh-setup-after-service-verification) is unverified historical material, not a current procedure. No PVE live configuration was changed by that RS work.
 
 **Four-host account update, verified 2026-12-24:** Rotom, Gateway, NAS, and PVE now use account `ai` with their prior UID/GID, home contents, shell, and intended groups preserved. Rotom and PVE retain `/usr/bin/zsh`; Gateway and NAS retain `/bin/bash`. Their current shell settings are described below; dated observations retain the name that was active at the time.
 
-**Terminal tab title, verified 2026-12-27:** The Zsh profiles for `root`, `jared`, `fran`, and `ai` on Rotom and PVE each register a `precmd` hook that emits the terminal title as `username@short-host`. All eight profiles passed `zsh -n`; ownership and modes remained intact. PVE recovery now generates the same hook for all four PVE administrator accounts and verifies its registration in the interactive startup check. The title escape sequence was not tested in a fresh replacement-PVE recovery session.
+**Terminal tab title, verified 2026-12-27:** The Zsh profiles for `root`, `jared`, `fran`, and `ai` on Rotom and PVE each register a `precmd` hook that emits the terminal title as `username@short-host`. All eight profiles passed `zsh -n`; ownership and modes remained intact. The historical PVE recovery source included the same hook and a startup check for all four PVE administrator accounts; it is not a verified current procedure. The title escape sequence was not tested in a fresh replacement-PVE recovery session.
 
 **Gateway and NAS Bash terminal titles, verified 2026-12-27:** `jared` and `fran` on both appliances use `.bashrc` prompt settings that emit an OSC title with `username@host: working-directory` when `TERM` begins with `xterm` or `rxvt`. Gateway `ai` uses the same setting; Gateway `root` sets `username@short-host` through `PROMPT_COMMAND`. NAS `ai` now has a `.profile` that sources a new `.bashrc` with the same interactive title setting, and NAS `root`'s `.bashrc` now has that setting. Fresh interactive Bash startup checks with `TERM=xterm-256color` found title-setting code for all four accounts on both hosts. The NAS root `.bashrc` was backed up with metadata preserved before editing. NAS root and home use the ext4-backed overlay at `/mnt/.rwfs`; no reboot or firmware update was performed, and firmware-update persistence remains unverified. `/etc/version` was absent, so the current NAS firmware version remains unestablished. A Windows Terminal profile can still set or override its visible tab label.
 
@@ -557,7 +557,7 @@ Do not recreate a legacy account or home from historical documentation. First id
 
 ## Maintenance and Revalidation Triggers
 
-Follow the canonical [Runbook-First Maintenance Standard](../devices/rotom/runbooks/00-Rotom-Change-Log.md#runbook-first-maintenance-standard). Revalidate after an account, group, UID/GID, home, shell, lock state, sudo rule, Docker membership, ACL, ownership, service process identity, secret boundary, SSH authorization, or NAS permission contract changes.
+Follow the [HIS documentation organization guide](../documentation-organization.md) and [project system](../project-system.md). Revalidate after an account, group, UID/GID, home, shell, lock state, sudo rule, Docker membership, ACL, ownership, service process identity, secret boundary, SSH authorization, or NAS permission contract changes.
 
 After personal recovery project, Bitwarden access, copied entry or independent recovery changes, reconcile the copies and repeat the applicable recovery checks in [Personal SSH file recovery](#personal-ssh-file-recovery).
 
