@@ -5,7 +5,7 @@ This directory holds cross-device support procedures accepted for routine HIS us
 | Task | HIS procedure |
 | --- | --- |
 | Network, domains and access paths | [Networking](networking.md) |
-| Routine backup checks and retention | [Backup and restore](backup-and-restore.md); RS for recovery or rollback |
+| Backup checks, retention, and applicable restore guidance | [Backup and restore](backup-and-restore.md); stop if the required recovery procedure is missing or unverified |
 | Future PVE and Rotom recovery automation | [PVE Recovery Source Archive](../history/pve-recovery-source/README.md) is unverified historical design input for HIA; it is not a current recovery procedure |
 | Maintenance, monitoring and automation | [Maintenance](maintenance.md) |
 | Accounts, permissions and SSH | [Users and permissions](users-and-permissions.md) |

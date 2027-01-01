@@ -1,21 +1,20 @@
 # Rotom Guide Overview
 
-> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `guide/README.md` at RS commit `2b8d4d4`. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `guide/README.md` at RS commit `2b8d4d4`. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained as unverified historical context, not current recovery or rollback guidance. This copy does not establish a newer live-state check.
 
-**Artifact class:** Supplementary RS guide; outside the Core Numbered Reference Set
+**Artifact class:** Supplementary HIS guide; not a canonical operational source
 
 <a id="contents"></a>
 
 ## What are you trying to do?
 
 - **Change a Docker Compose service.** Find the right Compose file, check what the change affects, and validate the edit before applying it. [Edit Docker Compose step by step](Editing-Docker-Compose.md#edit-docker-compose-step-by-step).
-- **Prepare or use Online or USB Recovery.** Save the recovery materials before an outage, or choose a method and follow the checkpoints at the replacement Proxmox VE (PVE) console. [Recover PVE step by step](../../pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md#recover-pve-step-by-step).
-- **Rebuild PVE and Rotom after losing the original host.** Use the surviving NAS and backups to plan the rebuild, restore Rotom in isolation, and verify it before returning it to service. This guide includes the manual path if the Online and USB methods are unavailable. [Rebuild PVE and Rotom with a surviving NAS](../../../runbooks/disaster-recovery.md#rebuild-pve-and-rotom-with-a-surviving-nas).
+- **PVE or total-loss recovery.** No current PVE recovery procedure is established by the preserved [PVE recovery source](../../pve/runbooks/README.md) or [total-loss pointer](../../../runbooks/disaster-recovery.md). Stop the affected action when applicable verified HIS guidance is unavailable; the linked material is unverified history.
 
-For other tasks, use the [runbook task index](../../README.md#start-by-task-or-symptom). The numbered runbooks own the current procedures and configuration.
+For other tasks, use the [runbook task index](../../README.md#start-by-task-or-symptom). The applicable HIS runbooks own current procedures and configuration.
 
 ## Maintaining these guides
 
-Guides are optimized for both AI assistants and humans. Preserve their task guidance, safety, context, and links to canonical runbook owners. Follow the [RS Audience and Quality Standard](../runbooks/00-Rotom-Change-Log.md#rs-audience-and-quality-standard) when maintaining them.
+Guides are optimized for both AI assistants and humans. Preserve their task guidance, safety, context, and links to canonical runbook owners. Follow the [HIS documentation organization guide](../../../documentation-organization.md) when maintaining them.
 
-Maintain guide-specific structure and links with [`internals/tooling/repository/test-guides`](../../../scripts/tooling/README.md). RS membership and portal publication do not give a guide runbook authority or make it part of numbered-runbook validation. If a guide change also changes a runbook-owned fact or procedure, update its canonical numbered owner under the [RS maintenance contract](../runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules) and validate the two scopes separately. This tracked README is RS navigation, not a numbered runbook or canonical operational source; the checkout resolved by `rs path` is the working source for all RS content.
+Validate changed guides and links using the applicable HIS checks. A guide is supplementary and does not replace its owning runbook. If guidance changes a runbook-owned fact or procedure, update the HIS owner and verify both scopes under the [project system](../../../project-system.md) and [governance](../../../governance.md).

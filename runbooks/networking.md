@@ -1,16 +1,16 @@
 # 03 - Rotom Network and Domains
 
-> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/03-Network-and-Domains.md` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `runbook/03-Network-and-Domains.md` at RS commit `eef117d5e6d2b92dfd113776ac00cc0b521797a1` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained as unverified historical context, not current recovery or rollback guidance. This copy does not establish a newer live-state check.
 <a id="9-known-gaps--needs-verification"></a>
 
-**Documentation set:** Rotom Support
+**Documentation set:** Home Infrastructure Support
 **Document role:** Canonical source for Rotom LAN, DNS, Docker networking, ports, Cloudflare, Caddy, and domain routing
 **Hosts:** PVE hypervisor `pve` plus Debian VM `rotom`\
 **Baseline verified:** Mixed evidence dates; see section-level evidence notes\
 **Documentation updated:** 2026-12-30 — Record Semaphore's public password-only access
-**Related canonical sources:** `01-Rotom-Server-Inventory.md`, `02-Docker-Services.md`, `04-NAS-and-Storage.md`\
-**Index:** [01-Rotom-Server-Inventory.md](../devices/README.md)\
-**Maintenance rules:** [00 — RS maintenance contract](../devices/rotom/runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules)
+**Related canonical sources:** [Docker services](../devices/rotom/runbooks/02-Docker-Services.md), [NAS storage](../devices/nas/runbooks/storage-and-mounts.md)\
+**Index:** [Home Infrastructure Inventory and Task Router](../devices/README.md)\
+**Maintenance rules:** [HIS project system](../project-system.md) and [governance](../governance.md)
 
 **Protected dated history:** [09 — RS change history](../history/rs-change-history.md#change-history)
 
@@ -311,4 +311,4 @@ The pre-virtualization bare-metal interface, routing, UFW, Docker bridge-address
 
 ## Maintenance and Revalidation Triggers
 
-Follow the canonical [Runbook-First Maintenance Standard](../devices/rotom/runbooks/00-Rotom-Change-Log.md#runbook-first-maintenance-standard). Revalidate after a host address, reservation, listener, published port, proxy route, access list, certificate, DNS record, Docker network, firewall posture, NFS source, monitoring endpoint, Caddy or CaddyUI version, Caddy startup source, or route ownership workflow changes.
+Follow the [HIS documentation organization guide](../documentation-organization.md) and [project system](../project-system.md). Revalidate after a host address, reservation, listener, published port, proxy route, access list, certificate, DNS record, Docker network, firewall posture, NFS source, monitoring endpoint, Caddy or CaddyUI version, Caddy startup source, or route ownership workflow changes.

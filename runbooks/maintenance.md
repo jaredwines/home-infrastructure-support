@@ -9,8 +9,8 @@
 **Hosts:** PVE hypervisor `pve` and Debian VM `rotom`\
 **Baseline verified:** Current state reconciled through 2026-10-17; Fran's PVE SSH access verified 2026-10-24; see outstanding items for remaining verification
 **Documentation updated:** 2026-12-30 — Link the Semaphore Homepage card to its public route
-**Related canonical sources:** `01-Rotom-Server-Inventory.md`, `02-Docker-Services.md`, `04-NAS-and-Storage.md`, `05-Backup-and-Restore.md`, `07-Users-and-Permissions.md`
-**Index:** [01-Rotom-Server-Inventory.md](../devices/README.md)\
+**Related canonical sources:** [Docker services](../devices/rotom/runbooks/02-Docker-Services.md), [NAS storage](../devices/nas/runbooks/storage-and-mounts.md), [Backup and restore](backup-and-restore.md), [Users and permissions](users-and-permissions.md)\
+**Index:** [Home Infrastructure Inventory and Task Router](../devices/README.md)\
 **Maintenance rules:** [HIS project system](../project-system.md) and [governance](../governance.md)
 
 **Protected dated history:** [09 — RS change history](../history/rs-change-history.md#change-history)
@@ -288,4 +288,4 @@ Uptime Kuma and the Rotom/PVE alert-delivery layer are retired. No worker, servi
 
 ## Maintenance and Revalidation Triggers
 
-Follow the canonical [Runbook-First Maintenance Standard](../devices/rotom/runbooks/00-Rotom-Change-Log.md#runbook-first-maintenance-standard). Revalidate after a service, timer, schedule, worker, update policy, monitoring endpoint, Homepage card configuration path or section structure, maintenance procedure, RS tool, checkout path, RS membership/publisher source selection, automation dependency, Seafile client identity/path/ACL, Bluetooth adapter, firmware, or PVE passthrough changes. Revalidate the supplementary total-loss guide when a recovery dependency changes.
+Follow the [HIS documentation organization guide](../documentation-organization.md) and [project system](../project-system.md). Revalidate after a service, timer, schedule, worker, update policy, monitoring endpoint, Homepage card configuration path or section structure, maintenance procedure, RS tool, checkout path, RS membership/publisher source selection, automation dependency, Seafile client identity/path/ACL, Bluetooth adapter, firmware, or PVE passthrough changes. Revalidate the supplementary total-loss guide when a recovery dependency changes.

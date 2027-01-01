@@ -1,4 +1,4 @@
-#Historical RS Tooling Overview
+# Historical RS Tooling Overview
 
 > **Historical source reference — not active HIS tooling.** This overview was copied from RS at commit `2b8d4d4`. RS is deprecated. Its tooling instructions do not govern HIS maintenance or current recovery; PVE recovery content is unverified design input for future HIA Ansible work.
 

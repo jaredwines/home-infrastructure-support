@@ -1,7 +1,7 @@
 # Editing Docker Compose on Rotom
 
-> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `guide/Editing-Docker-Compose.md` at RS commit `2b8d4d4`; refreshed from RS commit `9fd68b04b19b88f6a9ca2c6f690c0157dd349def` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained for recovery and rollback. This copy does not establish a newer live-state check.
-**Artifact class:** Supplementary RS guide; outside the Core Numbered Reference Set
+> **RS source provenance; routine HIS guidance accepted 2026-12-30:** Source `guide/Editing-Docker-Compose.md` at RS commit `2b8d4d4`; refreshed from RS commit `9fd68b04b19b88f6a9ca2c6f690c0157dd349def` on 2026-12-30. Owner acceptance on 2026-12-30 adopted this document for routine HIS guidance; RS remains retained as unverified historical context, not current recovery or rollback guidance. This copy does not establish a newer live-state check.
+**Artifact class:** Supplementary HIS guide; not a canonical operational source
 
 A Compose file describes how Docker runs an application. Use this map and walkthrough to plan a focused change; the [Docker runbook](../runbooks/02-Docker-Services.md) and live state remain authoritative. Commands below are examples, not authorization to change a service.
 
@@ -13,7 +13,7 @@ Use these steps to change a specific setting in an existing Compose project. HIC
 
 1. **Find the project and confirm what you’re changing.** Use [Where things live](#where-things-live) and the [current service contracts](../runbooks/02-Docker-Services.md#2-current-service-contracts) to identify the mapped HIC source and live destination. [Inspect the live project](#2-inspect-and-compare) to confirm the file, inputs, and mounts. Pause if live state differs from the runbook or authorization is unclear.
 2. **Check what you can restore.** [Verify a recovery point](#3-prepare-recovery) for the configuration and any persistent data the change could affect. Keep secret values private. If a NAS mount’s source is missing, stop and investigate before editing or applying. Never create a local directory in its place.
-3. **Edit the HIC source and validate the change.** Edit only the mapped HIC file in an authorized HIC working checkout. Preserve the project’s ownership and storage settings. Follow the [editing walkthrough](#editing-walkthrough) and the exact-revision staging procedure in RS. Do not edit the live destination as the source change.
+3. **Edit the HIC source and validate the change.** Edit only the mapped HIC file in an authorized HIC working checkout. Preserve the project’s ownership and storage settings. Follow the [editing walkthrough](#editing-walkthrough) and the exact-revision staging procedure in the [Docker runbook](../runbooks/02-Docker-Services.md#update-rotom-compose-configuration). Do not edit the live destination as the source change.
 4. **Review and publish the HIC source change.** Complete HIC’s reviewed Git workflow. A HIC commit does not update Rotom. Use the HIS procedure to stage and install the one exact mapped unit through Ansible and the host helper; the installed map and source checkout must agree on the full HIC revision.
 5. **Verify the installed file and stop before service changes.** Confirm hashes, preserved ownership and permissions, and successful Compose validation. A container lifecycle action remains separately authorized. If validation fails, preserve evidence and roll back only the recorded file transaction.
 
@@ -122,8 +122,8 @@ Check the affected container's status and logs, expected listener and service-sp
 
 This supplementary guide illustrates the canonical workflow; the numbered runbooks own operational facts and procedures. When updating it:
 
-1. **Choose the right home.** Put changed operational facts and procedures in their owning runbook. Keep this guide's start path short and examples focused; follow the [RS maintenance contract](../runbooks/00-Rotom-Change-Log.md#current-documentation-maintenance-rules).
+1. **Choose the right home.** Put changed operational facts and procedures in their owning runbook. Keep this guide's start path short and examples focused; follow the [HIS documentation organization guide](../../../documentation-organization.md).
 2. **Revalidate affected details.** Review after changes to Compose paths, projects, workloads, mounts, protected inputs, service ownership, networking, website routes, the RC workflow, validation, deployment, or recovery procedures. Compare documented examples with live state without exposing secrets.
 3. **Preserve the gates.** Keep the scope and authorization checks, persistent-data recovery, secret and NAS safeguards, HIC source review and publication, one-unit Ansible stage and installation, separately intended lifecycle action, verification, and rollback boundaries. Do not present example commands as authorization.
-4. **Validate the update.** Follow [required RS validation](../runbooks/00-Rotom-Change-Log.md#required-rs-validation), including guide checks and the site preview when applicable. Update affected links and preserve useful anchors.
-5. **Refresh offline material.** After relevant changes, update and verify the recovery USB's offline RS copy using the [PVE Recovery guide's USB preparation section](../../pve/runbooks/PVE-Recovery-Online-and-USB-Methods.md#usb-recovery-prepare-the-usb-while-rotom-and-secrets-are-available). Repository changes alone do not update that copy.
+4. **Validate the update.** Follow applicable HIS validation, including link checks and the site preview when applicable. Update affected links and preserve useful anchors.
+5. **Preserve offline material.** Repository changes do not update existing recovery media. The former [PVE recovery source](../../pve/runbooks/README.md) is unverified historical material, not a current USB update procedure; stop if a verified HIS procedure is unavailable.

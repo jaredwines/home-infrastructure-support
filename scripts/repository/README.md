@@ -1,6 +1,6 @@
 # HIS Repository Maintenance Tooling
 
-> **Repository boundary:** HIS owns routine support procedures for Rotom, Gateway, NAS and PVE. RS remains the recovery and rollback reference. This read-only helper supports HIS repository inspection and does not replace RS's guarded repository commands.
+> **Repository boundary:** HIS owns applicable support, recovery, and rollback guidance for Rotom, Gateway, NAS and PVE; stop when a required procedure is missing or unverified. This read-only helper supports HIS repository inspection and does not replace RS's guarded repository commands.
 
 This folder contains a HIS-specific, read-only repository helper. HIS source changes use the authorized branch and pull-request workflow, so this helper intentionally has no pull, commit, or push command.
 
