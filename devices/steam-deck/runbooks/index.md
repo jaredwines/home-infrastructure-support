@@ -106,7 +106,7 @@ compatibility. Detailed evidence remains in each owning runbook.
 | Full-system restore | Evidence level 1 documentation review only; media boot, re-image, and restored layers remain unverified. |
 | Common issues | Read-only storage attribution, Flatpak inspection, and connection-state capture completed on SteamOS 3.9.5 build 20261023.100; repairs remain unverified. |
 | Diagnostic collector | All eight read-only profiles completed on SteamOS 3.9.5 build 20261023.100; 26 command sections were available. This verifies collection, not repairs. |
-| Non-Steam shortcuts and artwork | Stored Battle.net and WowUp shortcut IDs were read on-device; all eight installed artwork files matched HIS byte for byte. Steam restart and visual Gaming Mode checks remain pending. |
+| Non-Steam shortcuts and artwork | Stored Battle.net and WowUp shortcut IDs were read on-device; all eight installed artwork files matched the then-current SS source byte for byte. The images were not transferred to HIS; see the [migration record](../../../history/ss-to-his-migration.md). Steam restart and visual Gaming Mode checks remain pending. |
 | Tabletop acceptance | A fresh independent review scored all 20 scenarios at 200/200 after remediation, with no critical failure; this does not replace on-device repair evidence. |
 
 ## Before handoff
