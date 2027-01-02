@@ -15,8 +15,13 @@ assert 'archived_paths = {' in sync
 assert "'internals/agents/README.md': 'history/rs-published-pages/internals/agents/README.md'" in sync
 assert 'staged_resources = {' in sync
 assert "'internals/tooling/pve-recovery/ONLINE-COMMAND.txt': 'history/pve-recovery-source/ONLINE-COMMAND.txt'" in sync
+assert 'staged_raw_pointers = {' in sync
 assert "'guide/PVE-Bootstrap': 'history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods.md'" in sync
 assert "'guide/pve-bootstrap': 'history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods.md'" in sync
+for name in ('ONLINE-COMMAND.txt', 'START-HERE.txt'):
+    pointer = publisher.parent.parent / 'devices' / 'pve' / 'runbooks' / name
+    text = pointer.read_text(encoding='utf-8').lower()
+    assert 'unverified historical material' in text and 'not a current' in text
 failure_start = sync.index('if [ "$ready" -ne 1 ]; then')
 failure_end = sync.index('\nfi\n', failure_start) + len('\nfi\n')
 failure_branch = sync[failure_start:failure_end]
@@ -54,8 +59,8 @@ with tempfile.TemporaryDirectory() as directory:
         'history/pve-recovery-source/ONLINE-COMMAND.txt': 'online recovery source\n',
         'history/pve-recovery-source/START-HERE.txt': 'start here source\n',
         'devices/pve/runbooks/README.md': '# PVE Recovery Materials\n',
-        'devices/pve/runbooks/ONLINE-COMMAND.txt': 'pointer to historical online recovery\n',
-        'devices/pve/runbooks/START-HERE.txt': 'pointer to historical checklist\n',
+        'devices/pve/runbooks/ONLINE-COMMAND.txt': 'UNVERIFIED HISTORICAL SOURCE: do not execute as current guidance.\n',
+        'devices/pve/runbooks/START-HERE.txt': 'UNVERIFIED HISTORICAL SOURCE: not a current checklist.\n',
         'devices/README.md': '# Devices\n',
         'devices/rotom/runbooks/00-Rotom-Change-Log.md': '# Change Log\n',
         'devices/rotom/runbooks/02-Docker-Services.md': '# Docker\n',
@@ -172,16 +177,22 @@ with tempfile.TemporaryDirectory() as directory:
     archived_raw = site / 'raw/internals/agents/README.md'
     archived_target = site / 'raw/history/rs-published-pages/internals/agents/README.md'
     assert archived_raw.read_bytes() == archived_target.read_bytes()
-    staged_raw = site / 'raw/internals/tooling/pve-recovery/ONLINE-COMMAND.txt'
-    staged_target = site / 'raw/history/pve-recovery-source/ONLINE-COMMAND.txt'
-    assert staged_raw.read_bytes() == staged_target.read_bytes()
+    for name in ('ONLINE-COMMAND.txt', 'START-HERE.txt'):
+        legacy_raw = site / 'raw/internals/tooling/pve-recovery' / name
+        pointer_raw = site / 'raw/devices/pve/runbooks' / name
+        archive_raw = site / 'raw/history/pve-recovery-source' / name
+        assert legacy_raw.read_bytes() == pointer_raw.read_bytes()
+        assert b'UNVERIFIED HISTORICAL SOURCE' in legacy_raw.read_bytes()
+        assert archive_raw.read_bytes() == files['history/pve-recovery-source/' + name].encode()
+        assert legacy_raw.read_bytes() != archive_raw.read_bytes()
     redirect = site / 'guide/PVE-Bootstrap/index.html'
     assert '/history/pve-recovery-source/PVE-Recovery-Online-and-USB-Methods/' in redirect.read_text()
-    old_launcher = 'internals/tooling/pve-recovery/ONLINE-COMMAND.txt'.encode().hex()
-    launcher_route = site / '__repository_files__' / old_launcher / 'index.html'
-    new_launcher = views['history/pve-recovery-source/ONLINE-COMMAND.txt']
-    new_launcher_route = '/' + pathlib.PurePosixPath(new_launcher).with_suffix('').as_posix().strip('/') + '/'
-    assert 'url=' + new_launcher_route in launcher_route.read_text()
+    for name in ('ONLINE-COMMAND.txt', 'START-HERE.txt'):
+        old_page = ('internals/tooling/pve-recovery/' + name).encode().hex()
+        redirect_page = site / '__repository_files__' / old_page / 'index.html'
+        archive_page = views['history/pve-recovery-source/' + name]
+        archive_route = '/' + pathlib.PurePosixPath(archive_page).with_suffix('').as_posix().strip('/') + '/'
+        assert 'url=' + archive_route in redirect_page.read_text()
     archived_page = site / 'internals/agents/index.html'
     assert '/history/rs-published-pages/internals/agents/' in archived_page.read_text()
     assert (site / 'runbook/00-Rotom-Change-Log/index.html').is_file()

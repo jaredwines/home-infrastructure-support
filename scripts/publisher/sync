@@ -138,6 +138,14 @@ staged_resources = {
 }
 if len(staged_resources) != 2:
     raise ValueError('Expected the two archived PVE recovery text resources')
+# Old raw URLs serve explicit warning pointers. Page redirects still lead to
+# the labeled historical archive, whose raw source remains byte-preserved.
+staged_raw_pointers = {
+ 'internals/tooling/pve-recovery/ONLINE-COMMAND.txt': 'devices/pve/runbooks/ONLINE-COMMAND.txt',
+ 'internals/tooling/pve-recovery/START-HERE.txt': 'devices/pve/runbooks/START-HERE.txt',
+}
+if set(staged_raw_pointers) != set(staged_resources):
+    raise ValueError('Expected warning pointers for both archived PVE raw routes')
 all_legacy_paths = dict(legacy_paths)
 all_legacy_paths.update(archived_paths)
 all_legacy_paths.update(staged_resources)
@@ -147,7 +155,10 @@ for old, new in all_legacy_paths.items():
     if old != new:
         if old in manifest:
             raise ValueError('Legacy raw path conflicts with a current HIS source: ' + old)
-        original = site / 'raw' / new
+        raw_source = staged_raw_pointers.get(old, new)
+        if raw_source not in manifest:
+            raise ValueError('Legacy raw route source missing from HIS manifest: ' + raw_source)
+        original = site / 'raw' / raw_source
         alias = site / 'raw' / old
         if not original.is_file() or alias.exists():
             raise ValueError('Cannot preserve legacy raw path: ' + old)
