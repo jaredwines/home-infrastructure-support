@@ -31,6 +31,7 @@
 - Retire a local checkout kept only for historical reference: use [Retire a Historical Local Checkout](#retire-a-historical-local-checkout).
 - Review, arrange, or update any Homepage card: use the [Homepage Card Standard](#homepage-card-standard).
 - Stale support site or failed repository synchronization: use [Verify or Recover Repository Publication](#verify-or-recover-repository-publication).
+- Replace the installed HIS publisher updater: use [Update the installed HIS publisher](publisher-updater.md).
 - Review the former RS documentation workflow: see the [archived RS maintenance source](../history/rs-archive/README.md); do not use it for HIS maintenance.
 - Rotom Restic execution or repository behavior: use [document 05](backup-and-restore.md#start-by-task-or-symptom).
 - NAS recovery-helper behavior: establish storage state in [document 04](../devices/nas/runbooks/storage-and-mounts.md#diagnose-and-recover-a-configured-nas-mount), then use this document for service/timer scheduling.
