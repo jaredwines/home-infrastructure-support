@@ -2,7 +2,7 @@
 
 This procedure replaces only Rotom's installed HIS publisher updater with the reviewed updater from an exact committed HIS revision. It does not change the builder, timer configuration, recovery material, other devices, or backup jobs. A separate explicit authorization is required for the updater replacement and publication; repository changes alone do not authorize them. Rollback requires separate authorization.
 
-**Verification status:** The setup and locked-swap scripts were exercised with the real publisher source and pinned build image in root-owned temporary fixtures. The fixtures used a private clone and synthetic site; Compose and readiness were mocked. Temporary user-level timer fixtures covered lock contention and timer behavior. The procedure has not yet been exercised as a complete live Rotom replacement. Do not treat fixture results as evidence of live recovery or publication.
+**Verification status:** The setup and locked-swap scripts were exercised with the real publisher source and pinned build image in root-owned temporary fixtures. The fixtures used a private clone and synthetic site; Compose and readiness were mocked. Temporary user-level timer fixtures covered lock contention and timer behavior. The procedure was first exercised on Rotom on 2027-01-01 for HIS revision `586556fe6d4c6775ee3828f5f12ce80ab744e2d8`; live validation, publication and route checks passed. A verified local rollback bundle was retained, but no live rollback was performed. See the [maintenance record](maintenance.md#published-site-and-source-selection).
 
 ## Preflight and stop conditions
 
