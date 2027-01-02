@@ -19,6 +19,8 @@ The publisher maps the 25 transferred RS documents to their HIS destinations, re
 
 When this publisher source is installed, the former RS raw `ONLINE-COMMAND.txt` and `START-HERE.txt` routes serve the HIS warning pointers, not the original bytes. Their archived originals remain available under `/raw/history/pve-recovery-source/`. This intentionally changes the former byte-equality contract; consumers requiring original historical bytes must use the archive paths and must not treat them as current procedures. The corresponding generated page redirects continue to the labeled archive. Source changes take effect on Rotom only after a separately authorized installed-publisher update and publication.
 
+**Verified 2027-01-01:** Rotom's installed updater was updated to the reviewed source at HIS revision `586556fe6d4c6775ee3828f5f12ce80ab744e2d8`; candidate validation, installed validation, publication and the warning/archive route checks passed. See the [maintenance record](../../runbooks/maintenance.md#published-site-and-source-selection). Later source changes still require their own installed-updater review and authorization.
+
 The source tree must contain only material approved for the public HIS repository. The publisher does not inspect document contents for secrets.
 
 ## Validation and operation
