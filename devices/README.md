@@ -66,6 +66,7 @@ Choose the row that best matches the work. In the destination, read the current-
 | Name a new SSH key managed under HIS | [new SSH key naming](../runbooks/users-and-permissions.md#new-ssh-key-naming) |
 | Filesystem-path lookup | [current and historical filesystem topology](rotom/directory-tree.txt) |
 | HIS website synchronization or publication failure | [verify or recover repository publication](../runbooks/maintenance.md#verify-or-recover-repository-publication) |
+| Update the installed HIS publisher updater | [installed publisher update](../runbooks/publisher-updater.md) |
 | Review or update tracked RC (Rotom Compose) configuration | [Update Rotom Compose Configuration](rotom/runbooks/02-Docker-Services.md#update-rotom-compose-configuration); [Edit Docker Compose step by step](rotom/guide/Editing-Docker-Compose.md#edit-docker-compose-step-by-step) |
 | Start or resume work from a Linear ticket | Follow applicable ticket activation instructions and the [HIS project system](../project-system.md), using HIS as the operating source. |
 | HIS repository maintenance | [HIS governance](../governance.md), [project system](../project-system.md), and [documentation organization](../documentation-organization.md) |

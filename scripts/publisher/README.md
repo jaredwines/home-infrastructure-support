@@ -10,6 +10,7 @@ This directory contains the active tooling for building the public Home Infrastr
 - `diagram-expand.js` and `diagram-expand.css.js` add expand controls for Mermaid diagrams.
 - `test-publisher.py` checks source selection, navigation, rollback cleanup ordering, and refusal of symlinks using an isolated fixture.
 - `preview-site.py` builds a disposable local preview without publishing it.
+- `update-setup.sh` and `update-swap.sh` implement the separately authorized [installed updater procedure](../../runbooks/publisher-updater.md); source changes do not install them.
 - `rotom-support-sync.service` and `rotom-support-sync.timer` retain the existing unit names; both were installed during the cutover, and the timer was verified enabled and active.
 
 ## Migration compatibility
