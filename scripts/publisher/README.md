@@ -16,6 +16,8 @@ This directory contains the active tooling for building the public Home Infrastr
 
 The publisher maps the 25 transferred RS documents to their HIS destinations, retains three additional RS pages under history, and keeps old published page and `/raw/` routes available. PVE recovery pages and text files now live under `history/pve-recovery-source/`; the former HIS locations are warning pointers. The PVE Bootstrap aliases route to the unverified historical source, which is not current recovery guidance. The published `/AGENTS/` route serves the active HIS instructions, and `/raw/AGENTS.md` serves the raw file; the RS snapshot remains under `history/rs-published-pages/`. Do not remove compatibility mappings until inbound links and client behavior have been reviewed.
 
+When this publisher source is installed, the former RS raw `ONLINE-COMMAND.txt` and `START-HERE.txt` routes serve the HIS warning pointers, not the original bytes. Their archived originals remain available under `/raw/history/pve-recovery-source/`. This intentionally changes the former byte-equality contract; consumers requiring original historical bytes must use the archive paths and must not treat them as current procedures. The corresponding generated page redirects continue to the labeled archive. Source changes take effect on Rotom only after a separately authorized installed-publisher update and publication.
+
 The source tree must contain only material approved for the public HIS repository. The publisher does not inspect document contents for secrets.
 
 ## Validation and operation
