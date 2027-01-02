@@ -15,6 +15,7 @@ printf '%s\n' "$new" | grep -Eq '^[0-9a-f]{64}$'
 [ "$repo" = /srv/rotom/appdata/platform/mkdocs-rr/repository ]
 [ "$target" = /usr/local/sbin/rotom-support-sync ]
 [ "$rollback" = /home/ai/rollback ]
+[ "$(realpath -e "$repo")" = "$repo" ]
 [ "$(git -C "$repo" remote get-url origin)" = https://github.com/jaredwines/home-infrastructure-support.git ]
 [ "$(git -C "$repo" branch --show-current)" = main ]
 [ "$(git -C "$repo" rev-parse HEAD)" = "$revision" ]
@@ -22,6 +23,7 @@ printf '%s\n' "$new" | grep -Eq '^[0-9a-f]{64}$'
 status=$(git -C "$repo" status --porcelain)
 [ -z "$status" ]
 [ ! -L "$target" ]
+[ "$(realpath -e "$target")" = "$target" ]
 [ "$(stat -c '%u:%g:%a:%h' "$target")" = 0:0:755:1 ]
 [ ! -L "$rollback" ]
 [ "$(realpath -e "$rollback")" = "$rollback" ]

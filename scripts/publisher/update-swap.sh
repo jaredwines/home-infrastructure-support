@@ -9,7 +9,9 @@ umask 077
 [ "$#" -eq 7 ]
 lock=/run/lock/rotom-support-sync.lock
 [ ! -L "$lock" ]
+[ "$(realpath -e "$lock")" = "$lock" ]
 [ "$(stat -c '%u:%g:%a:%h' "$lock")" = 0:0:644:1 ]
+python3 -I -c 'import os,stat,sys; s=os.stat(sys.argv[1]); m=stat.S_IMODE(s.st_mode); sys.exit(s.st_uid != 0 or bool((m & 0o002) and not (m & 0o1000)))' "$(dirname "$lock")"
 exec 9>"$lock"
 flock -n -E 75 9
 repo=$1; target=$2; candidate=$3; backup=$4; revision=$5; old=$6; new=$7
@@ -19,6 +21,7 @@ printf '%s\n' "$new" | grep -Eq '^[0-9a-f]{64}$'
 [ "$old" != "$new" ]
 [ "$repo" = /srv/rotom/appdata/platform/mkdocs-rr/repository ]
 [ "$target" = /usr/local/sbin/rotom-support-sync ]
+[ "$(realpath -e "$repo")" = "$repo" ]
 [ "$(git -C "$repo" remote get-url origin)" = https://github.com/jaredwines/home-infrastructure-support.git ]
 [ "$(git -C "$repo" branch --show-current)" = main ]
 [ "$(git -C "$repo" rev-parse HEAD)" = "$revision" ]
@@ -26,6 +29,7 @@ printf '%s\n' "$new" | grep -Eq '^[0-9a-f]{64}$'
 status=$(git -C "$repo" status --porcelain)
 [ -z "$status" ]
 [ ! -L "$target" ]
+[ "$(realpath -e "$target")" = "$target" ]
 [ "$(stat -c '%u:%g:%a:%h' "$target")" = 0:0:755:1 ]
 [ ! -L "$candidate" ]
 [ "$(stat -c '%u:%g:%a:%h' "$candidate")" = 0:0:600:1 ]
@@ -62,6 +66,7 @@ stamp=$(dirname "$candidate")/validated
 stamp_expected=$(printf 'revision=%s\nsha256=%s\nvalidation=passed' "$revision" "$new")
 [ "$(cat "$stamp")" = "$stamp_expected" ]
 python3 -I -c 'import os,sys; sys.exit(bool(os.listxattr(sys.argv[1],follow_symlinks=False)))' "$stamp"
+[ ! -L "$(dirname "$target")" ]
 python3 -I -c 'import os,stat,sys; s=os.stat(sys.argv[1]); sys.exit(s.st_uid != 0 or bool(stat.S_IMODE(s.st_mode) & 0o022))' "$(dirname "$target")"
 flags_raw=$(lsattr -d "$target")
 flags=$(printf '%s\n' "$flags_raw" | awk '{print $1}')
